@@ -1,6 +1,6 @@
 # 本轮整体集成与收尾
 
-状态：训练、终点复算、后端集成验证及候选归档完成，正在核对 Git 发布。本轮不再追加训练。有效修复接入原系统，SCanNet 保留可调用候选，原正式权重不替换。
+状态：本轮训练、终点复算、后端集成验证、候选归档和 Git 发布完成。本轮不再追加训练。有效修复接入原系统，SCanNet 保留可调用候选，原正式权重不替换。发布完成不代表尚未解决的stable和微小拆除问题已取得突破。
 
 ## 整体处理链
 
@@ -15,7 +15,7 @@
 | 时序建模 | 完整 SCanNet 及标签兼容的一致性约束，固定训练划分和可恢复状态 | 两组10000步独立复算通过；一致性未获整体收益，不默认启用 |
 | 推理与路由 | 网络类型、输入归一化、类别定义、权重哈希绑定 | 专用后端及入口已接入，统一注册表可查询；两组各1200窗口计数完全复现 |
 | 稳定状态与身份 | 保留实际日期、可观测性、身份冲突和未知状态 | SECOND 未变化区缺少完整建筑语义，不能据此宣布 stable 或微小拆除已解决 |
-| 发布 | 整体报告、配置、源代码、测试和权重索引同步 Git | F盘归档与哈希核验完成，Git提交推送待核对；不提交原始数据和检查点 |
+| 发布 | 整体报告、配置、源代码、测试和权重索引同步 Git | F盘归档与哈希核验完成，源码提交已推送并核对远端；不提交原始数据和检查点 |
 
 ## 已核验结果
 
@@ -33,6 +33,8 @@
 9000步曾在验证阶段发生主机内存分配失败。保留失败记录，从完整模型、优化器及随机状态恢复，未修改训练协议；中断的9000步完整验证已补齐。最终对照包含恢复后的10000步，不把旧状态文件当成仍在训练的证据。
 
 可追溯结果：[终点指标](validation/temporal_closeout_20261128/RESULTS.json)、[后端完整验证](validation/temporal_closeout_20261128/INTEGRATION_AUDIT.json)、[选择决定](validation/temporal_closeout_20261128/SELECTION_REVIEW.json)、[归档回执](validation/temporal_closeout_20261128/PACKAGE.json)。
+
+源码发布提交 `7e8b1e9c99bf37ec63c87f0a3c1f936edc8ce8f4` 已推送至 `origin/main`，并通过 `git ls-remote` 核对一致。最终收尾状态作为后续文档提交保留。真实归档权重的命令行烟测已通过，使用合成影像和合成日期验证文件流程，不作为识别精度证据，见[入口回执](validation/temporal_closeout_20261128/CLI_SMOKE.json)；代码测试汇总见[测试回执](validation/temporal_closeout_20261128/TESTS.json)。
 
 2026-11-28 首批集成回归：`test_second_change_only_supervision.py`、`test_overlap_quality.py`、`test_change_adapters_v050.py`、`test_temporal_inference_contract.py` 合计13项通过。使用 rsbuilding-win Python，项目本地临时目录，不占用训练 GPU。此结果不证明新权重已接入。
 
@@ -58,6 +60,6 @@ python -m urban_monitor.change.scannet_inference --config <候选配置.json> --
 - [x] 完成整体入口绑定，检查模型结构、预处理、日期、格网、无效像素和输出语义。
 - [x] 执行相关集成回归，记录真实推理证据与尚未验证范围。
 - [x] 更新模块状态、总体说明、使用方法及完整结果报告。
-- [ ] 审核本轮变更与文件体积，提交并推送 origin，核对远端提交。
+- [x] 审核本轮变更与文件体积，提交并推送 origin，核对远端提交。
 
 训练证据位于 `work/temporal_scannet_consistency_duration_20261128_v1`。历史限时报告 `TEMPORAL_FINAL_20261128.md` 仅描述此前09:00批次；不得把该批次的“已收尾”解释为本轮整体集成完成。

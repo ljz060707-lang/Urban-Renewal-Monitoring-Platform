@@ -209,6 +209,7 @@
 - [NATIVE_RESOLUTION.json](../docs/validation/stable_tiny_20261129/NATIVE_RESOLUTION.json) — NATIVE RESOLUTION
 - [PACKAGE.json](../docs/validation/stable_tiny_20261129/PACKAGE.json) — PACKAGE
 - [PRESENCE_EXPERIMENT.json](../docs/validation/stable_tiny_20261129/PRESENCE_EXPERIMENT.json) — PRESENCE EXPERIMENT
+- [PUBLICATION.json](../docs/validation/stable_tiny_20261129/PUBLICATION.json) — PUBLICATION
 - [RULE_REPLAY.json](../docs/validation/stable_tiny_20261129/RULE_REPLAY.json) — RULE REPLAY
 - [SUBSET_DETAIL.json](../docs/validation/stable_tiny_20261129/SUBSET_DETAIL.json) — SUBSET DETAIL
 - [SUBSET_NATIVE.json](../docs/validation/stable_tiny_20261129/SUBSET_NATIVE.json) — SUBSET NATIVE

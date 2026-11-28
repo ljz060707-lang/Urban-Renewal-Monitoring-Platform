@@ -1,0 +1,87 @@
+{
+  "complete": true,
+  "validation_windows": 896,
+  "all_confusion_counts_exact": true,
+  "metrics": {
+    "presence1": {
+      "tp": 3038327,
+      "fp": 2466152,
+      "fn": 2333403,
+      "tn": 32878405,
+      "precision": 0.5519735836942969,
+      "recall": 0.5656142434560189,
+      "f1": 0.5587106683955779,
+      "iou": 0.38764643305423585,
+      "false_positive_rate": 0.06977459075240354,
+      "support": 5371730,
+      "pixels": 40716287
+    },
+    "presence2": {
+      "tp": 3030838,
+      "fp": 2492253,
+      "fn": 2350321,
+      "tn": 32842875,
+      "precision": 0.5487575707153838,
+      "recall": 0.5632314525551094,
+      "f1": 0.5559003140977142,
+      "iou": 0.3849459421150576,
+      "false_positive_rate": 0.07053187977697435,
+      "support": 5381159,
+      "pixels": 40716287
+    },
+    "stable": {
+      "tp": 2520211,
+      "fp": 1564119,
+      "fn": 2837006,
+      "tn": 33790159,
+      "precision": 0.6170439215244605,
+      "recall": 0.47043287587566457,
+      "f1": 0.5338555217698964,
+      "iou": 0.3641220423340234,
+      "false_positive_rate": 0.04424129379759926,
+      "support": 5357217,
+      "pixels": 40711495
+    },
+    "new": {
+      "tp": 3551,
+      "fp": 523329,
+      "fn": 2014,
+      "tn": 30761948,
+      "precision": 0.006739675068326754,
+      "recall": 0.638095238095238,
+      "f1": 0.013338466883903501,
+      "iou": 0.006714010746954966,
+      "false_positive_rate": 0.016727644764021107,
+      "support": 5565,
+      "pixels": 31290842
+    },
+    "dem": {
+      "tp": 1134,
+      "fp": 514592,
+      "fn": 2170,
+      "tn": 30772946,
+      "precision": 0.0021988420207629633,
+      "recall": 0.3432203389830508,
+      "f1": 0.004369689613317149,
+      "iou": 0.0021896288057834004,
+      "false_positive_rate": 0.01644718737536971,
+      "support": 3304,
+      "pixels": 31290842
+    }
+  },
+  "tiny_dem_audit": {
+    "tp": 93,
+    "pixels": 849,
+    "fragments": 240,
+    "hit_fragments": 44
+  },
+  "backend_source_sha256": "38601c0a105ae64dfe8560196503fbd63aca1b922b905844997acaecbbc8885d",
+  "config_sha256": "b39ff632a70532d3d6a56900f76e431d33dbbbd83d59acd18fc0dc1d1f7948ad",
+  "checkpoint_sha256": "7b344d1ee130d08ce42b319766e136ce561b643bb8ca430753d3c08c85915616",
+  "torch_version": "2.0.1",
+  "torchvision_version": "0.15.2",
+  "research_training_imports_required_by_backend": false,
+  "automatic_weight_download": false,
+  "invalid_pixels_preserved_unknown": true,
+  "scope": "Standalone per-date presence backend. Stable/new/dem composition here is audit-only; no event or physical identity outputs."
+}

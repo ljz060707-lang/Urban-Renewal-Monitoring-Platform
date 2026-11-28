@@ -1,9 +1,12 @@
 schema_version: "1.0"
+# Count distinct observation dates. Unusable/conflicting epochs break runs.
 min_consecutive_observations: 2
+# Applied to stable buildings/vacant land and both sides of confirmed events.
 min_elapsed_days: 180
 min_stable_building_observations: 2
 min_stable_vacant_observations: 2
 max_gap_days: 550
 probability_threshold: 0.55
 quality_states_allowed_for_presence: [usable, unknown_quality]
+# Unknown-quality disappearance is not usable absence evidence.
 quality_states_allowed_for_absence: [usable]

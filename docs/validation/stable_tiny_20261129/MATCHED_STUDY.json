@@ -1,0 +1,321 @@
+{
+  "complete": true,
+  "matched_protocols": true,
+  "native": {
+    "complete": true,
+    "initial": {
+      "metrics": {
+        "presence1": {
+          "tp": 2826268,
+          "fp": 2500838,
+          "fn": 2545462,
+          "tn": 32843719,
+          "precision": 0.5305447272871987,
+          "recall": 0.5261373896305287,
+          "f1": 0.5283318671302186,
+          "iou": 0.3590020435517356,
+          "false_positive_rate": 0.07075595826537025,
+          "support": 5371730,
+          "pixels": 40716287
+        },
+        "presence2": {
+          "tp": 2810484,
+          "fp": 2512435,
+          "fn": 2570675,
+          "tn": 32822693,
+          "precision": 0.5279967626785228,
+          "recall": 0.5222822815679671,
+          "f1": 0.5251239761145239,
+          "iou": 0.35604618124519705,
+          "false_positive_rate": 0.0711030394456191,
+          "support": 5381159,
+          "pixels": 40716287
+        },
+        "stable": {
+          "tp": 2291829,
+          "fp": 1512273,
+          "fn": 3065388,
+          "tn": 33842005,
+          "precision": 0.6024625522659487,
+          "recall": 0.42780215921811643,
+          "f1": 0.5003273000317967,
+          "iou": 0.33362433019045085,
+          "false_positive_rate": 0.042774823459837026,
+          "support": 5357217,
+          "pixels": 40711495
+        },
+        "new": {
+          "tp": 3227,
+          "fp": 606873,
+          "fn": 2338,
+          "tn": 30678404,
+          "precision": 0.005289296836584166,
+          "recall": 0.579874213836478,
+          "f1": 0.010482973695110165,
+          "iou": 0.0052691047910155804,
+          "false_positive_rate": 0.019398038252945626,
+          "support": 5565,
+          "pixels": 31290842
+        },
+        "dem": {
+          "tp": 1102,
+          "fp": 602840,
+          "fn": 2202,
+          "tn": 30684698,
+          "precision": 0.0018246785287328916,
+          "recall": 0.33353510895883776,
+          "f1": 0.003629501058878939,
+          "iou": 0.0018180498363425193,
+          "false_positive_rate": 0.019267735288088183,
+          "support": 3304,
+          "pixels": 31290842
+        }
+      },
+      "tiny_dem": {
+        "tp": 105,
+        "pixels": 849,
+        "fragments": 240,
+        "hit_fragments": 50
+      },
+      "scope": "Native per-date labels; events from two thresholded presence predictions, not old event heads or identity-qualified events"
+    },
+    "final": {
+      "metrics": {
+        "presence1": {
+          "tp": 3024432,
+          "fp": 2471663,
+          "fn": 2347298,
+          "tn": 32872894,
+          "precision": 0.5502874313489851,
+          "recall": 0.5630275535069708,
+          "f1": 0.5565845971940108,
+          "iou": 0.3856025064662704,
+          "false_positive_rate": 0.06993051292169258,
+          "support": 5371730,
+          "pixels": 40716287
+        },
+        "presence2": {
+          "tp": 3014166,
+          "fp": 2495916,
+          "fn": 2366993,
+          "tn": 32839212,
+          "precision": 0.5470274308077447,
+          "recall": 0.560133235237985,
+          "f1": 0.5535027642855391,
+          "iou": 0.38265041274838696,
+          "false_positive_rate": 0.07063554432291855,
+          "support": 5381159,
+          "pixels": 40716287
+        },
+        "stable": {
+          "tp": 2503529,
+          "fp": 1550225,
+          "fn": 2853688,
+          "tn": 33804053,
+          "precision": 0.6175828626996113,
+          "recall": 0.4673189456391257,
+          "f1": 0.5320447805013957,
+          "iou": 0.36243938059849073,
+          "false_positive_rate": 0.04384830033864643,
+          "support": 5357217,
+          "pixels": 40711495
+        },
+        "new": {
+          "tp": 3498,
+          "fp": 547665,
+          "fn": 2067,
+          "tn": 30737612,
+          "precision": 0.006346579868387392,
+          "recall": 0.6285714285714286,
+          "f1": 0.012566280122429625,
+          "iou": 0.006322867523453175,
+          "false_positive_rate": 0.017505518650194465,
+          "support": 5565,
+          "pixels": 31290842
+        },
+        "dem": {
+          "tp": 1228,
+          "fp": 537803,
+          "fn": 2076,
+          "tn": 30749735,
+          "precision": 0.002278162109414857,
+          "recall": 0.37167070217917675,
+          "f1": 0.00452856629205196,
+          "iou": 0.0022694217594671664,
+          "false_positive_rate": 0.017189048240229064,
+          "support": 3304,
+          "pixels": 31290842
+        }
+      },
+      "tiny_dem": {
+        "tp": 92,
+        "pixels": 849,
+        "fragments": 240,
+        "hit_fragments": 48
+      },
+      "scope": "Native per-date labels; events from two thresholded presence predictions, not old event heads or identity-qualified events"
+    },
+    "checkpoint_replay_exact": true,
+    "checkpoint_sha256": "6420c5f9e9d22e85395f44d254db912c4990e8afe71218d174b2098c338e21ad",
+    "fp32_retries": 0
+  },
+  "detail": {
+    "complete": true,
+    "initial": {
+      "metrics": {
+        "presence1": {
+          "tp": 2826268,
+          "fp": 2500838,
+          "fn": 2545462,
+          "tn": 32843719,
+          "precision": 0.5305447272871987,
+          "recall": 0.5261373896305287,
+          "f1": 0.5283318671302186,
+          "iou": 0.3590020435517356,
+          "false_positive_rate": 0.07075595826537025,
+          "support": 5371730,
+          "pixels": 40716287
+        },
+        "presence2": {
+          "tp": 2810484,
+          "fp": 2512435,
+          "fn": 2570675,
+          "tn": 32822693,
+          "precision": 0.5279967626785228,
+          "recall": 0.5222822815679671,
+          "f1": 0.5251239761145239,
+          "iou": 0.35604618124519705,
+          "false_positive_rate": 0.0711030394456191,
+          "support": 5381159,
+          "pixels": 40716287
+        },
+        "stable": {
+          "tp": 2291829,
+          "fp": 1512273,
+          "fn": 3065388,
+          "tn": 33842005,
+          "precision": 0.6024625522659487,
+          "recall": 0.42780215921811643,
+          "f1": 0.5003273000317967,
+          "iou": 0.33362433019045085,
+          "false_positive_rate": 0.042774823459837026,
+          "support": 5357217,
+          "pixels": 40711495
+        },
+        "new": {
+          "tp": 3227,
+          "fp": 606873,
+          "fn": 2338,
+          "tn": 30678404,
+          "precision": 0.005289296836584166,
+          "recall": 0.579874213836478,
+          "f1": 0.010482973695110165,
+          "iou": 0.0052691047910155804,
+          "false_positive_rate": 0.019398038252945626,
+          "support": 5565,
+          "pixels": 31290842
+        },
+        "dem": {
+          "tp": 1102,
+          "fp": 602840,
+          "fn": 2202,
+          "tn": 30684698,
+          "precision": 0.0018246785287328916,
+          "recall": 0.33353510895883776,
+          "f1": 0.003629501058878939,
+          "iou": 0.0018180498363425193,
+          "false_positive_rate": 0.019267735288088183,
+          "support": 3304,
+          "pixels": 31290842
+        }
+      },
+      "tiny_dem": {
+        "tp": 105,
+        "pixels": 849,
+        "fragments": 240,
+        "hit_fragments": 50
+      },
+      "scope": "Native per-date labels; events from two thresholded presence predictions, not old event heads or identity-qualified events"
+    },
+    "final": {
+      "metrics": {
+        "presence1": {
+          "tp": 3038327,
+          "fp": 2466152,
+          "fn": 2333403,
+          "tn": 32878405,
+          "precision": 0.5519735836942969,
+          "recall": 0.5656142434560189,
+          "f1": 0.5587106683955779,
+          "iou": 0.38764643305423585,
+          "false_positive_rate": 0.06977459075240354,
+          "support": 5371730,
+          "pixels": 40716287
+        },
+        "presence2": {
+          "tp": 3030838,
+          "fp": 2492253,
+          "fn": 2350321,
+          "tn": 32842875,
+          "precision": 0.5487575707153838,
+          "recall": 0.5632314525551094,
+          "f1": 0.5559003140977142,
+          "iou": 0.3849459421150576,
+          "false_positive_rate": 0.07053187977697435,
+          "support": 5381159,
+          "pixels": 40716287
+        },
+        "stable": {
+          "tp": 2520211,
+          "fp": 1564119,
+          "fn": 2837006,
+          "tn": 33790159,
+          "precision": 0.6170439215244605,
+          "recall": 0.47043287587566457,
+          "f1": 0.5338555217698964,
+          "iou": 0.3641220423340234,
+          "false_positive_rate": 0.04424129379759926,
+          "support": 5357217,
+          "pixels": 40711495
+        },
+        "new": {
+          "tp": 3551,
+          "fp": 523329,
+          "fn": 2014,
+          "tn": 30761948,
+          "precision": 0.006739675068326754,
+          "recall": 0.638095238095238,
+          "f1": 0.013338466883903501,
+          "iou": 0.006714010746954966,
+          "false_positive_rate": 0.016727644764021107,
+          "support": 5565,
+          "pixels": 31290842
+        },
+        "dem": {
+          "tp": 1134,
+          "fp": 514592,
+          "fn": 2170,
+          "tn": 30772946,
+          "precision": 0.0021988420207629633,
+          "recall": 0.3432203389830508,
+          "f1": 0.004369689613317149,
+          "iou": 0.0021896288057834004,
+          "false_positive_rate": 0.01644718737536971,
+          "support": 3304,
+          "pixels": 31290842
+        }
+      },
+      "tiny_dem": {
+        "tp": 93,
+        "pixels": 849,
+        "fragments": 240,
+        "hit_fragments": 44
+      },
+      "scope": "Native per-date labels; events from two thresholded presence predictions, not old event heads or identity-qualified events"
+    },
+    "checkpoint_replay_exact": true,
+    "checkpoint_sha256": "7b344d1ee130d08ce42b319766e136ce561b643bb8ca430753d3c08c85915616",
+    "fp32_retries": 0
+  },
+  "production_weights_replaced": false
+}

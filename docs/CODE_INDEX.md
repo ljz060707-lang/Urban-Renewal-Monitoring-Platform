@@ -104,6 +104,7 @@
 - [example_observations.json](../configs/temporal/example_observations.json) — example observations
 - [scannet_consistent_20261128.json](../configs/temporal/scannet_consistent_20261128.json) — scannet consistent 20261128
 - [scannet_control_20261128.json](../configs/temporal/scannet_control_20261128.json) — scannet control 20261128
+- [sn7_presence_detail_20261129.json](../configs/temporal/sn7_presence_detail_20261129.json) — sn7 presence detail 20261129
 
 ### configs/urrs/construction
 
@@ -146,6 +147,8 @@
 - [PROJECT_REGISTRY_ACCEPTANCE.md](../docs/PROJECT_REGISTRY_ACCEPTANCE.md) — PROJECT REGISTRY ACCEPTANCE
 - [PROJECT_REPOSITORY_AUDIT.md](../docs/PROJECT_REPOSITORY_AUDIT.md) — PROJECT REPOSITORY AUDIT
 - [PUBLIC_DATASETS.md](../docs/PUBLIC_DATASETS.md) — PUBLIC DATASETS
+- [STABLE_TINY_REPAIR_20261128.md](../docs/STABLE_TINY_REPAIR_20261128.md) — STABLE TINY REPAIR 20261128
+- [STABLE_TINY_UPDATE_20261129.md](../docs/STABLE_TINY_UPDATE_20261129.md) — STABLE TINY UPDATE 20261129
 - [SUBMETER_SYSTEM.md](../docs/SUBMETER_SYSTEM.md) — SUBMETER SYSTEM
 - [SYSTEM_INTEGRATION_20261128.md](../docs/SYSTEM_INTEGRATION_20261128.md) — SYSTEM INTEGRATION 20261128
 - [TECHNICAL_REFERENCE.md](../docs/TECHNICAL_REFERENCE.md) — TECHNICAL REFERENCE
@@ -193,6 +196,26 @@
 
 - [CWLD_LABEL_DEFINITION.md](../docs/third_party/CWLD_LABEL_DEFINITION.md) — CWLD LABEL DEFINITION
 
+### docs/validation/stable_tiny_20261129
+
+- [ADAPTIVE_BN.json](../docs/validation/stable_tiny_20261129/ADAPTIVE_BN.json) — ADAPTIVE BN
+- [BACKEND_REPLAY.json](../docs/validation/stable_tiny_20261129/BACKEND_REPLAY.json) — BACKEND REPLAY
+- [CROSS_AOI_TEMPORAL_AUDIT.json](../docs/validation/stable_tiny_20261129/CROSS_AOI_TEMPORAL_AUDIT.json) — CROSS AOI TEMPORAL AUDIT
+- [DELIVERY.json](../docs/validation/stable_tiny_20261129/DELIVERY.json) — DELIVERY
+- [GPU_SMOKE.json](../docs/validation/stable_tiny_20261129/GPU_SMOKE.json) — GPU SMOKE
+- [INDEPENDENT_AUDIT.json](../docs/validation/stable_tiny_20261129/INDEPENDENT_AUDIT.json) — INDEPENDENT AUDIT
+- [INTEGRATION.json](../docs/validation/stable_tiny_20261129/INTEGRATION.json) — INTEGRATION
+- [MATCHED_STUDY.json](../docs/validation/stable_tiny_20261129/MATCHED_STUDY.json) — MATCHED STUDY
+- [NATIVE_RESOLUTION.json](../docs/validation/stable_tiny_20261129/NATIVE_RESOLUTION.json) — NATIVE RESOLUTION
+- [PACKAGE.json](../docs/validation/stable_tiny_20261129/PACKAGE.json) — PACKAGE
+- [PRESENCE_EXPERIMENT.json](../docs/validation/stable_tiny_20261129/PRESENCE_EXPERIMENT.json) — PRESENCE EXPERIMENT
+- [RULE_REPLAY.json](../docs/validation/stable_tiny_20261129/RULE_REPLAY.json) — RULE REPLAY
+- [SUBSET_DETAIL.json](../docs/validation/stable_tiny_20261129/SUBSET_DETAIL.json) — SUBSET DETAIL
+- [SUBSET_NATIVE.json](../docs/validation/stable_tiny_20261129/SUBSET_NATIVE.json) — SUBSET NATIVE
+- [TESTS.json](../docs/validation/stable_tiny_20261129/TESTS.json) — TESTS
+- [TESTS_FINAL.json](../docs/validation/stable_tiny_20261129/TESTS_FINAL.json) — TESTS FINAL
+- [训练验收报告.html](../docs/validation/stable_tiny_20261129/%E8%AE%AD%E7%BB%83%E9%AA%8C%E6%94%B6%E6%8A%A5%E5%91%8A.html) — 训练验收报告
+
 ### docs/validation/temporal_closeout_20261128
 
 - [CLI_SMOKE.json](../docs/validation/temporal_closeout_20261128/CLI_SMOKE.json) — CLI SMOKE
@@ -200,6 +223,7 @@
 - [PACKAGE.json](../docs/validation/temporal_closeout_20261128/PACKAGE.json) — PACKAGE
 - [RESULTS.json](../docs/validation/temporal_closeout_20261128/RESULTS.json) — RESULTS
 - [SELECTION_REVIEW.json](../docs/validation/temporal_closeout_20261128/SELECTION_REVIEW.json) — SELECTION REVIEW
+- [TESTS.json](../docs/validation/temporal_closeout_20261128/TESTS.json) — TESTS
 
 ## experiments
 
@@ -580,6 +604,10 @@
 - [audit_native_detail.py](../research/temporal_tracking/learnability_20261127/audit_native_detail.py) — Audit fixed native-detail endpoints and replay native-scale event-size recall.
 - [audit_native_feature_transfer.py](../research/temporal_tracking/learnability_20261127/audit_native_feature_transfer.py) — Independent reconstruction of trained head/adapters with pinned frozen sources.
 - [audit_native_feature_transfer_sizes.py](../research/temporal_tracking/learnability_20261127/audit_native_feature_transfer_sizes.py) — Full native TRAIN/validation event-size audit for matched frozen-feature adapters.
+- [audit_native_presence_encoder.py](../research/temporal_tracking/learnability_20261127/audit_native_presence_encoder.py) — Cross-AOI and persistent-chain audit of the completed presence experiment.
+- [audit_native_presence_encoder_v2.py](../research/temporal_tracking/learnability_20261127/audit_native_presence_encoder_v2.py) — Cross-AOI and persistent-chain audit of the completed presence experiment.
+- [audit_presence_backend.py](../research/temporal_tracking/learnability_20261127/audit_presence_backend.py) — Replay all896 internal validation windows through the standalone backend.
+- [audit_presence_detail_matched.py](../research/temporal_tracking/learnability_20261127/audit_presence_detail_matched.py) — Independent endpoint replay, per-AOI counts, and true persistent chains.
 - [audit_presence_masks.py](../research/temporal_tracking/learnability_20261127/audit_presence_masks.py) — Read-only audit of task-specific SN7 supervision coverage.
 - [audit_prior_correction.py](../research/temporal_tracking/learnability_20261127/audit_prior_correction.py) — Predeclared TRAIN-class-weight correction; no validation threshold search.
 - [audit_recent_event_sizes.py](../research/temporal_tracking/learnability_20261127/audit_recent_event_sizes.py) — Full native TRAIN/validation event-size audit for source and translation endpoints.
@@ -595,9 +623,11 @@
 - [audit_shared_gradients.py](../research/temporal_tracking/learnability_20261127/audit_shared_gradients.py) — Fixed TRAIN-only FPN parameter-gradient decomposition; no optimizer updates.
 - [audit_small_event.py](../research/temporal_tracking/learnability_20261127/audit_small_event.py) — Audit fixed small-event endpoints and replay native-scale event-size recall.
 - [audit_small_miss_lineage.py](../research/temporal_tracking/learnability_20261127/audit_small_miss_lineage.py) — Read-only monthly annotation context for six selected TRAIN visual cases.
+- [audit_sn7_native_resolution.py](../research/temporal_tracking/learnability_20261127/audit_sn7_native_resolution.py) — Read native raster metadata from existing development AOIs; no Test reads.
 - [audit_source_coverage.py](../research/temporal_tracking/learnability_20261127/audit_source_coverage.py) — Audit recent experiment coverage and deterministic TRAIN mask samples.
 - [audit_split_presence.py](../research/temporal_tracking/learnability_20261127/audit_split_presence.py) — Replay all matched triplet checkpoints and check frozen/source invariants.
 - [audit_split_presence_event_sizes.py](../research/temporal_tracking/learnability_20261127/audit_split_presence_event_sizes.py) — Full native TRAIN/validation event-size audit for shared and isolated presence FPN endpoints.
+- [audit_stable_tiny_bottlenecks.py](../research/temporal_tracking/learnability_20261127/audit_stable_tiny_bottlenecks.py) — Read-only native-presence versus event-head error decomposition.
 - [audit_state_marginal.py](../research/temporal_tracking/learnability_20261127/audit_state_marginal.py) — Replay all marginal-supervision checkpoints and check frozen/source invariants.
 - [audit_subpixel_event_sizes.py](../research/temporal_tracking/learnability_20261127/audit_subpixel_event_sizes.py) — Full native TRAIN/validation event-size audit for source and translation endpoints.
 - [audit_subpixel_feature.py](../research/temporal_tracking/learnability_20261127/audit_subpixel_feature.py) — Replay all matched triplet checkpoints and check frozen/source invariants.
@@ -654,8 +684,12 @@
 - [evaluate_triplet_roof.py](../research/temporal_tracking/learnability_20261127/evaluate_triplet_roof.py) — Full corrected BANDON roof/presence evaluation of the added-supervision candidate.
 - [evaluate_triplet_roof_v2.py](../research/temporal_tracking/learnability_20261127/evaluate_triplet_roof_v2.py) — Full corrected BANDON roof/presence evaluation of the added-supervision candidate.
 - [expand_second.py](../research/temporal_tracking/learnability_20261127/expand_second.py) — 256-window SECOND diversity control, same 500-step head/decoder protocol.
+- [finalize_stable_tiny_integration.py](../research/temporal_tracking/learnability_20261127/finalize_stable_tiny_integration.py) — Append final integration evidence without overwriting the weight archive.
 - [finish_native_feature_transfer_review.py](../research/temporal_tracking/learnability_20261127/finish_native_feature_transfer_review.py) — Continue an existing live pipeline into gated size evaluation and report; no restarts.
+- [finish_presence_detail_study.py](../research/temporal_tracking/learnability_20261127/finish_presence_detail_study.py) — Finite serial continuation: matched study, BN control, independent audit.
 - [finish_split_presence_review.py](../research/temporal_tracking/learnability_20261127/finish_split_presence_review.py) — Continue an existing live pipeline into gated size evaluation and report; no restarts.
+- [fit_native_presence_detail_subset.py](../research/temporal_tracking/learnability_20261127/fit_native_presence_detail_subset.py) — TRAIN-only memorization diagnostic; never a model-selection experiment.
+- [fit_native_presence_subset.py](../research/temporal_tracking/learnability_20261127/fit_native_presence_subset.py) — TRAIN-only memorization diagnostic; never a model-selection experiment.
 - [full_validation.py](../research/temporal_tracking/learnability_20261127/full_validation.py) — Matched full development validation for parent and SECOND diversity decoder.
 - [joint_state.py](../research/temporal_tracking/learnability_20261127/joint_state.py) — Four-state feature probe. Frozen parent; private head is never production-promoted.
 - [launch_bandon_without_joint.py](../research/temporal_tracking/learnability_20261127/launch_bandon_without_joint.py) — Sequential checkpoint replay and full BANDON endpoint evaluation; one GPU.
@@ -671,8 +705,11 @@
 - [launch_triplet_marginal_v2.py](../research/temporal_tracking/learnability_20261127/launch_triplet_marginal_v2.py) — Sequential matched training and complete validation; never automatic restart.
 - [native_detail_probe.py](../research/temporal_tracking/learnability_20261127/native_detail_probe.py) — Native RGB detail path, zero-initialized; diagnostic smoke only.
 - [native_feature_transfer.py](../research/temporal_tracking/learnability_20261127/native_feature_transfer.py) — Matched frozen-feature adapters: event features versus separately learned presence features.
+- [native_presence_detail.py](../research/temporal_tracking/learnability_20261127/native_presence_detail.py) — Zero-initialized full-resolution RGB/detail residual for native presence.
 - [package_scannet_closeout.py](../research/temporal_tracking/learnability_20261127/package_scannet_closeout.py) — Package audited candidate weights and register them without promotion.
+- [package_stable_tiny_update.py](../research/temporal_tracking/learnability_20261127/package_stable_tiny_update.py) — Archive completed research, exact evidence, tests, and retained defaults.
 - [plot_brightness_continuation.py](../research/temporal_tracking/learnability_20261127/plot_brightness_continuation.py) — Export actual completed-checkpoint learning curves without selecting a best model.
+- [plot_presence_detail_results.py](../research/temporal_tracking/learnability_20261127/plot_presence_detail_results.py) — Plot completed observations only; no synthetic/extrapolated training scores.
 - [prepare_bandon_fixed_coverage.py](../research/temporal_tracking/learnability_20261127/prepare_bandon_fixed_coverage.py) — One deterministic native crop per BANDON TRAIN source pair, effective masks.
 - [prepare_second_full_coverage.py](../research/temporal_tracking/learnability_20261127/prepare_second_full_coverage.py) — Preserve existing256 TRAIN crops and add one fixed crop per remaining pair.
 - [prepare_small_event_windows.py](../research/temporal_tracking/learnability_20261127/prepare_small_event_windows.py) — Select per-AOI small-event TRAIN windows without changing labels or crops.
@@ -686,6 +723,7 @@
 - [probe_private_encoder_full.py](../research/temporal_tracking/learnability_20261127/probe_private_encoder_full.py) — Full1024 matched private ResNet layer4 probe; original encoder/decoder remain frozen.
 - [region_event_weights.py](../research/temporal_tracking/learnability_20261127/region_event_weights.py) — TRAIN-only bounded regional event weighting, accounting for paired reversal.
 - [render_object_timelines.py](../research/temporal_tracking/learnability_20261127/render_object_timelines.py) — Render adjacent source months for flagged objects without changing labels.
+- [render_stable_tiny_report.py](../research/temporal_tracking/learnability_20261127/render_stable_tiny_report.py) — Self-contained offline review page from verified experiment receipts.
 - [report_bandon_ablation.py](../research/temporal_tracking/learnability_20261127/report_bandon_ablation.py) — Three-arm comparison, requiring completed independent replay and roof evaluation.
 - [report_bandon_joint.py](../research/temporal_tracking/learnability_20261127/report_bandon_joint.py) — Require completed replay and corrected roof evaluation before final comparison.
 - [report_component_comparison.py](../research/temporal_tracking/learnability_20261127/report_component_comparison.py) — Refresh matched-step comparison using completed evaluation records only.
@@ -708,6 +746,7 @@
 - [review_native_stable.py](../research/temporal_tracking/learnability_20261127/review_native_stable.py) — Native-stable endpoint review; fixed-threshold counts and worst-error panels.
 - [review_small_misses.py](../research/temporal_tracking/learnability_20261127/review_small_misses.py) — Deterministic TRAIN-only visual review of persistent tiny demolition misses.
 - [review_sn7.py](../research/temporal_tracking/learnability_20261127/review_sn7.py) — Read-only SN7 support review and failure panels, train/validation only.
+- [review_temporal_confirmation_cases.py](../research/temporal_tracking/learnability_20261127/review_temporal_confirmation_cases.py) — Replay old/new real rule engines on explicit synthetic evidence fixtures.
 - [review_train_dem_local.py](../research/temporal_tracking/learnability_20261127/review_train_dem_local.py) — Nearest-neighbor local review of TRAIN label transitions, without changing GT.
 - [run.py](../research/temporal_tracking/learnability_20261127/run.py) — Bounded probability audit and source-specific learnability experiments.
 - [second_feature_route.py](../research/temporal_tracking/learnability_20261127/second_feature_route.py) — Block direct SECOND head gradients, retaining FPN and normal SN7 gradients.
@@ -731,7 +770,11 @@
 - [train_mixed_small_recovery.py](../research/temporal_tracking/learnability_20261127/train_mixed_small_recovery.py) — Matched capped small-event sampling on unchanged native TRAIN windows.
 - [train_native_detail.py](../research/temporal_tracking/learnability_20261127/train_native_detail.py) — Fixed 500-update native-detail ablation with restored baseline optimizer.
 - [train_native_feature_transfer.py](../research/temporal_tracking/learnability_20261127/train_native_feature_transfer.py) — Matched 4000-to4500 head/adapter learning with immutable feature providers.
+- [train_native_presence_encoder.py](../research/temporal_tracking/learnability_20261127/train_native_presence_encoder.py) — Matched SN7 native-presence recovery: decoder-only versus full encoder.
+- [train_native_presence_encoder_v2.py](../research/temporal_tracking/learnability_20261127/train_native_presence_encoder_v2.py) — Matched SN7 native-presence recovery: decoder-only versus full encoder.
 - [train_native_stable.py](../research/temporal_tracking/learnability_20261127/train_native_stable.py) — Controlled stable supervision on its original sv mask; no new labels.
+- [train_presence_adaptive_bn.py](../research/temporal_tracking/learnability_20261127/train_presence_adaptive_bn.py) — Single-variable BN-statistics control, matched to native 3000-update arm.
+- [train_presence_detail_matched.py](../research/temporal_tracking/learnability_20261127/train_presence_detail_matched.py) — Finite matched native/full-resolution presence study on original TRAIN data.
 - [train_presence_features.py](../research/temporal_tracking/learnability_20261127/train_presence_features.py) — Matched frozen/private trainable single-date FPN with presence supervision.
 - [train_presence_native_mask.py](../research/temporal_tracking/learnability_20261127/train_presence_native_mask.py) — Matched intervention: use the native known-label mask for presence only.
 - [train_reversal.py](../research/temporal_tracking/learnability_20261127/train_reversal.py) — Matched repeated-view versus reversed-view training for directional confusion.
@@ -995,6 +1038,7 @@
 
 - [__init__.py](../src/urban_monitor/change/models/__init__.py) — models 包入口
 - [changemamba_adapter.py](../src/urban_monitor/change/models/changemamba_adapter.py) — changemamba adapter · build_changemamba
+- [presence_adapter.py](../src/urban_monitor/change/models/presence_adapter.py) — Standalone per-date SN7 presence candidate; no change or identity output.
 - [scannet_adapter.py](../src/urban_monitor/change/models/scannet_adapter.py) — Explicit inference contract for the pinned SECOND SCanNet experiment.
 - [siamese_unet.py](../src/urban_monitor/change/models/siamese_unet.py) — siamese unet · ConvBlock, MultiTaskSiameseUNetBase, build_change_model
 - [temporal_scan.py](../src/urban_monitor/change/models/temporal_scan.py) — Differentiable bidirectional gated scans over interleaved image pairs.
@@ -1407,9 +1451,11 @@
 - [test_manual_diagnostic_review_v058.py](../tests/test_manual_diagnostic_review_v058.py) — test manual diagnostic review v058 · test_manual_diagnostic_review_uses_existing_assets_only
 - [test_nanjing_jiangbei_acceptance.py](../tests/test_nanjing_jiangbei_acceptance.py) — test nanjing jiangbei acceptance · test_parse_date_token_supports_compact_scene_dates, test_pair_specs_has_adjacent_and_each_to_final_pairs, test_state_ontology_is_stable_and_model_derived, test_real_nanjing_input_audit_regression
 - [test_nanjing_jiangbei_modular_rebuild.py](../tests/test_nanjing_jiangbei_modular_rebuild.py) — test nanjing jiangbei modular rebuild · test_frozen_contract_cannot_be_mutated, test_module_matrix_is_write_isolated, test_architecture_audit_writes_complete_read_only_audit_set, test_report_metric_separation_allows_provenance_flags
+- [test_native_presence_adapter.py](../tests/test_native_presence_adapter.py) — test native presence adapter · test_presence_preprocessing_preserves_rgb_and_training_scale, test_presence_preprocessing_rejects_implicit_input_conversion, test_presence_invalid_pixels_are_unknown_and_no_events_are_invented, test_presence_weight_mismatch_is_rejected_before_model_construction
 - [test_outputs_v040.py](../tests/test_outputs_v040.py) — test outputs v040 · test_force_is_required_to_replace_output, test_force_removes_only_explicit_output
 - [test_overlap_quality.py](../tests/test_overlap_quality.py) — test overlap quality · points, test_translation_sign_and_source_preservation, test_roof_offsets_do_not_define_ground_correction, test_local_deformation_and_duplicate_dates
 - [test_preparation_v040.py](../tests/test_preparation_v040.py) — test preparation v040 · test_prepare_selects_utm_and_preserves_sources, test_prepare_rejects_missing_label_crs
+- [test_presence_bn_retry.py](../tests/test_presence_bn_retry.py) — A rejected AMP attempt must not count twice toward BN evidence.
 - [test_project_discovery.py](../tests/test_project_discovery.py) — test project discovery · test_parse_supported_dates, test_duplicate_image_date_lists_conflicts, test_image_without_label_is_an_error, test_invalid_calendar_date_is_an_error
 - [test_project_registry_architecture.py](../tests/test_project_registry_architecture.py) — test project registry architecture · test_registry_has_authoritative_models_and_test_policies, test_canonical_output_marks_missing_heads_unsupported, test_spent_and_locked_tests_are_blocked_during_development, test_temporal_engine_requires_usable_stable_observations
 - [test_quality.py](../tests/test_quality.py) — test quality · test_quality_mask_marks_bright_patch, test_quality_composition_manual_overrides_provider, test_registration_issue_invalidates_whole_scene
@@ -1434,6 +1480,7 @@
 - [test_temporal_continuation.py](../tests/test_temporal_continuation.py) — Critical supervision boundaries for the four-date continuation.
 - [test_temporal_direction_adapter.py](../tests/test_temporal_direction_adapter.py) — test temporal direction adapter · Toy, test_zero_initialization_and_protected_output_invariance
 - [test_temporal_event_balance.py](../tests/test_temporal_event_balance.py) — Sparse events must retain gradients and be protected during selection.
+- [test_temporal_evidence_confirmation.py](../tests/test_temporal_evidence_confirmation.py) — test temporal evidence confirmation · obs, engine, test_duplicate_epoch_is_not_independent_stability_evidence, test_one_day_does_not_meet_configured_stability_duration
 - [test_temporal_finite_retry.py](../tests/test_temporal_finite_retry.py) — test temporal finite retry · test_amp_loss_failure_retries_same_parameter_in_fp32, test_nonfinite_gradient_is_not_applied, test_persistent_failure_keeps_parameters_and_optimizer_unchanged
 - [test_temporal_inference_contract.py](../tests/test_temporal_inference_contract.py) — test temporal inference contract · entrypoint, test_actual_date_and_grid_conflicts_are_rejected
 - [test_temporal_learnability.py](../tests/test_temporal_learnability.py) — test temporal learnability · test_histogram_preserves_mask_and_threshold_counts, test_ranking_and_absent_positive_are_distinguished, test_nonfinite_diagnostics_fail_loudly
@@ -1942,6 +1989,9 @@ R3/R4 应用依赖入口
 - [QUALITY.json](../work/overlap_quality_20261127/real_bandon_train_pair/QUALITY.json) — QUALITY
 - [诊断报告.html](../work/overlap_quality_20261127/real_bandon_train_pair/%E8%AF%8A%E6%96%AD%E6%8A%A5%E5%91%8A.html) — 诊断报告
 
+- [presence_adapter_precontext.py](../work/presence_adapter_precontext.py) — Standalone per-date SN7 presence candidate; no change or identity output.
+- [presence_backend_precontext_replay.json](../work/presence_backend_precontext_replay.json) — presence backend precontext replay
+
 ### work/pytest_event_balance_20261126/test_memory_guard_waits_then_r0
 
 - [LIVE_STATUS.json](../work/pytest_event_balance_20261126/test_memory_guard_waits_then_r0/LIVE_STATUS.json) — LIVE STATUS
@@ -1958,6 +2008,101 @@ R3/R4 应用依赖入口
 
 - [mapping.json](../work/pytest_second_20261125/test_second_rgb_mapping_must_b0/mapping.json) — mapping
 
+### work/pytest_stable_tiny_final/test_runner_preserves_invalid_0
+
+- [model.json](../work/pytest_stable_tiny_final/test_runner_preserves_invalid_0/model.json) — model
+
+### work/pytest_stable_tiny_final/test_runner_preserves_invalid_0/out
+
+- [INFERENCE_RECEIPT.json](../work/pytest_stable_tiny_final/test_runner_preserves_invalid_0/out/INFERENCE_RECEIPT.json) — INFERENCE RECEIPT
+
+### work/pytest_stable_tiny_final/test_spent_and_locked_tests_ar0
+
+- [audit.json](../work/pytest_stable_tiny_final/test_spent_and_locked_tests_ar0/audit.json) — audit
+
+### work/pytest_stable_tiny_final/test_surface_metrics_and_unifi0/scene/run
+
+- [manifest.json](../work/pytest_stable_tiny_final/test_surface_metrics_and_unifi0/scene/run/manifest.json) — manifest
+
+### work/pytest_stable_tiny_final/test_temporal_fuse_cli_applies0
+
+- [input.json](../work/pytest_stable_tiny_final/test_temporal_fuse_cli_applies0/input.json) — input
+- [result.json](../work/pytest_stable_tiny_final/test_temporal_fuse_cli_applies0/result.json) — result
+
+### work/pytest_stable_tiny_final/test_unconfigured_future_datas0/beijing_waste_future
+
+- [DATASET_AUDIT.json](../work/pytest_stable_tiny_final/test_unconfigured_future_datas0/beijing_waste_future/DATASET_AUDIT.json) — DATASET AUDIT
+
+### work/pytest_stable_tiny_final_backend/test_runner_preserves_invalid_0
+
+- [model.json](../work/pytest_stable_tiny_final_backend/test_runner_preserves_invalid_0/model.json) — model
+
+### work/pytest_stable_tiny_final_backend/test_runner_preserves_invalid_0/out
+
+- [INFERENCE_RECEIPT.json](../work/pytest_stable_tiny_final_backend/test_runner_preserves_invalid_0/out/INFERENCE_RECEIPT.json) — INFERENCE RECEIPT
+
+### work/pytest_stable_tiny_final_backend/test_spent_and_locked_tests_ar0
+
+- [audit.json](../work/pytest_stable_tiny_final_backend/test_spent_and_locked_tests_ar0/audit.json) — audit
+
+### work/pytest_stable_tiny_final_backend/test_surface_metrics_and_unifi0/scene/run
+
+- [manifest.json](../work/pytest_stable_tiny_final_backend/test_surface_metrics_and_unifi0/scene/run/manifest.json) — manifest
+
+### work/pytest_stable_tiny_final_backend/test_temporal_fuse_cli_applies0
+
+- [input.json](../work/pytest_stable_tiny_final_backend/test_temporal_fuse_cli_applies0/input.json) — input
+- [result.json](../work/pytest_stable_tiny_final_backend/test_temporal_fuse_cli_applies0/result.json) — result
+
+### work/pytest_stable_tiny_final_backend/test_unconfigured_future_datas0/beijing_waste_future
+
+- [DATASET_AUDIT.json](../work/pytest_stable_tiny_final_backend/test_unconfigured_future_datas0/beijing_waste_future/DATASET_AUDIT.json) — DATASET AUDIT
+
+### work/pytest_stable_tiny_release/test_runner_preserves_invalid_0
+
+- [model.json](../work/pytest_stable_tiny_release/test_runner_preserves_invalid_0/model.json) — model
+
+### work/pytest_stable_tiny_release/test_runner_preserves_invalid_0/out
+
+- [INFERENCE_RECEIPT.json](../work/pytest_stable_tiny_release/test_runner_preserves_invalid_0/out/INFERENCE_RECEIPT.json) — INFERENCE RECEIPT
+
+### work/pytest_stable_tiny_release/test_spent_and_locked_tests_ar0
+
+- [audit.json](../work/pytest_stable_tiny_release/test_spent_and_locked_tests_ar0/audit.json) — audit
+
+### work/pytest_stable_tiny_release/test_surface_metrics_and_unifi0/scene/run
+
+- [manifest.json](../work/pytest_stable_tiny_release/test_surface_metrics_and_unifi0/scene/run/manifest.json) — manifest
+
+### work/pytest_stable_tiny_release/test_temporal_fuse_cli_applies0
+
+- [input.json](../work/pytest_stable_tiny_release/test_temporal_fuse_cli_applies0/input.json) — input
+- [result.json](../work/pytest_stable_tiny_release/test_temporal_fuse_cli_applies0/result.json) — result
+
+### work/pytest_stable_tiny_release/test_unconfigured_future_datas0/beijing_waste_future
+
+- [DATASET_AUDIT.json](../work/pytest_stable_tiny_release/test_unconfigured_future_datas0/beijing_waste_future/DATASET_AUDIT.json) — DATASET AUDIT
+
+### work/pytest_stable_tiny_update/test_runner_preserves_invalid_0
+
+- [model.json](../work/pytest_stable_tiny_update/test_runner_preserves_invalid_0/model.json) — model
+
+### work/pytest_stable_tiny_update/test_runner_preserves_invalid_0/out
+
+- [INFERENCE_RECEIPT.json](../work/pytest_stable_tiny_update/test_runner_preserves_invalid_0/out/INFERENCE_RECEIPT.json) — INFERENCE RECEIPT
+
+### work/pytest_stable_tiny_update/test_spent_and_locked_tests_ar0
+
+- [audit.json](../work/pytest_stable_tiny_update/test_spent_and_locked_tests_ar0/audit.json) — audit
+
+### work/pytest_stable_tiny_update/test_surface_metrics_and_unifi0/scene/run
+
+- [manifest.json](../work/pytest_stable_tiny_update/test_surface_metrics_and_unifi0/scene/run/manifest.json) — manifest
+
+### work/pytest_stable_tiny_update/test_unconfigured_future_datas0/beijing_waste_future
+
+- [DATASET_AUDIT.json](../work/pytest_stable_tiny_update/test_unconfigured_future_datas0/beijing_waste_future/DATASET_AUDIT.json) — DATASET AUDIT
+
 ### work/pytest_temporal_all_20261126/test_frozen_second_train_split0
 
 - [SECOND_DEV_VALIDATION_AUDIT.json](../work/pytest_temporal_all_20261126/test_frozen_second_train_split0/SECOND_DEV_VALIDATION_AUDIT.json) — SECOND DEV VALIDATION AUDIT
@@ -1969,6 +2114,23 @@ R3/R4 应用依赖入口
 ### work/pytest_temporal_all_20261126/test_second_rgb_mapping_must_b0
 
 - [mapping.json](../work/pytest_temporal_all_20261126/test_second_rgb_mapping_must_b0/mapping.json) — mapping
+
+### work/pytest_temporal_evidence_cli/test_temporal_fuse_cli_applies0
+
+- [input.json](../work/pytest_temporal_evidence_cli/test_temporal_fuse_cli_applies0/input.json) — input
+- [result.json](../work/pytest_temporal_evidence_cli/test_temporal_fuse_cli_applies0/result.json) — result
+
+### work/pytest_temporal_evidence_green/test_spent_and_locked_tests_ar0
+
+- [audit.json](../work/pytest_temporal_evidence_green/test_spent_and_locked_tests_ar0/audit.json) — audit
+
+### work/pytest_temporal_evidence_green/test_surface_metrics_and_unifi0/scene/run
+
+- [manifest.json](../work/pytest_temporal_evidence_green/test_surface_metrics_and_unifi0/scene/run/manifest.json) — manifest
+
+### work/pytest_temporal_evidence_green/test_unconfigured_future_datas0/beijing_waste_future
+
+- [DATASET_AUDIT.json](../work/pytest_temporal_evidence_green/test_unconfigured_future_datas0/beijing_waste_future/DATASET_AUDIT.json) — DATASET AUDIT
 
 ### work/pytest_temporal_extension_budget/test_extension_guard_preserves0
 
@@ -2058,6 +2220,7 @@ R3/R4 应用依赖入口
 
 ### work/system_closeout_20261128
 
+- [FINAL_AUDIT.json](../work/system_closeout_20261128/FINAL_AUDIT.json) — FINAL AUDIT
 - [SOURCE_SCOPE.json](../work/system_closeout_20261128/SOURCE_SCOPE.json) — SOURCE SCOPE
 
 ### work/system_closeout_20261128/cli_smoke/result
@@ -6021,6 +6184,80 @@ R3/R4 应用依赖入口
 - [RESULTS.json](../work/temporal_native_feature_transfer_smoke_20261128_v1/RESULTS.json) — RESULTS
 - [source.py](../work/temporal_native_feature_transfer_smoke_20261128_v1/source.py) — Actual-batch initial equality, deterministic updates, frozen outputs and resume test.
 
+### work/temporal_native_presence_encoder_20261128_v1
+
+- [FAILURE_None.json](../work/temporal_native_presence_encoder_20261128_v1/FAILURE_None.json) — FAILURE None
+- [FAILURE_full_encoder.json](../work/temporal_native_presence_encoder_20261128_v1/FAILURE_full_encoder.json) — FAILURE full encoder
+- [STATUS.json](../work/temporal_native_presence_encoder_20261128_v1/STATUS.json) — STATUS
+
+### work/temporal_native_presence_encoder_20261128_v1/decoder_only
+
+- [GRADIENT_CHECK.json](../work/temporal_native_presence_encoder_20261128_v1/decoder_only/GRADIENT_CHECK.json) — GRADIENT CHECK
+- [PROTOCOL.json](../work/temporal_native_presence_encoder_20261128_v1/decoder_only/PROTOCOL.json) — PROTOCOL
+- [RESULTS.json](../work/temporal_native_presence_encoder_20261128_v1/decoder_only/RESULTS.json) — RESULTS
+- [STATUS.json](../work/temporal_native_presence_encoder_20261128_v1/decoder_only/STATUS.json) — STATUS
+- [initial.json](../work/temporal_native_presence_encoder_20261128_v1/decoder_only/initial.json) — initial
+
+### work/temporal_native_presence_encoder_20261128_v1/decoder_only/report
+
+- [训练进度.html](../work/temporal_native_presence_encoder_20261128_v1/decoder_only/report/%E8%AE%AD%E7%BB%83%E8%BF%9B%E5%BA%A6.html) — 训练进度
+
+### work/temporal_native_presence_encoder_20261128_v1/full_encoder
+
+- [GRADIENT_CHECK.json](../work/temporal_native_presence_encoder_20261128_v1/full_encoder/GRADIENT_CHECK.json) — GRADIENT CHECK
+- [PROTOCOL.json](../work/temporal_native_presence_encoder_20261128_v1/full_encoder/PROTOCOL.json) — PROTOCOL
+- [initial.json](../work/temporal_native_presence_encoder_20261128_v1/full_encoder/initial.json) — initial
+
+### work/temporal_native_presence_encoder_20261128_v1/report
+
+- [训练进度.html](../work/temporal_native_presence_encoder_20261128_v1/report/%E8%AE%AD%E7%BB%83%E8%BF%9B%E5%BA%A6.html) — 训练进度
+
+### work/temporal_native_presence_encoder_20261129_v2
+
+- [RESULTS.json](../work/temporal_native_presence_encoder_20261129_v2/RESULTS.json) — RESULTS
+- [STATUS.json](../work/temporal_native_presence_encoder_20261129_v2/STATUS.json) — STATUS
+
+### work/temporal_native_presence_encoder_20261129_v2/decoder_only
+
+- [GRADIENT_CHECK.json](../work/temporal_native_presence_encoder_20261129_v2/decoder_only/GRADIENT_CHECK.json) — GRADIENT CHECK
+- [PROTOCOL.json](../work/temporal_native_presence_encoder_20261129_v2/decoder_only/PROTOCOL.json) — PROTOCOL
+- [RESULTS.json](../work/temporal_native_presence_encoder_20261129_v2/decoder_only/RESULTS.json) — RESULTS
+- [STATUS.json](../work/temporal_native_presence_encoder_20261129_v2/decoder_only/STATUS.json) — STATUS
+- [initial.json](../work/temporal_native_presence_encoder_20261129_v2/decoder_only/initial.json) — initial
+
+### work/temporal_native_presence_encoder_20261129_v2/decoder_only/report
+
+- [训练进度.html](../work/temporal_native_presence_encoder_20261129_v2/decoder_only/report/%E8%AE%AD%E7%BB%83%E8%BF%9B%E5%BA%A6.html) — 训练进度
+
+### work/temporal_native_presence_encoder_20261129_v2/full_encoder
+
+- [GRADIENT_CHECK.json](../work/temporal_native_presence_encoder_20261129_v2/full_encoder/GRADIENT_CHECK.json) — GRADIENT CHECK
+- [PROTOCOL.json](../work/temporal_native_presence_encoder_20261129_v2/full_encoder/PROTOCOL.json) — PROTOCOL
+- [RESULTS.json](../work/temporal_native_presence_encoder_20261129_v2/full_encoder/RESULTS.json) — RESULTS
+- [STATUS.json](../work/temporal_native_presence_encoder_20261129_v2/full_encoder/STATUS.json) — STATUS
+- [initial.json](../work/temporal_native_presence_encoder_20261129_v2/full_encoder/initial.json) — initial
+
+### work/temporal_native_presence_encoder_20261129_v2/full_encoder/report
+
+- [训练进度.html](../work/temporal_native_presence_encoder_20261129_v2/full_encoder/report/%E8%AE%AD%E7%BB%83%E8%BF%9B%E5%BA%A6.html) — 训练进度
+
+### work/temporal_native_presence_encoder_20261129_v2/report
+
+- [训练进度.html](../work/temporal_native_presence_encoder_20261129_v2/report/%E8%AE%AD%E7%BB%83%E8%BF%9B%E5%BA%A6.html) — 训练进度
+
+### work/temporal_native_presence_encoder_audit_20261129_v2
+
+- [RESULTS.json](../work/temporal_native_presence_encoder_audit_20261129_v2/RESULTS.json) — RESULTS
+- [baseline.json](../work/temporal_native_presence_encoder_audit_20261129_v2/baseline.json) — baseline
+- [decoder_only.json](../work/temporal_native_presence_encoder_audit_20261129_v2/decoder_only.json) — decoder only
+- [full_encoder.json](../work/temporal_native_presence_encoder_audit_20261129_v2/full_encoder.json) — full encoder
+
+### work/temporal_native_presence_encoder_smoke_20261128_v1
+
+- [RESULTS.json](../work/temporal_native_presence_encoder_smoke_20261128_v1/RESULTS.json) — RESULTS
+
+- [temporal_native_presence_encoder_smoke_20261129_v2.json](../work/temporal_native_presence_encoder_smoke_20261129_v2.json) — temporal native presence encoder smoke 20261129 v2
+
 ### work/temporal_native_stable_20261128_v1
 
 - [INITIAL_EQUIVALENCE.json](../work/temporal_native_stable_20261128_v1/INITIAL_EQUIVALENCE.json) — INITIAL EQUIVALENCE
@@ -6166,6 +6403,18 @@ R3/R4 应用依赖入口
 - [SMOKE.json](../work/temporal_native_stable_smoke_20261128_v1/trainable_fpn/SMOKE.json) — SMOKE
 - [history.json](../work/temporal_native_stable_smoke_20261128_v1/trainable_fpn/history.json) — history
 
+### work/temporal_presence_adaptive_bn_20261129_v1
+
+- [PROTOCOL.json](../work/temporal_presence_adaptive_bn_20261129_v1/PROTOCOL.json) — PROTOCOL
+- [RESULTS.json](../work/temporal_presence_adaptive_bn_20261129_v1/RESULTS.json) — RESULTS
+- [STATUS.json](../work/temporal_presence_adaptive_bn_20261129_v1/STATUS.json) — STATUS
+- [history.json](../work/temporal_presence_adaptive_bn_20261129_v1/history.json) — history
+- [initial.json](../work/temporal_presence_adaptive_bn_20261129_v1/initial.json) — initial
+
+### work/temporal_presence_adaptive_bn_20261129_v1/report
+
+- [训练进度.html](../work/temporal_presence_adaptive_bn_20261129_v1/report/%E8%AE%AD%E7%BB%83%E8%BF%9B%E5%BA%A6.html) — 训练进度
+
 ### work/temporal_presence_attribution_20261128_v1
 
 - [PROTOCOL.json](../work/temporal_presence_attribution_20261128_v1/PROTOCOL.json) — PROTOCOL
@@ -6270,6 +6519,56 @@ R3/R4 应用依赖入口
 ### work/temporal_presence_consistency_strata_20261128_v1
 
 - [source.py](../work/temporal_presence_consistency_strata_20261128_v1/source.py) — Diagnostic component-size and invalid-observation proximity recall audit.
+
+### work/temporal_presence_detail_audit_20261129_v1
+
+- [RESULTS.json](../work/temporal_presence_detail_audit_20261129_v1/RESULTS.json) — RESULTS
+- [adaptive_bn.json](../work/temporal_presence_detail_audit_20261129_v1/adaptive_bn.json) — adaptive bn
+- [baseline.json](../work/temporal_presence_detail_audit_20261129_v1/baseline.json) — baseline
+- [detail.json](../work/temporal_presence_detail_audit_20261129_v1/detail.json) — detail
+- [native.json](../work/temporal_presence_detail_audit_20261129_v1/native.json) — native
+
+### work/temporal_presence_detail_finish_20261129_v1
+
+- [RESULTS.json](../work/temporal_presence_detail_finish_20261129_v1/RESULTS.json) — RESULTS
+- [STATUS.json](../work/temporal_presence_detail_finish_20261129_v1/STATUS.json) — STATUS
+
+### work/temporal_presence_detail_finish_20261129_v1/report
+
+- [训练进度.html](../work/temporal_presence_detail_finish_20261129_v1/report/%E8%AE%AD%E7%BB%83%E8%BF%9B%E5%BA%A6.html) — 训练进度
+
+### work/temporal_presence_detail_matched_20261129_v1
+
+- [RESULTS.json](../work/temporal_presence_detail_matched_20261129_v1/RESULTS.json) — RESULTS
+- [STATUS.json](../work/temporal_presence_detail_matched_20261129_v1/STATUS.json) — STATUS
+
+### work/temporal_presence_detail_matched_20261129_v1/detail
+
+- [PROTOCOL.json](../work/temporal_presence_detail_matched_20261129_v1/detail/PROTOCOL.json) — PROTOCOL
+- [RESULTS.json](../work/temporal_presence_detail_matched_20261129_v1/detail/RESULTS.json) — RESULTS
+- [STATUS.json](../work/temporal_presence_detail_matched_20261129_v1/detail/STATUS.json) — STATUS
+- [history.json](../work/temporal_presence_detail_matched_20261129_v1/detail/history.json) — history
+- [initial.json](../work/temporal_presence_detail_matched_20261129_v1/detail/initial.json) — initial
+
+### work/temporal_presence_detail_matched_20261129_v1/detail/report
+
+- [训练进度.html](../work/temporal_presence_detail_matched_20261129_v1/detail/report/%E8%AE%AD%E7%BB%83%E8%BF%9B%E5%BA%A6.html) — 训练进度
+
+### work/temporal_presence_detail_matched_20261129_v1/native
+
+- [PROTOCOL.json](../work/temporal_presence_detail_matched_20261129_v1/native/PROTOCOL.json) — PROTOCOL
+- [RESULTS.json](../work/temporal_presence_detail_matched_20261129_v1/native/RESULTS.json) — RESULTS
+- [STATUS.json](../work/temporal_presence_detail_matched_20261129_v1/native/STATUS.json) — STATUS
+- [history.json](../work/temporal_presence_detail_matched_20261129_v1/native/history.json) — history
+- [initial.json](../work/temporal_presence_detail_matched_20261129_v1/native/initial.json) — initial
+
+### work/temporal_presence_detail_matched_20261129_v1/native/report
+
+- [训练进度.html](../work/temporal_presence_detail_matched_20261129_v1/native/report/%E8%AE%AD%E7%BB%83%E8%BF%9B%E5%BA%A6.html) — 训练进度
+
+### work/temporal_presence_detail_matched_20261129_v1/report
+
+- [训练进度.html](../work/temporal_presence_detail_matched_20261129_v1/report/%E8%AE%AD%E7%BB%83%E8%BF%9B%E5%BA%A6.html) — 训练进度
 
 ### work/temporal_presence_features_20261128_v1
 
@@ -6559,6 +6858,26 @@ R3/R4 应用依赖入口
 ### work/temporal_presence_regions_20261128_v1
 
 - [source.py](../work/temporal_presence_regions_20261128_v1/source.py) — Separate native known-label evaluation from historical direction-interior metrics.
+
+### work/temporal_presence_subset_detail_20261129_v1
+
+- [PROTOCOL.json](../work/temporal_presence_subset_detail_20261129_v1/PROTOCOL.json) — PROTOCOL
+- [RESULTS.json](../work/temporal_presence_subset_detail_20261129_v1/RESULTS.json) — RESULTS
+- [STATUS.json](../work/temporal_presence_subset_detail_20261129_v1/STATUS.json) — STATUS
+
+### work/temporal_presence_subset_detail_20261129_v1/report
+
+- [训练进度.html](../work/temporal_presence_subset_detail_20261129_v1/report/%E8%AE%AD%E7%BB%83%E8%BF%9B%E5%BA%A6.html) — 训练进度
+
+### work/temporal_presence_subset_fit_20261129_v1
+
+- [PROTOCOL.json](../work/temporal_presence_subset_fit_20261129_v1/PROTOCOL.json) — PROTOCOL
+- [RESULTS.json](../work/temporal_presence_subset_fit_20261129_v1/RESULTS.json) — RESULTS
+- [STATUS.json](../work/temporal_presence_subset_fit_20261129_v1/STATUS.json) — STATUS
+
+### work/temporal_presence_subset_fit_20261129_v1/report
+
+- [训练进度.html](../work/temporal_presence_subset_fit_20261129_v1/report/%E8%AE%AD%E7%BB%83%E8%BF%9B%E5%BA%A6.html) — 训练进度
 
 ### work/temporal_prior_correction_audit_20261128_v1
 
@@ -9481,6 +9800,21 @@ R3/R4 应用依赖入口
 
 - [RESULTS.json](../work/temporal_split_presence_smoke_20261128_v1/RESULTS.json) — RESULTS
 - [source.py](../work/temporal_split_presence_smoke_20261128_v1/source.py) — Real-batch deterministic smoke for isolated presence FPN.
+
+### work/temporal_stable_tiny_bottlenecks_20261128_v1
+
+- [PROTOCOL.json](../work/temporal_stable_tiny_bottlenecks_20261128_v1/PROTOCOL.json) — PROTOCOL
+- [RESULTS.json](../work/temporal_stable_tiny_bottlenecks_20261128_v1/RESULTS.json) — RESULTS
+- [STATUS.json](../work/temporal_stable_tiny_bottlenecks_20261128_v1/STATUS.json) — STATUS
+
+### work/temporal_stable_tiny_bottlenecks_20261128_v1/report
+
+- [训练进度.html](../work/temporal_stable_tiny_bottlenecks_20261128_v1/report/%E8%AE%AD%E7%BB%83%E8%BF%9B%E5%BA%A6.html) — 训练进度
+
+### work/temporal_stable_tiny_bottlenecks_20261128_v1
+
+- [train.json](../work/temporal_stable_tiny_bottlenecks_20261128_v1/train.json) — train
+- [validation.json](../work/temporal_stable_tiny_bottlenecks_20261128_v1/validation.json) — validation
 
 ### work/temporal_state_marginal_20261128_v1/marginal
 

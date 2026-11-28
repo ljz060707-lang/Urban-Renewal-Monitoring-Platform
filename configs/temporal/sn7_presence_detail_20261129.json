@@ -1,0 +1,12 @@
+{
+  "architecture": "detail_resnet34_presence_256",
+  "status": "research_candidate",
+  "domain": "SN7 development AOIs, approximately 3-5 metre native imagery",
+  "checkpoint": "F:/亚米遥感系统/05_训练记录与模型/按模块管理/时序检测/SN7_stable_tiny_20261129/detail/last.pth",
+  "checkpoint_sha256": "7b344d1ee130d08ce42b319766e136ce561b643bb8ca430753d3c08c85915616",
+  "input": "Bx3x256x256 RGB uint8 plus explicit boolean Bx256x256 validity",
+  "output": "Per-date presence logits and sigmoid scores; invalid pixels NaN",
+  "numerical_protocol": "CPU RGB /255, CUDA FP16 autocast with cuDNN disabled within predict; caller flags restored",
+  "event_output": false,
+  "production_default": false
+}

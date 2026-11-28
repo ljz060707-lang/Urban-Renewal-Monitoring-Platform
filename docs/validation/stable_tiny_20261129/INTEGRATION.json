@@ -1,0 +1,29 @@
+{
+  "complete": true,
+  "state_rules_integrated": true,
+  "presence_backend_integrated": true,
+  "registry_model_id": "sn7_native_presence_detail_20261129",
+  "production_default": false,
+  "production_weights_replaced": false,
+  "tiny_demolition_issue_resolved": false,
+  "accuracy_scope": "SN7 development per-date presence only; no sub-metre or independent city/event qualification",
+  "tests": {
+    "tests": 47,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "validation_windows": 896,
+  "all_backend_confusion_counts_exact": true,
+  "original_caches_reverified": 1248,
+  "retained_parent_sha256": "54bbcfba7504959d2c7d5656f67299b1fb926f43d49f151011c5f2868079b5b8",
+  "source_sha256": {
+    "src\\urban_monitor\\change\\models\\presence_adapter.py": "38601c0a105ae64dfe8560196503fbd63aca1b922b905844997acaecbbc8885d",
+    "src\\urban_monitor\\temporal\\state_engine.py": "5934beaf0db76d92306e4a6fcf16341333cbd7a84ce7d70c505e0dff541cfd58",
+    "configs\\temporal\\sn7_presence_detail_20261129.json": "b39ff632a70532d3d6a56900f76e431d33dbbbd83d59acd18fc0dc1d1f7948ad",
+    "configs\\temporal\\default_rules.yaml": "b3b549b8bc10210e216b756880711104fcd6994ebc0266f8f82b538fd3ae9a85",
+    "configs\\registry\\models.yaml": "b56c4a6719815bba46995e5c93d4aff877c6893a126e64cd66ceafb8d9a891bb"
+  },
+  "weight_archive_receipt_sha256": "a1e0fa4f3988e0a885241e40ff0c1b95716639fea2a5d9395d7e2663fbcd90bf",
+  "archive_phase": "Append integration_v1; preserve earlier 40-test core/weight archive unchanged"
+}

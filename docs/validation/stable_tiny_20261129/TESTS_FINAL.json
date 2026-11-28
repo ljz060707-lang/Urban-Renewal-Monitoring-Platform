@@ -1,0 +1,14 @@
+{
+  "complete": true,
+  "counts": {
+    "tests": 47,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "xml_sha256": "2b8f5889bb9eb4f58cf3e39befc0761166c201479c66ad65f40e9b4d1f1e86a5",
+  "state_evidence_tests": 16,
+  "native_backend_contract_tests": 7,
+  "bn_retry_tests": 2,
+  "scope": "Final temporal, registry, backend, finite retry, SECOND, and geometry code regression; not accuracy"
+}

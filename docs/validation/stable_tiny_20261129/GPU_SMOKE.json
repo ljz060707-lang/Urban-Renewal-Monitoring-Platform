@@ -1,0 +1,13 @@
+{
+  "complete": true,
+  "first_scheduled_indices": [
+    28,
+    929
+  ],
+  "result": {
+    "loss": 1.0124019384384155,
+    "updated": true,
+    "fp32_retry": false
+  },
+  "encoder_updated": true
+}

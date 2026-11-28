@@ -1,0 +1,168 @@
+{
+  "complete": true,
+  "asset_root": "F:\\亚米遥感系统\\05_训练记录与模型\\按模块管理\\时序检测\\SN7_stable_tiny_20261129\\integration_v1",
+  "files": [
+    {
+      "source": "D:\\Codex\\Urban-Renewal-Monitoring-Platform\\docs\\validation\\stable_tiny_20261129\\ADAPTIVE_BN.json",
+      "destination": "F:\\亚米遥感系统\\05_训练记录与模型\\按模块管理\\时序检测\\SN7_stable_tiny_20261129\\integration_v1\\evidence\\ADAPTIVE_BN.json",
+      "sha256": "999cdb6b796791ecacd882f1513a5075a51fb3f2879cb3326dc0ebe8d99ca4a7",
+      "bytes": 4794
+    },
+    {
+      "source": "D:\\Codex\\Urban-Renewal-Monitoring-Platform\\docs\\validation\\stable_tiny_20261129\\BACKEND_REPLAY.json",
+      "destination": "F:\\亚米遥感系统\\05_训练记录与模型\\按模块管理\\时序检测\\SN7_stable_tiny_20261129\\integration_v1\\evidence\\BACKEND_REPLAY.json",
+      "sha256": "4f3e1268cf9d0871d89f29066d6d3009b9118c72d6c06c999d16e65b532f4d34",
+      "bytes": 2655
+    },
+    {
+      "source": "D:\\Codex\\Urban-Renewal-Monitoring-Platform\\docs\\validation\\stable_tiny_20261129\\CROSS_AOI_TEMPORAL_AUDIT.json",
+      "destination": "F:\\亚米遥感系统\\05_训练记录与模型\\按模块管理\\时序检测\\SN7_stable_tiny_20261129\\integration_v1\\evidence\\CROSS_AOI_TEMPORAL_AUDIT.json",
+      "sha256": "f4e727bd01e28b8dcf310ac7d79af9a72f46fde19b214bda5fbca08d83f242b6",
+      "bytes": 48036
+    },
+    {
+      "source": "D:\\Codex\\Urban-Renewal-Monitoring-Platform\\docs\\validation\\stable_tiny_20261129\\FIXED_TRAIN_FIT.png",
+      "destination": "F:\\亚米遥感系统\\05_训练记录与模型\\按模块管理\\时序检测\\SN7_stable_tiny_20261129\\integration_v1\\evidence\\FIXED_TRAIN_FIT.png",
+      "sha256": "d541d01285c55f332639f80a482444974611f6b1951fa23f3e633caa05f39c63",
+      "bytes": 64986
+    },
+    {
+      "source": "D:\\Codex\\Urban-Renewal-Monitoring-Platform\\docs\\validation\\stable_tiny_20261129\\GPU_SMOKE.json",
+      "destination": "F:\\亚米遥感系统\\05_训练记录与模型\\按模块管理\\时序检测\\SN7_stable_tiny_20261129\\integration_v1\\evidence\\GPU_SMOKE.json",
+      "sha256": "ce0d6c16dab6410ffc90e0e90c16a8d8a467ee8a8b13c41d45ba615c80e83899",
+      "bytes": 209
+    },
+    {
+      "source": "D:\\Codex\\Urban-Renewal-Monitoring-Platform\\docs\\validation\\stable_tiny_20261129\\INDEPENDENT_AUDIT.json",
+      "destination": "F:\\亚米遥感系统\\05_训练记录与模型\\按模块管理\\时序检测\\SN7_stable_tiny_20261129\\integration_v1\\evidence\\INDEPENDENT_AUDIT.json",
+      "sha256": "e4e3c4d309e5679e802fb248ebb64387050cdaac44e6ff2507b93adceef5756c",
+      "bytes": 75091
+    },
+    {
+      "source": "D:\\Codex\\Urban-Renewal-Monitoring-Platform\\docs\\validation\\stable_tiny_20261129\\INTEGRATION.json",
+      "destination": "F:\\亚米遥感系统\\05_训练记录与模型\\按模块管理\\时序检测\\SN7_stable_tiny_20261129\\integration_v1\\evidence\\INTEGRATION.json",
+      "sha256": "08f67cd077a1b72f5361fdfb705702294f15356c2ae05fe430153560419aa507",
+      "bytes": 1539
+    },
+    {
+      "source": "D:\\Codex\\Urban-Renewal-Monitoring-Platform\\docs\\validation\\stable_tiny_20261129\\MATCHED_STUDY.json",
+      "destination": "F:\\亚米遥感系统\\05_训练记录与模型\\按模块管理\\时序检测\\SN7_stable_tiny_20261129\\integration_v1\\evidence\\MATCHED_STUDY.json",
+      "sha256": "41ac23502bd4be9da6a37c2789a26ea95cb617e30a482de5489ab4ff60632446",
+      "bytes": 10067
+    },
+    {
+      "source": "D:\\Codex\\Urban-Renewal-Monitoring-Platform\\docs\\validation\\stable_tiny_20261129\\MATCHED_VALIDATION.png",
+      "destination": "F:\\亚米遥感系统\\05_训练记录与模型\\按模块管理\\时序检测\\SN7_stable_tiny_20261129\\integration_v1\\evidence\\MATCHED_VALIDATION.png",
+      "sha256": "fa7c16616cfd3010b1ce4eb631b2f2031455d858a591b82c31a57ef835c025b8",
+      "bytes": 312428
+    },
+    {
+      "source": "D:\\Codex\\Urban-Renewal-Monitoring-Platform\\docs\\validation\\stable_tiny_20261129\\NATIVE_RESOLUTION.json",
+      "destination": "F:\\亚米遥感系统\\05_训练记录与模型\\按模块管理\\时序检测\\SN7_stable_tiny_20261129\\integration_v1\\evidence\\NATIVE_RESOLUTION.json",
+      "sha256": "548462672a5fcd73ac1dc5f1ef2b4dbad4f96710d83ec9c4580d8040ac9e1c7a",
+      "bytes": 20733
+    },
+    {
+      "source": "D:\\Codex\\Urban-Renewal-Monitoring-Platform\\docs\\validation\\stable_tiny_20261129\\PACKAGE.json",
+      "destination": "F:\\亚米遥感系统\\05_训练记录与模型\\按模块管理\\时序检测\\SN7_stable_tiny_20261129\\integration_v1\\evidence\\PACKAGE.json",
+      "sha256": "a1e0fa4f3988e0a885241e40ff0c1b95716639fea2a5d9395d7e2663fbcd90bf",
+      "bytes": 14107
+    },
+    {
+      "source": "D:\\Codex\\Urban-Renewal-Monitoring-Platform\\docs\\validation\\stable_tiny_20261129\\PERSISTENT_CHAINS.png",
+      "destination": "F:\\亚米遥感系统\\05_训练记录与模型\\按模块管理\\时序检测\\SN7_stable_tiny_20261129\\integration_v1\\evidence\\PERSISTENT_CHAINS.png",
+      "sha256": "f43d516c7be2e9488e2520d6c1d2be31d6e4951a9ea522d55f8883b125c1d070",
+      "bytes": 56660
+    },
+    {
+      "source": "D:\\Codex\\Urban-Renewal-Monitoring-Platform\\docs\\validation\\stable_tiny_20261129\\PRESENCE_EXPERIMENT.json",
+      "destination": "F:\\亚米遥感系统\\05_训练记录与模型\\按模块管理\\时序检测\\SN7_stable_tiny_20261129\\integration_v1\\evidence\\PRESENCE_EXPERIMENT.json",
+      "sha256": "0cb9ab8ac45ea5d3a9d5ab3db6d2f292296e0f7660380e7cd06d60b4f83ef79e",
+      "bytes": 10081
+    },
+    {
+      "source": "D:\\Codex\\Urban-Renewal-Monitoring-Platform\\docs\\validation\\stable_tiny_20261129\\RULE_REPLAY.json",
+      "destination": "F:\\亚米遥感系统\\05_训练记录与模型\\按模块管理\\时序检测\\SN7_stable_tiny_20261129\\integration_v1\\evidence\\RULE_REPLAY.json",
+      "sha256": "e7f0ef09ddd139ce06cac939e1fb98535570e032967e14a1c6734fe594d41f99",
+      "bytes": 13119
+    },
+    {
+      "source": "D:\\Codex\\Urban-Renewal-Monitoring-Platform\\docs\\validation\\stable_tiny_20261129\\SUBSET_DETAIL.json",
+      "destination": "F:\\亚米遥感系统\\05_训练记录与模型\\按模块管理\\时序检测\\SN7_stable_tiny_20261129\\integration_v1\\evidence\\SUBSET_DETAIL.json",
+      "sha256": "d0356273f8411004426296b794a62205cd9e0cbeaa2c03635a1c08520ad0a967",
+      "bytes": 24484
+    },
+    {
+      "source": "D:\\Codex\\Urban-Renewal-Monitoring-Platform\\docs\\validation\\stable_tiny_20261129\\SUBSET_NATIVE.json",
+      "destination": "F:\\亚米遥感系统\\05_训练记录与模型\\按模块管理\\时序检测\\SN7_stable_tiny_20261129\\integration_v1\\evidence\\SUBSET_NATIVE.json",
+      "sha256": "039885205d1978727bfdc24ae82ff533e68b8c81fc135dd75712f3cbb707df1e",
+      "bytes": 24448
+    },
+    {
+      "source": "D:\\Codex\\Urban-Renewal-Monitoring-Platform\\docs\\validation\\stable_tiny_20261129\\TESTS.json",
+      "destination": "F:\\亚米遥感系统\\05_训练记录与模型\\按模块管理\\时序检测\\SN7_stable_tiny_20261129\\integration_v1\\evidence\\TESTS.json",
+      "sha256": "958a44bc56e23f5deb1a385e0b99f4338269b851f0689df66f245a3b9bf239c2",
+      "bytes": 438
+    },
+    {
+      "source": "D:\\Codex\\Urban-Renewal-Monitoring-Platform\\docs\\validation\\stable_tiny_20261129\\TESTS_FINAL.json",
+      "destination": "F:\\亚米遥感系统\\05_训练记录与模型\\按模块管理\\时序检测\\SN7_stable_tiny_20261129\\integration_v1\\evidence\\TESTS_FINAL.json",
+      "sha256": "60b5184a677e263552ed01be2387a6d7f0ea121af84fa56783543edea45fe6a4",
+      "bytes": 413
+    },
+    {
+      "source": "D:\\Codex\\Urban-Renewal-Monitoring-Platform\\docs\\validation\\stable_tiny_20261129\\训练验收报告.html",
+      "destination": "F:\\亚米遥感系统\\05_训练记录与模型\\按模块管理\\时序检测\\SN7_stable_tiny_20261129\\integration_v1\\evidence\\训练验收报告.html",
+      "sha256": "def54556e105540dcdd863a539ac1b397c552877a09d8aeb4c2fb601b7fa2833",
+      "bytes": 7696
+    },
+    {
+      "source": "D:\\Codex\\Urban-Renewal-Monitoring-Platform\\docs\\STABLE_TINY_UPDATE_20261129.md",
+      "destination": "F:\\亚米遥感系统\\05_训练记录与模型\\按模块管理\\时序检测\\SN7_stable_tiny_20261129\\integration_v1\\STABLE_TINY_UPDATE_20261129.md",
+      "sha256": "fa5c6d5c8dcc6687665cce633482da5238732525c0bb2360c976c3bbb7382e04",
+      "bytes": 8438
+    },
+    {
+      "source": "D:\\Codex\\Urban-Renewal-Monitoring-Platform\\src\\urban_monitor\\change\\models\\presence_adapter.py",
+      "destination": "F:\\亚米遥感系统\\05_训练记录与模型\\按模块管理\\时序检测\\SN7_stable_tiny_20261129\\integration_v1\\source_snapshot\\src\\urban_monitor\\change\\models\\presence_adapter.py",
+      "sha256": "38601c0a105ae64dfe8560196503fbd63aca1b922b905844997acaecbbc8885d",
+      "bytes": 4455
+    },
+    {
+      "source": "D:\\Codex\\Urban-Renewal-Monitoring-Platform\\src\\urban_monitor\\temporal\\state_engine.py",
+      "destination": "F:\\亚米遥感系统\\05_训练记录与模型\\按模块管理\\时序检测\\SN7_stable_tiny_20261129\\integration_v1\\source_snapshot\\src\\urban_monitor\\temporal\\state_engine.py",
+      "sha256": "5934beaf0db76d92306e4a6fcf16341333cbd7a84ce7d70c505e0dff541cfd58",
+      "bytes": 7433
+    },
+    {
+      "source": "D:\\Codex\\Urban-Renewal-Monitoring-Platform\\configs\\temporal\\sn7_presence_detail_20261129.json",
+      "destination": "F:\\亚米遥感系统\\05_训练记录与模型\\按模块管理\\时序检测\\SN7_stable_tiny_20261129\\integration_v1\\source_snapshot\\configs\\temporal\\sn7_presence_detail_20261129.json",
+      "sha256": "b39ff632a70532d3d6a56900f76e431d33dbbbd83d59acd18fc0dc1d1f7948ad",
+      "bytes": 720
+    },
+    {
+      "source": "D:\\Codex\\Urban-Renewal-Monitoring-Platform\\configs\\temporal\\default_rules.yaml",
+      "destination": "F:\\亚米遥感系统\\05_训练记录与模型\\按模块管理\\时序检测\\SN7_stable_tiny_20261129\\integration_v1\\source_snapshot\\configs\\temporal\\default_rules.yaml",
+      "sha256": "b3b549b8bc10210e216b756880711104fcd6994ebc0266f8f82b538fd3ae9a85",
+      "bytes": 530
+    },
+    {
+      "source": "D:\\Codex\\Urban-Renewal-Monitoring-Platform\\configs\\registry\\models.yaml",
+      "destination": "F:\\亚米遥感系统\\05_训练记录与模型\\按模块管理\\时序检测\\SN7_stable_tiny_20261129\\integration_v1\\source_snapshot\\configs\\registry\\models.yaml",
+      "sha256": "b56c4a6719815bba46995e5c93d4aff877c6893a126e64cd66ceafb8d9a891bb",
+      "bytes": 10374
+    },
+    {
+      "source": "D:\\Codex\\Urban-Renewal-Monitoring-Platform\\research\\temporal_tracking\\learnability_20261127\\finalize_stable_tiny_integration.py",
+      "destination": "F:\\亚米遥感系统\\05_训练记录与模型\\按模块管理\\时序检测\\SN7_stable_tiny_20261129\\integration_v1\\source_snapshot\\research\\temporal_tracking\\learnability_20261127\\finalize_stable_tiny_integration.py",
+      "sha256": "a8f897a7c7e043f9cf9b3e30fb297737f66f015e717b56c82a964b900c0fa635",
+      "bytes": 4543
+    }
+  ],
+  "training_complete": true,
+  "backend_complete": true,
+  "regression_complete": true,
+  "production_weights_replaced": false,
+  "issue_boundary": "State-confirmation bugs repaired; single-date research candidate callable; tiny-demolition accuracy unresolved",
+  "pending_publication": "Git commit/push receipt is recorded separately"
+}

@@ -1,0 +1,14 @@
+{
+  "complete": true,
+  "counts": {
+    "tests": 40,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "command": "pytest targeted temporal/routing/BN-retry/SECOND/geometry regression",
+  "xml_sha256": "11b29912c171243585e1b8456cb3ab3b053fee45990bd16c9d64953da62794ec",
+  "evidence_confirmation_tests": 16,
+  "bn_retry_tests": 2,
+  "scope": "Code regression and synthetic CLI fixture; not remote-sensing accuracy"
+}

@@ -200,3 +200,31 @@ models:
     - Neither arm exceeds inherited SECOND reference for both event tasks; no promotion
     supersedes: null
     superseded_by: null
+
+  - model_id: sn7_native_presence_detail_20261129
+    display_name: SN7 single-date presence detail 3000
+    task:
+    - building_presence
+    architecture: detail_resnet34_presence_256
+    training_datasets:
+    - sn7
+    validation_datasets:
+    - sn7_internal_development
+    test_status: not_evaluated
+    run_id: temporal_presence_detail_matched_20261129_v1/detail
+    checkpoint: F:\亚米遥感系统\05_训练记录与模型\按模块管理\时序检测\SN7_stable_tiny_20261129\detail\last.pth
+    checkpoint_sha256: 7b344d1ee130d08ce42b319766e136ce561b643bb8ca430753d3c08c85915616
+    config: configs/temporal/sn7_presence_detail_20261129.json
+    metrics_file: docs/validation/stable_tiny_20261129/INDEPENDENT_AUDIT.json
+    status: validation_candidate
+    inference_ready: true
+    production_default: false
+    inference_entrypoint: urban_monitor.change.models.presence_adapter.NativePresenceAdapter
+    known_limitations:
+    - Per-date SN7-scale presence only; sigmoid scores are not calibrated physical-event probabilities
+    - No stable identity, demolition, new-building, or absence-confirmation head
+    - Approximately 3-5 metre development imagery; no sub-metre or new-city qualification
+    - Tiny-demolition recall not improved; no automatic promotion or city-route replacement
+    - Explicit RGB uint8 tiles and boolean validity required; invalid pixels remain NaN
+    supersedes: null
+    superseded_by: null

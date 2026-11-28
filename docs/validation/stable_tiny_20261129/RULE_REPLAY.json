@@ -1,0 +1,486 @@
+{
+  "complete": true,
+  "baseline_commit": "28838af639c17afa8b80fe9bd2a9c90023db75bd",
+  "baseline_source_sha256": "6e654bdd3eb8b816b7c36de58a86a7c9137e6a481773c1da3a8c28f55d2482c1",
+  "current_source_sha256": "5934beaf0db76d92306e4a6fcf16341333cbd7a84ce7d70c505e0dff541cfd58",
+  "cases": [
+    {
+      "case": "duplicate_epoch",
+      "expected": "uncertain",
+      "before": {
+        "track_id": "duplicate_epoch",
+        "state": "stable_building",
+        "confidence": 0.6666666666666666,
+        "observations_used": 2,
+        "segments": [
+          {
+            "state": "building",
+            "start_date": "2020-01-01",
+            "end_date": "2020-01-01",
+            "observation_count": 2
+          }
+        ],
+        "events": [],
+        "notes": []
+      },
+      "after": {
+        "track_id": "duplicate_epoch",
+        "state": "uncertain",
+        "confidence": 0.3333333333333333,
+        "observations_used": 1,
+        "segments": [
+          {
+            "state": "building",
+            "start_date": "2020-01-01",
+            "end_date": "2020-01-01",
+            "observation_count": 1
+          }
+        ],
+        "events": [],
+        "notes": [
+          "DUPLICATE_EPOCH",
+          "TEMPORAL_INSUFFICIENT"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "case": "insufficient_duration",
+      "expected": "uncertain",
+      "before": {
+        "track_id": "insufficient_duration",
+        "state": "stable_building",
+        "confidence": 0.6666666666666666,
+        "observations_used": 2,
+        "segments": [
+          {
+            "state": "building",
+            "start_date": "2020-01-01",
+            "end_date": "2020-01-02",
+            "observation_count": 2
+          }
+        ],
+        "events": [],
+        "notes": []
+      },
+      "after": {
+        "track_id": "insufficient_duration",
+        "state": "uncertain",
+        "confidence": 0.6666666666666666,
+        "observations_used": 2,
+        "segments": [
+          {
+            "state": "building",
+            "start_date": "2020-01-01",
+            "end_date": "2020-01-02",
+            "observation_count": 2
+          }
+        ],
+        "events": [],
+        "notes": [
+          "TEMPORAL_INSUFFICIENT"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "case": "unknown_absence",
+      "expected": "uncertain",
+      "before": {
+        "track_id": "unknown_absence",
+        "state": "demolished",
+        "confidence": 1.0,
+        "observations_used": 4,
+        "segments": [
+          {
+            "state": "building",
+            "start_date": "2019-01-01",
+            "end_date": "2020-01-01",
+            "observation_count": 2
+          },
+          {
+            "state": "vacant_land",
+            "start_date": "2021-01-01",
+            "end_date": "2022-01-01",
+            "observation_count": 2
+          }
+        ],
+        "events": [
+          {
+            "event": "demolition",
+            "from": "building",
+            "to": "vacant_land",
+            "date": "2021-01-01"
+          }
+        ],
+        "notes": []
+      },
+      "after": {
+        "track_id": "unknown_absence",
+        "state": "uncertain",
+        "confidence": 0.0,
+        "observations_used": 2,
+        "segments": [
+          {
+            "state": "building",
+            "start_date": "2019-01-01",
+            "end_date": "2020-01-01",
+            "observation_count": 2
+          }
+        ],
+        "events": [],
+        "notes": [
+          "LATEST_OBSERVATION_UNUSABLE"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "case": "occluded_gap",
+      "expected": "uncertain",
+      "before": {
+        "track_id": "occluded_gap",
+        "state": "stable_building",
+        "confidence": 0.6666666666666666,
+        "observations_used": 2,
+        "segments": [
+          {
+            "state": "building",
+            "start_date": "2020-01-01",
+            "end_date": "2020-08-01",
+            "observation_count": 2
+          }
+        ],
+        "events": [],
+        "notes": []
+      },
+      "after": {
+        "track_id": "occluded_gap",
+        "state": "uncertain",
+        "confidence": 0.3333333333333333,
+        "observations_used": 2,
+        "segments": [
+          {
+            "state": "building",
+            "start_date": "2020-01-01",
+            "end_date": "2020-01-01",
+            "observation_count": 1
+          },
+          {
+            "state": "building",
+            "start_date": "2020-08-01",
+            "end_date": "2020-08-01",
+            "observation_count": 1
+          }
+        ],
+        "events": [],
+        "notes": [
+          "TEMPORAL_INSUFFICIENT"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "case": "latest_registration_issue",
+      "expected": "uncertain",
+      "before": {
+        "track_id": "latest_registration_issue",
+        "state": "stable_building",
+        "confidence": 0.6666666666666666,
+        "observations_used": 2,
+        "segments": [
+          {
+            "state": "building",
+            "start_date": "2020-01-01",
+            "end_date": "2021-01-01",
+            "observation_count": 2
+          }
+        ],
+        "events": [],
+        "notes": []
+      },
+      "after": {
+        "track_id": "latest_registration_issue",
+        "state": "uncertain",
+        "confidence": 0.0,
+        "observations_used": 2,
+        "segments": [
+          {
+            "state": "building",
+            "start_date": "2020-01-01",
+            "end_date": "2021-01-01",
+            "observation_count": 2
+          }
+        ],
+        "events": [],
+        "notes": [
+          "LATEST_OBSERVATION_UNUSABLE"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "case": "unconfirmed_before",
+      "expected": "demolition_candidate",
+      "before": {
+        "track_id": "unconfirmed_before",
+        "state": "demolished",
+        "confidence": 1.0,
+        "observations_used": 3,
+        "segments": [
+          {
+            "state": "building",
+            "start_date": "2020-01-01",
+            "end_date": "2020-01-01",
+            "observation_count": 1
+          },
+          {
+            "state": "vacant_land",
+            "start_date": "2021-01-01",
+            "end_date": "2022-01-01",
+            "observation_count": 2
+          }
+        ],
+        "events": [
+          {
+            "event": "demolition",
+            "from": "building",
+            "to": "vacant_land",
+            "date": "2021-01-01"
+          }
+        ],
+        "notes": []
+      },
+      "after": {
+        "track_id": "unconfirmed_before",
+        "state": "demolition_candidate",
+        "confidence": 0.6666666666666666,
+        "observations_used": 3,
+        "segments": [
+          {
+            "state": "building",
+            "start_date": "2020-01-01",
+            "end_date": "2020-01-01",
+            "observation_count": 1
+          },
+          {
+            "state": "vacant_land",
+            "start_date": "2021-01-01",
+            "end_date": "2022-01-01",
+            "observation_count": 2
+          }
+        ],
+        "events": [],
+        "notes": []
+      },
+      "passed": true
+    },
+    {
+      "case": "conflicting_epoch",
+      "expected": "uncertain",
+      "before": {
+        "track_id": "conflicting_epoch",
+        "state": "demolition_candidate",
+        "confidence": 0.6666666666666666,
+        "observations_used": 2,
+        "segments": [
+          {
+            "state": "building",
+            "start_date": "2020-01-01",
+            "end_date": "2020-01-01",
+            "observation_count": 1
+          },
+          {
+            "state": "vacant_land",
+            "start_date": "2020-01-01",
+            "end_date": "2020-01-01",
+            "observation_count": 1
+          }
+        ],
+        "events": [
+          {
+            "event": "demolition",
+            "from": "building",
+            "to": "vacant_land",
+            "date": "2020-01-01"
+          }
+        ],
+        "notes": []
+      },
+      "after": {
+        "track_id": "conflicting_epoch",
+        "state": "uncertain",
+        "confidence": 0.0,
+        "observations_used": 0,
+        "segments": [],
+        "events": [],
+        "notes": [
+          "DUPLICATE_EPOCH",
+          "CONFLICTING_EPOCH:2020-01-01",
+          "No usable surface-state observations"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "case": "gap_over_limit",
+      "expected": "stable_vacant",
+      "before": {
+        "track_id": "gap_over_limit",
+        "state": "demolished",
+        "confidence": 1.0,
+        "observations_used": 4,
+        "segments": [
+          {
+            "state": "building",
+            "start_date": "2015-01-01",
+            "end_date": "2016-01-01",
+            "observation_count": 2
+          },
+          {
+            "state": "vacant_land",
+            "start_date": "2021-01-01",
+            "end_date": "2022-01-01",
+            "observation_count": 2
+          }
+        ],
+        "events": [
+          {
+            "event": "demolition",
+            "from": "building",
+            "to": "vacant_land",
+            "date": "2021-01-01"
+          }
+        ],
+        "notes": []
+      },
+      "after": {
+        "track_id": "gap_over_limit",
+        "state": "stable_vacant",
+        "confidence": 0.6666666666666666,
+        "observations_used": 4,
+        "segments": [
+          {
+            "state": "building",
+            "start_date": "2015-01-01",
+            "end_date": "2016-01-01",
+            "observation_count": 2
+          },
+          {
+            "state": "vacant_land",
+            "start_date": "2021-01-01",
+            "end_date": "2022-01-01",
+            "observation_count": 2
+          }
+        ],
+        "events": [],
+        "notes": []
+      },
+      "passed": true
+    },
+    {
+      "case": "confirmed_demolition",
+      "expected": "demolished",
+      "before": {
+        "track_id": "confirmed_demolition",
+        "state": "demolished",
+        "confidence": 1.0,
+        "observations_used": 4,
+        "segments": [
+          {
+            "state": "building",
+            "start_date": "2019-01-01",
+            "end_date": "2020-01-01",
+            "observation_count": 2
+          },
+          {
+            "state": "vacant_land",
+            "start_date": "2021-01-01",
+            "end_date": "2022-01-01",
+            "observation_count": 2
+          }
+        ],
+        "events": [
+          {
+            "event": "demolition",
+            "from": "building",
+            "to": "vacant_land",
+            "date": "2021-01-01"
+          }
+        ],
+        "notes": []
+      },
+      "after": {
+        "track_id": "confirmed_demolition",
+        "state": "demolished",
+        "confidence": 0.6666666666666666,
+        "observations_used": 4,
+        "segments": [
+          {
+            "state": "building",
+            "start_date": "2019-01-01",
+            "end_date": "2020-01-01",
+            "observation_count": 2
+          },
+          {
+            "state": "vacant_land",
+            "start_date": "2021-01-01",
+            "end_date": "2022-01-01",
+            "observation_count": 2
+          }
+        ],
+        "events": [
+          {
+            "event": "demolition",
+            "from": "building",
+            "to": "vacant_land",
+            "date": "2021-01-01",
+            "last_before_date": "2020-01-01",
+            "first_after_date": "2021-01-01",
+            "confirmed_at": "2022-01-01"
+          }
+        ],
+        "notes": []
+      },
+      "passed": true
+    },
+    {
+      "case": "confirmed_stable_building",
+      "expected": "stable_building",
+      "before": {
+        "track_id": "confirmed_stable_building",
+        "state": "stable_building",
+        "confidence": 0.6666666666666666,
+        "observations_used": 2,
+        "segments": [
+          {
+            "state": "building",
+            "start_date": "2020-01-01",
+            "end_date": "2021-01-01",
+            "observation_count": 2
+          }
+        ],
+        "events": [],
+        "notes": []
+      },
+      "after": {
+        "track_id": "confirmed_stable_building",
+        "state": "stable_building",
+        "confidence": 0.6666666666666666,
+        "observations_used": 2,
+        "segments": [
+          {
+            "state": "building",
+            "start_date": "2020-01-01",
+            "end_date": "2021-01-01",
+            "observation_count": 2
+          }
+        ],
+        "events": [],
+        "notes": []
+      },
+      "passed": true
+    }
+  ],
+  "scope": "Synthetic rule fixtures using real old/new engine; not image/model accuracy"
+}

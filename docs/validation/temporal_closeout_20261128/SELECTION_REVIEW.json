@@ -1,0 +1,23 @@
+{
+  "stage": "final_endpoint_replay_and_integration_verified",
+  "candidate_default_enabled": false,
+  "production_weights_replaced": false,
+  "reason": "At fixed10000 consistency trades a small new-building F1 gain for demolition F1 and recall regression. Neither arm exceeds inherited SECOND reference on both event tasks.",
+  "deltas": {
+    "new": {
+      "f1": 0.004570548155749088,
+      "precision": 0.010449533644564357,
+      "recall": -0.0040112295821403965,
+      "fp": -126597,
+      "fn": 25007
+    },
+    "dem": {
+      "f1": -0.0441258375225998,
+      "precision": 0.030323287086415407,
+      "recall": -0.1260086327326187,
+      "fp": -256029,
+      "fn": 180852
+    }
+  },
+  "decision": "retain existing production routing; register both SCanNet arms as optional validation candidates; consistency coefficient not enabled by default"
+}

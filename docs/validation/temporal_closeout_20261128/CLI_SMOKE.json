@@ -1,0 +1,9 @@
+{
+  "complete": true,
+  "purpose": "synthetic IO smoke with real archived weights; not accuracy evidence",
+  "dates": "synthetic fixture dates, not source acquisitions",
+  "registry_rows": 2,
+  "valid_pixels": 67582,
+  "checkpoint_sha256": "6fd152d33f04e35ec88067b61e78afa3291895e490f0b179e4e76d3240f18c64",
+  "partial_tiles_and_invalid_mask_verified": true
+}

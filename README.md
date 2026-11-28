@@ -1,5 +1,7 @@
 # 城市更新遥感监测平台
 
+后续模型迭代先读 [工作区继承与模型迭代基线](docs/WORKSPACE_INHERITANCE.md)：包含原始参数、模块权重、当前进展和 D/F 双工作区的对应关系。
+
 本系统面向多城市的亚米级建筑制图与变化监测。西安是已实施的应用与验证案例，各模块的通用职责、城市适配范围和 F 盘归档方式见[模型与城市应用范围](docs/MODEL_AND_CITY_SCOPE.md)。
 
 ## 亚米遥感系统代码入口
@@ -7,6 +9,7 @@
 建筑识别、外立面与位置治理、时序追踪和面积交付的入口、研究版本与使用方式见 [亚米遥感系统代码基线](docs/SUBMETER_SYSTEM.md)。
 
 - [模块状态与迭代记录](docs/MODULE_STATUS.md)
+- [2026-11-28 整体集成、验证与收尾](docs/SYSTEM_INTEGRATION_20261128.md)
 - [逐文件索引](docs/CODE_INDEX.md)
 - [应用目录](applications/)和[研究目录](research/)
 

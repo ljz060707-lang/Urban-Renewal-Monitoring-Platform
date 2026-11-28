@@ -87,7 +87,7 @@ class SECONDAdapter(ChangeAdapter):
                 ))
         if not records:
             raise ValueError(f"second: no samples found under {self.root}")
-        # SECOND 的二值变化标签允许缺省，因为它可由两期语义标签可靠派生。
+        # 原生 SECOND 的 0 表示未变化，非零类别只在变化区域标注。
         # 这里不伪造 gt_cd_path；只校验实际存在的两期影像和语义标签。
         for record in records:
             paths = (record.t1_path, record.t2_path, record.gt_t1_path, record.gt_t2_path)
@@ -105,17 +105,32 @@ class SECONDAdapter(ChangeAdapter):
         gt2 = semantic_ids(sample.gt_t2_path, self.color_mapping)
         if gt1.shape != gt2.shape:
             raise ValueError(f"{sample.sample_id}: semantic label size mismatch")
-        cd = (gt1 != gt2).astype(np.uint8)
+        ignore_index = int(self.config.get("semantic_ignore_index", self.config.get("ignore_index", 255)))
+        valid = (gt1 != ignore_index) & (gt2 != ignore_index)
+        semantics = self.config.get("label_semantics", "change_only")
+        if semantics not in {"change_only", "full_semantic"}:
+            raise ValueError(f"Unsupported SECOND label_semantics: {semantics}")
+        derived = (valid & ((gt1 != 0) | (gt2 != 0)) if semantics == "change_only"
+                   else valid & (gt1 != gt2)).astype(np.uint8)
         if sample.gt_cd_path:
             provided = read_binary(sample.gt_cd_path)
-            mismatch = float(np.mean(cd != provided))
+            if provided.shape != gt1.shape:
+                raise ValueError(f"{sample.sample_id}: binary/semantic label size mismatch")
+            mismatch = float(np.mean(derived != provided))
+            cd = provided
         else:
             mismatch = 0.0
+            cd = derived
+        # Unchanged SECOND pixels have no per-date land-cover category.
+        semantic1, semantic2 = gt1.copy(), gt2.copy()
+        if semantics == "change_only":
+            semantic1[gt1 == 0] = ignore_index
+            semantic2[gt2 == 0] = ignore_index
         target = output_dir / sample.split / sample.sample_id.rsplit(":", 1)[-1]
         paths = {
             "gt_cd_path": write_mask(target.with_name(target.name + "_cd.png"), cd),
-            "gt_t1_path": write_mask(target.with_name(target.name + "_t1.png"), gt1),
-            "gt_t2_path": write_mask(target.with_name(target.name + "_t2.png"), gt2),
+            "gt_t1_path": write_mask(target.with_name(target.name + "_t1.png"), semantic1),
+            "gt_t2_path": write_mask(target.with_name(target.name + "_t2.png"), semantic2),
         }
         if self.mapping_verified:
             building = int(self.building_class_id)
@@ -150,11 +165,9 @@ class SECONDAdapter(ChangeAdapter):
                 target.with_name(target.name + "_dem.png"),
                 dem,
             )
-            paths["gt_new_path"] = write_mask(target.with_name(target.name + "_new.png"), new)
-            paths["gt_dem_path"] = write_mask(target.with_name(target.name + "_dem.png"), dem)
         return replace(
             sample,
             **paths,
             has_directional=self.mapping_verified,
-            notes=f"provided_cd_mismatch={mismatch:.8f};mapping_verified={self.mapping_verified}",
+            notes=f"provided_cd_mismatch={mismatch:.8f};mapping_verified={self.mapping_verified};label_semantics={semantics};binary_source={'provided' if sample.gt_cd_path else 'derived'}",
         )

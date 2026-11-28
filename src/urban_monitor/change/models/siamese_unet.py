@@ -46,7 +46,8 @@ def _build_class():
         """Shared ResNet34 encoder with multi-scale difference/concatenation fusion."""
 
         def __init__(self, semantic_classes: int = 7, *, pretrained: bool = False, allow_download: bool = False,
-                     weights_path: str | Path | None = None, dropout: float = 0.1):
+                     weights_path: str | Path | None = None, dropout: float = 0.1,
+                     temporal_fusion: str = "difference"):
             super().__init__()
             from torchvision.models import ResNet34_Weights, resnet34
 
@@ -80,6 +81,14 @@ def _build_class():
             self.semantic_t2_head = nn.Conv2d(32, semantic_classes, 1)
             self.uncertainty_head = nn.Conv2d(32, 1, 1)
             self.semantic_classes = semantic_classes
+            if temporal_fusion not in {"difference", "interleaved_scan"}:
+                raise ValueError(f"Unknown temporal fusion: {temporal_fusion}")
+            self.temporal_fusion = temporal_fusion
+            if temporal_fusion == "interleaved_scan":
+                from .temporal_scan import TemporalScanFusion
+                self.temporal_scans = nn.ModuleList(
+                    [TemporalScanFusion(channels) for channels in (128, 256, 512)]
+                )
 
         def _encode(self, image):
             f0 = self.stem(image)
@@ -96,7 +105,11 @@ def _build_class():
         def forward(self, t1, t2):
             if t1.shape != t2.shape:
                 raise ValueError(f"T1/T2 tensor shape mismatch: {tuple(t1.shape)} != {tuple(t2.shape)}")
-            fused = self._fuse(self._encode(t1), self._encode(t2))
+            first, second = self._encode(t1), self._encode(t2)
+            fused = self._fuse(first, second)
+            if self.temporal_fusion == "interleaved_scan":
+                for level, scan in enumerate(self.temporal_scans, start=2):
+                    fused[level] = scan(first[level], second[level])
             value = self.bottleneck(fused[4])
             value = self.dec4(value, fused[3])
             value = self.dec3(value, fused[2])
@@ -134,4 +147,5 @@ def build_change_model(config: dict):
         allow_download=bool(values.get("allow_download", False)),
         weights_path=values.get("weights_path"),
         dropout=float(values.get("dropout", 0.1)),
+        temporal_fusion=str(values.get("temporal_fusion", "difference")),
     )

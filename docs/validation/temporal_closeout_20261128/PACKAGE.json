@@ -1,0 +1,12 @@
+{
+  "complete": true,
+  "asset_root": "F:\\亚米遥感系统\\05_训练记录与模型\\按模块管理\\时序检测\\SCanNet_SECOND_20261128",
+  "production_weights_replaced": false,
+  "retained_parent_sha256": "54bbcfba7504959d2c7d5656f67299b1fb926f43d49f151011c5f2868079b5b8",
+  "candidate_configs": [
+    "configs/temporal/scannet_control_20261128.json",
+    "configs/temporal/scannet_consistent_20261128.json"
+  ],
+  "independent_test": false,
+  "source_receipt_sha256": "dcff454cd83ada1dc18dd83b4e5fd5679b883f4a6a3fdc076082df80ae6d60fc"
+}

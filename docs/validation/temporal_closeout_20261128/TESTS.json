@@ -1,0 +1,23 @@
+{
+  "complete": true,
+  "suites": [
+    {
+      "receipt": "work\\closeout_regression_20261128.xml",
+      "sha256": "741dbb2194009ac618844783bd3bbbc2a7546e80866477ef94361b6441521731",
+      "tests": 59,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "receipt": "work\\closeout_model_smoke_20261128.xml",
+      "sha256": "49a575eabafb09d20b76d6c652169e09752c807fe386978f3e50e6168abad26b",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "test_count": 60,
+  "scope": "selected temporal/model/adapter/geometry integration regressions; not full repository suite"
+}

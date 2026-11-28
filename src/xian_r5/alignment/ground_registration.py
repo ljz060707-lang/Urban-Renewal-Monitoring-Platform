@@ -175,6 +175,11 @@ def match_tile_pair(path0: Path, path1: Path, *, extractor: str = "sift") -> dic
         src = np.float32([keypoints0[m.queryIdx].pt for m in good])
         dst = np.float32([keypoints1[m.trainIdx].pt for m in good])
         candidates = _fit_candidates(src, dst, image0.shape[:2], cv2)
+        from .overlap_quality import diagnose_overlap
+        result['overlap_quality'] = diagnose_overlap(
+            src, dst, coordinate_space='SIFT_RESIZED_ANALYSIS_PIXELS_NOT_NATIVE_GSD')
+        result['analysis_image_shape0'] = list(image0.shape[:2])
+        result['analysis_image_shape1'] = list(image1.shape[:2])
         def score(item: tuple[str, dict[str, Any]]) -> tuple[float, float, float]:
             value = item[1]
             return (float(value.get("inlier_ratio") or 0.0), -float(value.get("median_reprojection_error") or 1e9), float(value.get("spatial_match_coverage") or 0.0))
@@ -208,8 +213,10 @@ def _figure(path0: Path, path1: Path, result: dict[str, Any], output: Path) -> N
             canvas.paste(right, (384, 0))
             draw = ImageDraw.Draw(canvas)
             for p0, p1 in zip(result.get("match_points0", [])[:30], result.get("match_points1", [])[:30]):
-                x0, y0 = float(p0[0]) * 384 / 256, float(p0[1]) * 384 / 256
-                x1, y1 = 384 + float(p1[0]) * 384 / 256, float(p1[1]) * 384 / 256
+                h0,w0=result.get('analysis_image_shape0',[256,256])
+                h1,w1=result.get('analysis_image_shape1',[256,256])
+                x0, y0 = float(p0[0]) * 384 / w0, float(p0[1]) * 384 / h0
+                x1, y1 = 384 + float(p1[0]) * 384 / w1, float(p1[1]) * 384 / h1
                 draw.line((x0, y0, x1, y1), fill=(255, 80, 20), width=1)
                 draw.ellipse((x0 - 2, y0 - 2, x0 + 2, y0 + 2), fill=(20, 150, 255))
                 draw.ellipse((x1 - 2, y1 - 2, x1 + 2, y1 + 2), fill=(20, 200, 80))

@@ -1,0 +1,79 @@
+{
+  "complete": true,
+  "matched_cumulative_contrast": true,
+  "arms": {
+    "control": {
+      "complete": true,
+      "step": 10000,
+      "full_validation_replay_exact": true,
+      "metrics": {
+        "new": {
+          "tp": 5116528,
+          "fp": 2451082,
+          "fn": 1117720,
+          "tn": 69957870,
+          "precision": 0.6761088375325895,
+          "recall": 0.8207129392350128,
+          "f1": 0.7414259732276626
+        },
+        "dem": {
+          "tp": 874791,
+          "fp": 860598,
+          "fn": 560444,
+          "tn": 76347367,
+          "precision": 0.5040892848807962,
+          "recall": 0.6095106376307713,
+          "f1": 0.5518099907147616
+        },
+        "cd": {
+          "tp": 13082967,
+          "fp": 13514520,
+          "fn": 2420542,
+          "tn": 49625171,
+          "precision": 0.4918873350704147,
+          "recall": 0.8438713455128126,
+          "f1": 0.6215039188146523
+        }
+      },
+      "checkpoint_sha256": "6fd152d33f04e35ec88067b61e78afa3291895e490f0b179e4e76d3240f18c64"
+    },
+    "consistent": {
+      "complete": true,
+      "step": 10000,
+      "full_validation_replay_exact": true,
+      "metrics": {
+        "new": {
+          "tp": 5091521,
+          "fp": 2324485,
+          "fn": 1142727,
+          "tn": 70084467,
+          "precision": 0.6865583711771539,
+          "recall": 0.8167017096528724,
+          "f1": 0.7459965213834117
+        },
+        "dem": {
+          "tp": 693939,
+          "fp": 604569,
+          "fn": 741296,
+          "tn": 76603396,
+          "precision": 0.5344125719672116,
+          "recall": 0.4835020048981526,
+          "f1": 0.5076841531921618
+        },
+        "cd": {
+          "tp": 13313918,
+          "fp": 15083633,
+          "fn": 2189591,
+          "tn": 48056058,
+          "precision": 0.46884035880417996,
+          "recall": 0.8587680376100663,
+          "f1": 0.6065419832687411
+        }
+      },
+      "checkpoint_sha256": "be5ed8b3d7bdfa14416d9ba304255fb8ace064b4110c0564bb5405496771cf24"
+    }
+  },
+  "production_weights_replaced": false,
+  "recovery_completed": true,
+  "integration_verified": true
+}

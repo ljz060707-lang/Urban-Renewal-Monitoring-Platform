@@ -56,8 +56,11 @@ class RuleTracker:
         return distances, quadrants
 
     def _neighborhood_consistency(self, source_geoms: list[Any], target_geoms: list[Any], i: int, j: int) -> float:
-        d1, q1 = self._neighborhood_signature(source_geoms, i)
-        d2, q2 = self._neighborhood_signature(target_geoms, j)
+        return self._signature_consistency(self._neighborhood_signature(source_geoms,i),self._neighborhood_signature(target_geoms,j))
+
+    @staticmethod
+    def _signature_consistency(first,second):
+        d1,q1=first;d2,q2=second
         if len(d1) == 0 and len(d2) == 0:
             return 1.0
         k = min(len(d1), len(d2))
@@ -67,17 +70,40 @@ class RuleTracker:
             quad_score = float(np.mean(q1[:k] == q2[:k]))
         return float(0.7 * dist_score + 0.3 * quad_score)
 
+    @staticmethod
+    def _point_signature(points,tree,idx):
+        x,y=points[idx];values=[]
+        for j in sorted(tree.query_ball_point(points[idx],250.00000001)):
+            if j==idx:continue
+            dx=float(points[j][0]-x);dy=float(points[j][1]-y);distance=math.hypot(dx,dy)
+            if distance<=250.0:values.append((distance,math.atan2(dy,dx)))
+        values.sort(key=lambda v:v[0]);values=values[:5]
+        distances=np.array([v[0] for v in values],dtype=float)
+        quadrants=np.array([0 if (-math.pi/4<=v[1]<math.pi/4) else 1 if v[1]<3*math.pi/4 else 2 if v[1]>=3*math.pi/4 or v[1]<-3*math.pi/4 else 3 for v in values],dtype=int)
+        return distances,quadrants
+
     def _edge_candidates(self, source: gpd.GeoDataFrame, target: gpd.GeoDataFrame, scene: Scene, from_date: str, to_date: str) -> list[dict[str, Any]]:
         source_geoms = list(source.geometry)
         target_geoms = list(target.geometry)
+        if not source_geoms or not target_geoms:return []
+        from scipy.spatial import cKDTree
+        source_centroids=[g.centroid for g in source_geoms]
+        target_centroids=[g.centroid for g in target_geoms]
+        source_points=np.array([(c.x,c.y) for c in source_centroids]);target_points=np.array([(c.x,c.y) for c in target_centroids])
+        source_tree=cKDTree(source_points);target_tree=cKDTree(target_points)
+        source_ids=list(source.r3_object_id);target_ids=list(target.r3_object_id)
+        source_signatures={};target_signatures={}
         # Coordinates already share an explicit metre CRS; no city latitude.
         sx = sy = 0.0
         uncertainty = float("inf")
-        rows: list[dict[str, Any]] = []
+        by_source={};by_target={}
         for i, a in enumerate(source_geoms):
-            ca = a.centroid
-            for j, b in enumerate(target_geoms):
-                cb = b.centroid
+            ca = source_centroids[i]
+            # No admissible rule radius exceeds 180 m. Sort indices to retain
+            # the historical tie order exactly, including equal-score edges.
+            for j in sorted(target_tree.query_ball_point(source_points[i],180.00000001)):
+                b=target_geoms[j]
+                cb = target_centroids[j]
                 dx = float(cb.x - ca.x - sx)
                 dy = float(cb.y - ca.y - sy)
                 dist = math.hypot(dx, dy)
@@ -89,19 +115,20 @@ class RuleTracker:
                 iou = safe_ratio(inter, float(a.union(b).area))
                 area_ratio = min(float(a.area), float(b.area)) / max(float(a.area), float(b.area), 1e-9)
                 shape_score = 1.0 - min(1.0, abs(compactness(a) - compactness(b)) * 4.0)
-                neigh = self._neighborhood_consistency(source_geoms, target_geoms, i, j)
+                if i not in source_signatures:source_signatures[i]=self._point_signature(source_points,source_tree,i)
+                if j not in target_signatures:target_signatures[j]=self._point_signature(target_points,target_tree,j)
+                neigh = self._signature_consistency(source_signatures[i],target_signatures[j])
                 distance_score = math.exp(-dist / max(10.0, scale))
                 # Give actual footprint overlap and the local landmark
                 # ordering more weight than centroid distance alone.  This is
                 # the protection against a nearby north/south neighbour
                 # winning solely because its centroid is a few pixels closer.
                 score = float(0.22 * distance_score + 0.30 * iou + 0.16 * area_ratio + 0.10 * shape_score + 0.22 * neigh)
-                rows.append(
-                    {
+                row = {
                         "source_index": i,
                         "target_index": j,
-                        "source_object_id": source.iloc[i].r3_object_id,
-                        "target_object_id": target.iloc[j].r3_object_id,
+                        "source_object_id": source_ids[i],
+                        "target_object_id": target_ids[j],
                         "distance_m": dist,
                         "iou": iou,
                         "area_ratio": area_ratio,
@@ -110,19 +137,17 @@ class RuleTracker:
                         "alignment_uncertainty_px": uncertainty,
                         "score": score,
                     }
-                )
+                if score>=.30:
+                    for table,key in [(by_source,i),(by_target,j)]:
+                        values=table.setdefault(key,[]);values.append(row)
+                        values.sort(key=lambda x:x['score'],reverse=True)
+                        del values[4:]
         # Keep the graph bounded.  All retained candidates are still emitted,
         # but distant/weak alternatives cannot turn every large component
         # into an artificial split/merge cloud.
-        by_source: dict[int, list[dict[str, Any]]] = {}
-        by_target: dict[int, list[dict[str, Any]]] = {}
-        for row in rows:
-            if row["score"] >= 0.30:
-                by_source.setdefault(int(row["source_index"]), []).append(row)
-                by_target.setdefault(int(row["target_index"]), []).append(row)
-        source_keep = {id(row) for values in by_source.values() for row in sorted(values, key=lambda x: x["score"], reverse=True)[:4]}
-        target_keep = {id(row) for values in by_target.values() for row in sorted(values, key=lambda x: x["score"], reverse=True)[:4]}
-        return [row for row in rows if id(row) in source_keep and id(row) in target_keep]
+        target_keep={id(row) for values in by_target.values() for row in values}
+        rows=[row for values in by_source.values() for row in values if id(row) in target_keep]
+        return sorted(rows,key=lambda row:(row['source_index'],row['target_index']))
 
     def run_tracking(self) -> None:  # noqa: C901
         all_objects: list[dict[str, Any]] = []

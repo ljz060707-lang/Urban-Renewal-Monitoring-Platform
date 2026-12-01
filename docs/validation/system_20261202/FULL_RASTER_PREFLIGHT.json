@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-02",
+  "stage": "CLOUD_EVIDENCE_RUNNING",
+  "nominal_epoch_labels": ["2018", "2019", "2020"],
+  "actual_acquisition_dates": "PROVENANCE_ONLY_NOT_PRODUCTION_GATE_FOR_THIS_BATCH",
+  "cloud_gpu": "NVIDIA A10 23028 MiB",
+  "pilot_windows": 18,
+  "serial_batch_comparisons": 6,
+  "minimum_mask_iou": 0.9998124804667153,
+  "selected_roof_batch": 64,
+  "visual_final_release": false,
+  "visual_findings": [
+    "2020 east water-edge vegetation is a B0 false positive; native flip refinement does not remove it",
+    "Context scales 2 and 4 remove that example but can merge dense urban roofs",
+    "Retain native boundaries and context evidence separately for subsequent object governance"
+  ],
+  "default_native_flip_refinement": false,
+  "portable_tests": {"passed": 16, "failed": 0},
+  "cloud_full_worker_smoke": {"epochs": 3, "inference_and_assembly_passed": true, "source_size_each": [1024, 1024]},
+  "tracking_index_parity": {"reference_commit": "84c34fb", "source_objects": 55, "target_objects": 55, "retained_edges": 77, "exact_all_fields": true, "is_accuracy_test": false},
+  "full_source_size_each": [154880, 101120],
+  "scheduled_cores_each": 2992,
+  "final_delivery_ready": false,
+  "remaining": ["object governance", "position evidence", "two interval temporal products", "final areas and visual verification"]
+}

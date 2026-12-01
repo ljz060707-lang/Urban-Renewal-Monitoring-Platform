@@ -46,6 +46,7 @@ def test_positive_object_matching_is_deterministic() -> None:
     assert first["matches"][0]["iou"] > 0.5
 
 
+@pytest.mark.integration_artifact
 def test_real_gt_inventory_and_positive_only_gate() -> None:
     pyogrio = pytest.importorskip("pyogrio")
     building = ZOOM20_ROOT / "gt_building19.gpkg"
@@ -65,6 +66,7 @@ def test_real_gt_inventory_and_positive_only_gate() -> None:
     assert readiness["pixel_precision_recall_f1_iou_allowed"] is False
 
 
+@pytest.mark.integration_artifact
 def test_gt_deferred_until_inference_seal_and_flags() -> None:
     preseal = json.loads((RUN_ROOT / "03_inference/PRE_GT_INFERENCE_SEAL.json").read_text(encoding="utf-8"))
     assert preseal["status"] == "sealed"
@@ -80,6 +82,7 @@ def test_gt_deferred_until_inference_seal_and_flags() -> None:
     assert evaluation["original_source_modified"] is False
 
 
+@pytest.mark.integration_artifact
 def test_r2_construction_uses_model_scale_grid() -> None:
     rasterio = pytest.importorskip("rasterio")
     native = RUN_ROOT / "03_inference/zoom20_native/06_construction_single_date/2019-03-16/construction_candidate_mask.tif"
@@ -89,6 +92,7 @@ def test_r2_construction_uses_model_scale_grid() -> None:
         assert (normalized_ds.width, normalized_ds.height) == (3840, 3328)
 
 
+@pytest.mark.integration_artifact
 def test_baseline_seal_and_highres_outputs() -> None:
     baseline = json.loads((RUN_ROOT / "11_manifests/BASELINE_HASH_AUDIT.json").read_text(encoding="utf-8"))
     assert baseline["baseline_hash_match_count"] == 252
@@ -103,6 +107,7 @@ def test_baseline_seal_and_highres_outputs() -> None:
         assert width >= 3600 and height >= 2100, path
 
 
+@pytest.mark.integration_artifact
 def test_registry_hash_is_frozen() -> None:
     registry = PROJECT_ROOT / "outputs/governance/current_best_gt_ready_20260804_173745/01_model_registry/CURRENT_BEST_MODEL_REGISTRY.json"
     digest = hashlib.sha256(registry.read_bytes()).hexdigest()

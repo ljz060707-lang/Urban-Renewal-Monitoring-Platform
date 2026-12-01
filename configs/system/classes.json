@@ -1,0 +1,10 @@
+{
+  "STABLE": 1,
+  "ADDITION": 2,
+  "DEMOLITION": 3,
+  "UNRESOLVED": 4,
+  "CONFLICT": 5,
+  "BACKGROUND": 0,
+  "schema": "URBAN_CANDIDATE_CLASSES_V1",
+  "background_policy": "Only proven background; unassigned remains UNRESOLVED"
+}

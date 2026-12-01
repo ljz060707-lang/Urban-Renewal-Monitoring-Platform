@@ -5,6 +5,8 @@ import json
 import sys
 from pathlib import Path
 
+import pytest
+
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 TOOLS = PROJECT_ROOT / "tools"
@@ -27,6 +29,7 @@ def test_date_and_claimed_zoom_parsing() -> None:
     assert zoom21.claimed_zoom(Path("scene_z21.tif")) == "zoom_21"
 
 
+@pytest.mark.integration_artifact
 def test_actual_nanjing_source_has_no_zoom21_candidate() -> None:
     rows, candidates, comparison = zoom21.audit_inputs(Path(r"D:\Data Set\Satellite\nanjing_jiangbei"))
     assert len(rows) == 7
@@ -37,6 +40,7 @@ def test_actual_nanjing_source_has_no_zoom21_candidate() -> None:
     assert all(row["CRS"] == "EPSG:4326" for row in rows)
 
 
+@pytest.mark.integration_artifact
 def test_zoom21_gate_receipt_is_honest_and_registry_only() -> None:
     root = latest_zoom21_root()
     receipt = json.loads((root / "FINAL_ZOOM21_ACCEPTANCE_RECEIPT.json").read_text(encoding="utf-8"))
@@ -51,6 +55,7 @@ def test_zoom21_gate_receipt_is_honest_and_registry_only() -> None:
     assert receipt["baseline_hash_total_count"] == 252
 
 
+@pytest.mark.integration_artifact
 def test_zoom21_blocked_run_does_not_make_fake_common_grid_or_figures() -> None:
     root = latest_zoom21_root()
     assert not (root / "01_common_grid" / "COMMON_AOI.gpkg").exists()
@@ -60,6 +65,7 @@ def test_zoom21_blocked_run_does_not_make_fake_common_grid_or_figures() -> None:
     assert figures["status"] == "not_created_missing_zoom21"
 
 
+@pytest.mark.integration_artifact
 def test_zoom21_reports_do_not_contain_metric_claim_terms_without_gt() -> None:
     root = latest_zoom21_root()
     banned = ("Accuracy", "F1", "IoU", "准确率", "召回率")
@@ -68,6 +74,7 @@ def test_zoom21_reports_do_not_contain_metric_claim_terms_without_gt() -> None:
         assert not any(term in text for term in banned)
 
 
+@pytest.mark.integration_artifact
 def test_scale_audit_keeps_model_specific_plans_separate() -> None:
     root = latest_zoom21_root()
     payload = json.loads((root / "02_scale_audit" / "MODEL_EXPECTED_SCALE.json").read_text(encoding="utf-8"))

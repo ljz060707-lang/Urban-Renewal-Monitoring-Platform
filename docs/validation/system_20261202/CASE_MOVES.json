@@ -1,0 +1,4 @@
+{
+  "work/run_xian_r3_vision_guided_repair.py": "applications/cases/xian/legacy_tracking/run_xian_r3_vision_guided_repair.py",
+  "work/run_xian_r4_tracking_candidate.py": "applications/cases/xian/legacy_tracking/run_xian_r4_tracking_candidate.py"
+}

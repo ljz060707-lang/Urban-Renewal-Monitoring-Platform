@@ -1,0 +1,11 @@
+schema_version: URBAN_CITY_BATCH_V1
+city_id: new_city
+batch_id: batch_001
+release_id: urban_submeter_20261201
+inputs_manifest: inputs.yaml
+routing_manifest: /absolute/path/to/verified/MODEL_ROUTING.json
+output_root: /absolute/path/to/new_city_batches
+execution:
+  max_input_pixels: 20000000
+  max_wallclock_seconds: 1800
+# adaptation: adaptation.yaml  # only if this city has a versioned diagnostic rule

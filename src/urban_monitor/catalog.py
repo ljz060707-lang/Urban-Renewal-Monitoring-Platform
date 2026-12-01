@@ -334,7 +334,7 @@ def _dashboard_html(models: list[dict[str, Any]], datasets: list[dict[str, Any]]
 <section><h2>BLOCKED MODELS</h2><div class="grid">{cards(blocked,"BLOCKED")}</div></section>
 <section><h2>LOCKED TEST SETS</h2><div class="grid">{cards(locked,"TEST SAFETY")}</div></section>
 <section><h2>CURRENT REAL-SCENE OUTPUTS</h2><div class="grid"><article><span>EXTERNAL INFERENCE</span><h3>北京通州多期变化</h3><p>3 组到 2023 年的 candidate building-change objects；并非确认建筑统计。</p></article></div></section>
-<section><h2>PENDING TASKS</h2><div class="grid"><article><h3>WHU / RSBuilding</h3><p>修复 CUDA NVRTC 后才能运行 geometry smoke。</p></article><article><h3>Surface State</h3><p>等待经核验的 vacant / construction / building 标签。</p></article><article><h3>Temporal Fusion</h3><p>接口已搭建，等待 surface-state 与 geometry 输出。</p></article></div></section>
+<section><h2>CURRENT SYSTEM</h2><div class="grid"><article><h3>B0 / E3 / V2</h3><p>保留模型由通用 release 固定；城市清单绑定输入和输出，禁止自动选取最新权重。</p></article><article><h3>Temporal Evidence</h3><p>日期、缺席质量和持续跨度约束已接入；微小拆除仍未通过生产精度验收。</p></article><article><h3>National Deployment</h3><p>城市适配独立保存；新城市先执行 system validate / plan，再作局部验收。</p></article></div></section>
 <p><a href="visual_gallery.html">打开统一可视化资产库 →</a></p></main></body></html>"""
 
 

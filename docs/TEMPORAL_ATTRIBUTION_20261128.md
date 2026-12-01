@@ -1,3 +1,5 @@
+> 历史实验/继承记录。当前模块选择和运行方式以 [SYSTEM_PRODUCTION.md](SYSTEM_PRODUCTION.md) 为准；本文的旧启动命令不适用于新批次。
+
 # SN7 单期存在与方向头错误归因
 
 2026-11-28，CPU/FP32，在准备好的256个SN7 TRAIN窗口（32个AOI各8窗）上对当前保留父模型执行。原标签/valid/dv不变；未读取validation、evaluation、Test。该结果用于提出下一步假设，不能作为泛化成绩。

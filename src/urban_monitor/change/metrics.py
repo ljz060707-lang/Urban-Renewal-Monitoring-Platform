@@ -29,7 +29,8 @@ def _pr_auc(probabilities: list[np.ndarray], labels: list[np.ndarray]) -> float 
     truth = truth[order]
     tp = np.cumsum(truth); fp = np.cumsum(~truth)
     recall = tp / truth.sum(); precision = tp / np.maximum(1, tp + fp)
-    return float(np.trapezoid(np.r_[1.0, precision], np.r_[0.0, recall]))
+    integrate = np.trapezoid if hasattr(np, "trapezoid") else np.trapz
+    return float(integrate(np.r_[1.0, precision], np.r_[0.0, recall]))
 
 
 @dataclass

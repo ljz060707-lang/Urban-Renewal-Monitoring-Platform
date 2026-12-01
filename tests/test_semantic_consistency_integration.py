@@ -19,7 +19,7 @@ def fixture():
 
 
 def test_integrated_objective_exactly_matches_trained_reference():
-    path = Path(__file__).resolve().parents[1] / 'research/temporal_tracking/learnability_20261127/semantic_consistency_compatible.py'
+    path = Path(__file__).resolve().parents[1] / 'tests/fixtures/semantic_consistency_reference.py'
     spec = importlib.util.spec_from_file_location('frozen_consistency', path)
     ref = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(ref)

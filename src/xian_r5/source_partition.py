@@ -3,6 +3,7 @@
 Regions are explicit spatial supports, not inferred camera acquisitions.
 No interpolation, shared global shift, synthetic GT or silent seam repair.
 """
+from __future__ import annotations
 from dataclasses import dataclass
 from datetime import date
 import math

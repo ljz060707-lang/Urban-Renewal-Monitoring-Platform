@@ -760,8 +760,8 @@ def _lightglue_mosaic_tile_index(
         raise ValueError("Invalid LightGlue source mosaic affine transform")
     affine = Affine(*transform_values[:6])
     width, height = nx * tile_size[0], ny * tile_size[1]
-    full_grid = Polygon((affine @ (0, 0), affine @ (width, 0),
-                         affine @ (width, height), affine @ (0, height)))
+    full_grid = Polygon((affine * (0, 0), affine * (width, 0),
+                         affine * (width, height), affine * (0, height)))
     reported_bounds = mosaic_grid.get("bounds")
     if (not isinstance(reported_bounds, list) or len(reported_bounds) != 4
             or any(not math.isclose(float(a), float(b), rel_tol=0.0, abs_tol=1e-5)
@@ -900,10 +900,10 @@ def _lightglue_cell_tile_provenance(
     pixel_col1, pixel_row1 = ((col0 + tile_cols) * tile_width,
                               (row0 + tile_rows) * tile_height)
     affine = Affine(*[float(value) for value in grid["pixel_transform"][:6]])
-    geometry = Polygon((affine @ (pixel_col0, pixel_row0),
-                        affine @ (pixel_col1, pixel_row0),
-                        affine @ (pixel_col1, pixel_row1),
-                        affine @ (pixel_col0, pixel_row1)))
+    geometry = Polygon((affine * (pixel_col0, pixel_row0),
+                        affine * (pixel_col1, pixel_row0),
+                        affine * (pixel_col1, pixel_row1),
+                        affine * (pixel_col0, pixel_row1)))
     if geometry.is_empty or not geometry.is_valid:
         raise ValueError(f"Invalid affine tile support polygon: {cell_id}")
 

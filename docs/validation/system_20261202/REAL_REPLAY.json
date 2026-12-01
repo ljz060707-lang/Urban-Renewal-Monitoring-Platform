@@ -1,0 +1,206 @@
+{
+  "APP_EXECUTABLE": "YES",
+  "MODEL_ROUTING_FROZEN": true,
+  "SINGLE_DATE_PIPELINE_EXECUTABLE": true,
+  "INSTANCE_INFORMATION_AVAILABLE": true,
+  "FACADE_GOVERNANCE_LEVEL": "E3_DIAGNOSTIC_ONLY",
+  "ASPECT_FILTER_MODE_AND_EFFECT": "screen_only",
+  "ALIGNMENT_CANDIDATE_AVAILABLE": true,
+  "QUALIFIED_ALIGNMENT_AVAILABLE": false,
+  "PHYSICAL_AREA_RECOVERY_AVAILABLE": {
+    "operator": "VERIFIED_PLANAR_AFFINE_IMPLEMENTED",
+    "real_instances": 0
+  },
+  "ACTIVE_TRACKING_EXECUTED": true,
+  "MULTITEMPORAL_IDENTITY_LEVEL": "R4_CANDIDATE_ONLY_R5_FORMAL_UNRESOLVED",
+  "PRESENCE_LAYER_EXECUTED": true,
+  "ADJACENT_PAIR_STATE_TIFS_EXPORTED": 2,
+  "THREE_CLASS_AREA_TABLES_EXPORTED": 2,
+  "REAL_MULTIPARENT_TEST": "EXECUTED",
+  "REAL_MULTITEMPORAL_TEST": "EXECUTED_SOURCE_DATE_LEDGER_BOUND_NOT_INDEPENDENT_CHANGE_VALIDATION",
+  "APPLICATION_REPLAY_PASS": "SEE_ACCEPTANCE_TESTS",
+  "INDEPENDENT_SCIENTIFIC_VALIDATION": "NOT_ESTABLISHED",
+  "GT10M_ADMISSION": "NO",
+  "PRODUCTION_ADMISSION": "NO",
+  "model_forward_counts": {
+    "roof": 921,
+    "facade": 18,
+    "alignment": 27
+  },
+  "optimizer_updates": 0,
+  "GT_reads": 0,
+  "cloud_operations": 0,
+  "run_identity": "81aee3f2ab32fc07a71d2397780a832daa0b16713c26aae9ac7cda9b0016733b",
+  "stage_reused": [],
+  "stage_executed": [
+    "01_sources",
+    "02_recognition",
+    "03_alignment",
+    "04_temporal",
+    "05_products"
+  ],
+  "observations": 55,
+  "candidate_tracks": 45,
+  "source_epochs": 3,
+  "source_parents": 6,
+  "summary": {
+    "single_date": [
+      {
+        "epoch_id": "t0",
+        "actual_date": "2018-04-29",
+        "instances": 23,
+        "retained_instances": 23,
+        "object_sum_m2": 19474.756246752495,
+        "union_m2": 19474.756246752484,
+        "within_source_support_union_m2": 19474.699497493148,
+        "exact_fraction_integral_error_m2": 2.6011548470705748e-09,
+        "physical_area_rectified_instances": 0,
+        "qualified_instances": 0
+      },
+      {
+        "epoch_id": "t1",
+        "actual_date": "2018-11-08",
+        "instances": 10,
+        "retained_instances": 10,
+        "object_sum_m2": 9852.667717269589,
+        "union_m2": 9852.66771726959,
+        "within_source_support_union_m2": 9852.61325950706,
+        "exact_fraction_integral_error_m2": 3.958120942115784e-09,
+        "physical_area_rectified_instances": 0,
+        "qualified_instances": 0
+      },
+      {
+        "epoch_id": "t2",
+        "actual_date": "2020-06-14",
+        "instances": 22,
+        "retained_instances": 22,
+        "object_sum_m2": 21799.32007680659,
+        "union_m2": 21799.32007680658,
+        "within_source_support_union_m2": 21799.293545330875,
+        "exact_fraction_integral_error_m2": 2.4556356947869062e-09,
+        "physical_area_rectified_instances": 0,
+        "qualified_instances": 0
+      }
+    ],
+    "intervals": [
+      {
+        "pair_id": "t0__t1",
+        "state": "STABLE",
+        "object_sum_m2": 0,
+        "class_union_m2": 0.0,
+        "within_pair_support_union_m2": 0.0,
+        "level": "RESEARCH_CANDIDATE",
+        "physical_area_rectified": false
+      },
+      {
+        "pair_id": "t0__t1",
+        "state": "ADDITION",
+        "object_sum_m2": 0,
+        "class_union_m2": 0.0,
+        "within_pair_support_union_m2": 0.0,
+        "level": "RESEARCH_CANDIDATE",
+        "physical_area_rectified": false
+      },
+      {
+        "pair_id": "t0__t1",
+        "state": "DEMOLITION",
+        "object_sum_m2": 146.2094193921003,
+        "class_union_m2": 146.2094193921003,
+        "within_pair_support_union_m2": 146.2094193921003,
+        "level": "RESEARCH_CANDIDATE",
+        "physical_area_rectified": false
+      },
+      {
+        "pair_id": "t0__t1",
+        "state": "UNRESOLVED",
+        "object_sum_m2": 27008.009521720316,
+        "class_union_m2": 24787.036777139343,
+        "within_pair_support_union_m2": 24786.971849592148,
+        "level": "RESEARCH_CANDIDATE",
+        "physical_area_rectified": false
+      },
+      {
+        "pair_id": "t1__t2",
+        "state": "STABLE",
+        "object_sum_m2": 0,
+        "class_union_m2": 0.0,
+        "within_pair_support_union_m2": 0.0,
+        "level": "RESEARCH_CANDIDATE",
+        "physical_area_rectified": false
+      },
+      {
+        "pair_id": "t1__t2",
+        "state": "ADDITION",
+        "object_sum_m2": 1916.7069406602964,
+        "class_union_m2": 1916.7069406602957,
+        "within_pair_support_union_m2": 1916.7069406602952,
+        "level": "RESEARCH_CANDIDATE",
+        "physical_area_rectified": false
+      },
+      {
+        "pair_id": "t1__t2",
+        "state": "DEMOLITION",
+        "object_sum_m2": 0,
+        "class_union_m2": 0.0,
+        "within_pair_support_union_m2": 0.0,
+        "level": "RESEARCH_CANDIDATE",
+        "physical_area_rectified": false
+      },
+      {
+        "pair_id": "t1__t2",
+        "state": "UNRESOLVED",
+        "object_sum_m2": 24542.60560418649,
+        "class_union_m2": 22642.499942582028,
+        "within_pair_support_union_m2": 22642.4189533438,
+        "level": "RESEARCH_CANDIDATE",
+        "physical_area_rectified": false
+      }
+    ],
+    "grid": {
+      "crs": "EPSG:32649",
+      "affine": [
+        10.0,
+        0.0,
+        305240.0,
+        0.0,
+        -10.0,
+        3783720.0
+      ],
+      "width": 33,
+      "height": 25
+    },
+    "links": [
+      [
+        "t0",
+        "../single_date/t0/PRODUCT_MANIFEST.json"
+      ],
+      [
+        "t1",
+        "../single_date/t1/PRODUCT_MANIFEST.json"
+      ],
+      [
+        "t2",
+        "../single_date/t2/PRODUCT_MANIFEST.json"
+      ],
+      [
+        "t0__t1",
+        "../pairs/t0__t1/PAIR_SUMMARY.json"
+      ],
+      [
+        "t1__t2",
+        "../pairs/t1__t2/PAIR_SUMMARY.json"
+      ]
+    ]
+  },
+  "known_limitations": [
+    "No trained TBIA weights in selected runtime",
+    "R4 rule tracking has no new independent identity accuracy",
+    "Active crop proposals remain explicit new interpretations; no automatic physical identity assignment",
+    "Physical camera/roof-plane correction needs frame-bound evidence",
+    "Qualified weight remains zero without admitted evidence"
+  ],
+  "output_directory": "F:\\亚米遥感系统\\02_城市成果\\通用入口新批次\\xian\\system_acceptance_20261202_v3",
+  "receipt_sha256": "3165220ce2785062a059bc0c543c6b303c33f021c93562a3b3bf97d5db82c156",
+  "sealed_output_count": 105,
+  "sealed_resume_verified": true
+}

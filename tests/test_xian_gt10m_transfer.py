@@ -46,10 +46,10 @@ class CoordinateContract(unittest.TestCase):
     def test_crop_resize_inverse_and_degree_axis_order(self):
         from pyproj import Transformer
         source=Affine(.0001,0,108,0,-.0001,35)
-        resized=source @ Affine.translation(100,200) @ Affine.scale(.5)
-        self.assertAlmostEqual((resized @ (20,40))[0],108.011,places=8)
-        self.assertAlmostEqual((resized @ (20,40))[1],34.978,places=8)
-        self.assertAlmostEqual((~resized @ (108.011,34.978))[0],20,places=6)
+        resized=source * Affine.translation(100,200) * Affine.scale(.5)
+        self.assertAlmostEqual((resized * (20,40))[0],108.011,places=8)
+        self.assertAlmostEqual((resized * (20,40))[1],34.978,places=8)
+        self.assertAlmostEqual((~resized * (108.011,34.978))[0],20,places=6)
         transformer=Transformer.from_crs(4326,32649,always_xy=True)
         x,y=transformer.transform(111,0)
         self.assertAlmostEqual(x,500000,places=5)

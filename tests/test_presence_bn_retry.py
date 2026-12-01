@@ -26,9 +26,8 @@ class Toy(torch.nn.Module):
 
 
 def training():
-    folder=str(Path(__file__).resolve().parents[1]/'research/temporal_tracking/learnability_20261127')
-    if folder not in sys.path:sys.path.insert(0,folder)
-    return importlib.import_module('train_presence_adaptive_bn')
+    from urban_monitor.change import finite_training
+    return finite_training
 
 
 def batch():

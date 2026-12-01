@@ -1,3 +1,5 @@
+> 历史实验/继承记录。当前模块选择和运行方式以 [SYSTEM_PRODUCTION.md](SYSTEM_PRODUCTION.md) 为准；本文的旧启动命令不适用于新批次。
+
 # SN7 错误案例复核与 SECOND 样本扩展
 
 ## 00:15 前后逐月放大图复核更新

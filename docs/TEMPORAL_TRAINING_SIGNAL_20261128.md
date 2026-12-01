@@ -1,3 +1,5 @@
+> 历史实验/继承记录。当前模块选择和运行方式以 [SYSTEM_PRODUCTION.md](SYSTEM_PRODUCTION.md) 为准；本文的旧启动命令不适用于新批次。
+
 # 固定TRAIN曝光及输出层梯度核查
 
 只读审计目录：`work/temporal_training_signal_20261128_v1`。未执行优化器更新，源检查点哈希前后不变，未修改GT或生产模型。

@@ -592,6 +592,9 @@ def _registry_command(args: argparse.Namespace) -> int | None:
 
 def main(argv: list[str] | None = None) -> int:
     routed = list(sys.argv[1:] if argv is None else argv)
+    if routed and routed[0] == "system":
+        from .production import main as system_main
+        return system_main(routed[1:])
     if routed and (routed[0].startswith("change-") or routed[0].startswith("urban-renewal-")):
         from .change.cli import main as change_main
         return change_main(routed)

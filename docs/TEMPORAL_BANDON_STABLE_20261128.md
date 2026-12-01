@@ -1,3 +1,5 @@
+> 历史实验/继承记录。当前模块选择和运行方式以 [SYSTEM_PRODUCTION.md](SYSTEM_PRODUCTION.md) 为准；本文的旧启动命令不适用于新批次。
+
 # BANDON 稳定屋顶监督准备
 
 SECOND 子集/全来源等步数实验的六份checkpoint已在完整内部验证集上精确复现。扩展SECOND没有改善整体目标，因此下一步检查不同的监督信息，而非继续增加同类更新。

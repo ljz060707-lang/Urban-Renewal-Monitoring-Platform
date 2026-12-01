@@ -54,6 +54,7 @@ def test_seed_progress_unknown_structure_is_explicit_error(tmp_path: Path) -> No
     assert result["inventory_total"] is None
 
 
+@pytest.mark.integration_artifact
 def test_seed_progress_parses_real_seed_inventory_without_modifying_it() -> None:
     project_root = Path(__file__).resolve().parents[3]
     seed_root = project_root / "outputs" / "urrs" / "construction"

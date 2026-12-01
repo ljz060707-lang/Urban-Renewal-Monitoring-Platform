@@ -25,7 +25,6 @@ ROOTS = {
     "tests": "单元和集成测试",
     "tools": "诊断、数据准备、执行和回读工具",
     "web": "交互审阅与静态预览",
-    "work": "R3/R4 应用依赖入口",
 }
 EXTENSIONS = {
     ".py", ".ps1", ".sh", ".cmd", ".bat", ".md", ".js", ".mjs", ".ts",

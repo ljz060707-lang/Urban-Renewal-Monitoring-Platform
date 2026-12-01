@@ -1,3 +1,5 @@
+> 历史实验/继承记录。当前模块选择和运行方式以 [SYSTEM_PRODUCTION.md](SYSTEM_PRODUCTION.md) 为准；本文的旧启动命令不适用于新批次。
+
 # 本轮整体集成与收尾
 
 后续专项：用户于收尾后继续要求解决stable与微小拆除，接续结果以[2026-11-29更新](STABLE_TINY_UPDATE_20261129.md)为准。本文的“完成”限于11月28日批次。
@@ -46,7 +48,7 @@
 
 ### 新后端调用
 
-`src/urban_monitor/change/models/scannet_adapter.py` 实现专用后端；`src/urban_monitor/change/scannet_inference.py` 提供调用入口。以独立 JSON 配置绑定 `architecture=scannet_second_256`、`status=research_candidate`、`source_root`、`source_receipt`、`dependency_path`、`checkpoint` 和 `checkpoint_sha256`。相对路径以配置文件目录为基准。已登记[普通组配置](../configs/temporal/scannet_control_20261128.json)和[一致性组配置](../configs/temporal/scannet_consistent_20261128.json)，通过 `python run.py model-list` 查询，均为 `validation_candidate`，不自动替代原路由。
+`src/urban_monitor/change/models/scannet_adapter.py` 实现专用后端；`src/urban_monitor/change/scannet_inference.py` 提供调用入口。以独立 JSON 配置绑定 `architecture=scannet_second_256`、`status=research_candidate`、`source_root`、`source_receipt`、`dependency_path`、`checkpoint` 和 `checkpoint_sha256`。相对路径以配置文件目录为基准。已登记[普通组配置](https://github.com/ljz060707-lang/Urban-Renewal-Monitoring-Platform/blob/968aafccd44129ce3dd068c294dbd87cfa93e205/configs/temporal/scannet_control_20261128.json)和[一致性组配置](https://github.com/ljz060707-lang/Urban-Renewal-Monitoring-Platform/blob/968aafccd44129ce3dd068c294dbd87cfa93e205/configs/temporal/scannet_consistent_20261128.json)，通过 `python run.py model-list` 查询，均为 `validation_candidate`，不自动替代原路由。
 
 权重及固定第三方源码位于 `F:/亚米遥感系统/05_训练记录与模型/按模块管理/时序检测/SCanNet_SECOND_20261128`。新机器需准备这些本地依赖并调整配置路径；另需 PyTorch、torchvision、timm 0.6.13、einops，以及本地固定 ResNet34 初始化。程序禁止隐式下载，不把本机存在等同于新机器已安装。
 

@@ -3,13 +3,15 @@ from pathlib import Path
 from urban_monitor.cli import build_parser
 
 
-def test_readme_is_short_chinese_plug_and_train_guide():
+def test_readme_is_short_current_system_guide():
     text = Path("README.md").read_text(encoding="utf-8")
     assert len(text.splitlines()) <= 250
     assert "城市更新遥感监测平台" in text
-    assert "python run.py all --aoi beijing_demo" in text
-    assert "data/beijing_demo/" in text
-    assert "training/checkpoints/best.pth" in text
+    assert "python run.py system validate --batch" in text
+    assert "python run.py system run --batch" in text
+    assert "configs/system/release.yaml" in text
+    assert "applications/cases/" in text
+    assert "national" not in text or "精度" in text
 
 
 def test_documented_commands_exist_in_parser():

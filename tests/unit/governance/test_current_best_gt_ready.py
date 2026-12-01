@@ -4,6 +4,8 @@ import json
 import sys
 from pathlib import Path
 
+import pytest
+
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 TOOLS = PROJECT_ROOT / "tools"
@@ -22,6 +24,7 @@ def latest_governance_root() -> Path:
     return roots[-1]
 
 
+@pytest.mark.integration_artifact
 def test_current_best_registry_has_three_independent_entries() -> None:
     root = latest_governance_root()
     registry_path = root / "01_model_registry" / "CURRENT_BEST_MODEL_REGISTRY.json"
@@ -37,6 +40,7 @@ def test_current_best_registry_has_three_independent_entries() -> None:
         assert entry["config"]["sha256_match"] is True
 
 
+@pytest.mark.integration_artifact
 def test_site_classifier_is_disabled_without_gt() -> None:
     root = latest_governance_root()
     payload = json.loads((root / "01_model_registry" / "SITE_CLASSIFIER_LEGALITY.json").read_text(encoding="utf-8"))
@@ -44,6 +48,7 @@ def test_site_classifier_is_disabled_without_gt() -> None:
     assert payload["legal_model_present"] is False
 
 
+@pytest.mark.integration_artifact
 def test_historical_rejected_experiments_are_registered() -> None:
     root = latest_governance_root()
     rows = (root / "00_inventory" / "ALL_REJECTED_EXPERIMENTS.csv").read_text(encoding="utf-8")

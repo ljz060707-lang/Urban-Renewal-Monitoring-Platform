@@ -1,9 +1,11 @@
-# Model Catalog
+# 当前模型目录
 
-| Model | Task | Status | Test | Checkpoint |
-|---|---|---|---|---|
-| `dsifn_binary_v1` | any_change | `archived` | `spent_test` | `outputs/pretraining/change/20260725_232317/checkpoints/best_binary_change.pth` |
-| `s2looking_directional_v1` | any_change, new_building, demolition | `archived` | `spent_test` | `outputs/models/urban_change_v1_s2looking/checkpoints/best_directional_change.pth` |
-| `full20_multisource_v2` | any_change, new_building, demolition, semantic_t1, semantic_t2, uncertainty | `validation_candidate` | `locked_holdout` | `outputs/pretraining/change_v2/20260727_001029/checkpoints/best_v2_multisource_change.pth` |
-| `rsbuilding_swin_t_pretrained` | building_probability, building_mask, building_boundary | `external_pretrained` | `locked_holdout` | `D:/Data Set/RSBuilding/weights/Swin_T.pth` |
-| `rsbuilding_swin_t_whu_candidate` | building_probability, building_mask, building_boundary | `blocked` | `locked_holdout` | `none` |
+当前通用选择以 [release](../configs/system/release.yaml) 为准。历史退出条目见 [记录](history/models_retired_20261202.json)。
+
+| 模型 | 当前角色 | 默认 | 资格 |
+|---|---|---|---|
+| b0_visible_roof_retained | visible_roof_candidate | True | active |
+| e3_facade_diagnostic | diagnostic_only | True | active |
+| v2_m_corr_retained | reference_grid_translation_candidate | True | active |
+| full20_multisource_v2 | any_change, new_building, demolition, semantic_t1, semantic_t2, uncertainty | False | validation_candidate |
+| sn7_native_presence_detail_20261129 | building_presence | False | validation_candidate |

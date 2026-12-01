@@ -1,0 +1,34 @@
+{
+  "source_commit": "968aafc",
+  "scope": "Synthetic migration parity, not accuracy",
+  "cases": [
+    {
+      "case": "stable",
+      "tracks": 2,
+      "edges": 4,
+      "conflicts": 0,
+      "exact": true
+    },
+    {
+      "case": "split_merge",
+      "tracks": 3,
+      "edges": 4,
+      "conflicts": 4,
+      "exact": true
+    },
+    {
+      "case": "gap",
+      "tracks": 2,
+      "edges": 0,
+      "conflicts": 0,
+      "exact": true
+    },
+    {
+      "case": "shift",
+      "tracks": 2,
+      "edges": 4,
+      "conflicts": 0,
+      "exact": true
+    }
+  ]
+}

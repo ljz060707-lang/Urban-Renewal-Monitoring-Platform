@@ -3,8 +3,7 @@ from pathlib import Path
 import pytest
 import torch
 
-spec=importlib.util.spec_from_file_location('finite_retry',Path(__file__).resolve().parents[1]/'research/temporal_tracking/protected_state_20261126/recover_train.py')
-m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+from urban_monitor.change import finite_training as m
 
 
 def test_amp_loss_failure_retries_same_parameter_in_fp32():

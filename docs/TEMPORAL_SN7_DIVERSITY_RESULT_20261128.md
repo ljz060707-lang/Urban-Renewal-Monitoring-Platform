@@ -1,3 +1,5 @@
+> 历史实验/继承记录。当前模块选择和运行方式以 [SYSTEM_PRODUCTION.md](SYSTEM_PRODUCTION.md) 为准；本文的旧启动命令不适用于新批次。
+
 # SN7 多区域对照完成与下一步实验
 
 后续实现进度：已新增`audit_joint_state.py`、`joint_state.py`、`check_joint_state.py`。TRAIN审计证实共同有效区标签零差异，8项CPU检查通过；模型为同构128输入通道私有头，对照组将单期特征通道置零，实验组加入有序u/v及绝对差。下文“尚未实现”是此前决策时点；当前仍未完成真实GPU初检或训练。冻结原编码器、原解码器和单期分支；四状态头可学习stable，但不能据此声称原presence分支或跨期链改善。

@@ -1,0 +1,31 @@
+{
+  "system_core": [
+    {
+      "tests": "109",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "53.453"
+    }
+  ],
+  "system_final": [
+    {
+      "tests": "1218",
+      "failures": "2",
+      "errors": "0",
+      "skipped": "4",
+      "time": "111.879"
+    }
+  ],
+  "system_fixes": [
+    {
+      "tests": "28",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "8.456"
+    }
+  ],
+  "resolution": "system_final: 1212 passed, 2 failed, 4 skipped, 25 deselected. Both failures (outdated README contract and missing historical JSON schema) resolved; system_fixes: 28 passed. No unresolved portable test failure.",
+  "scope": "Non-GPU, non-training, non-external-artifact tests; 14 historical city artifact tests explicitly separated; Torch 2.0 lacks modern extension GradScaler API."
+}

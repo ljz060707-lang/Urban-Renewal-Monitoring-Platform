@@ -1,0 +1,76 @@
+schema_version: URBAN_SYSTEM_RELEASE_V1
+release_id: urban_submeter_20261201
+product_level: research_candidate
+national_accuracy_qualified: false
+modules:
+  recognition:
+    model_id: b0_visible_roof_retained
+    checkpoint_sha256: f71c0c0807e33ef422511e9b24766dbe89e7215d0837ea21d0ffa2d8d185cfa7
+    role: visible_roof_candidate
+  facade:
+    model_id: e3_facade_diagnostic
+    checkpoint_sha256: edd60b9fa93b8f8229c64e3349e72cb49803dc600ac3a6263b7b69af368e100c
+    role: diagnostic_only
+  alignment:
+    model_id: v2_m_corr_retained
+    checkpoint_sha256: 00d668cb8838aed8537db451c54bed887ccfeb578d1f9c07031b21b5823d65e5
+    role: reference_grid_translation_candidate
+  tracking:
+    implementation: urban_monitor.submeter.tracking.rules.RuleTracker
+    role: candidate_identity
+    learned_weights: null
+  state:
+    implementation: urban_monitor.temporal.state_engine.TemporalStateEngine
+    rules: configs/temporal/default_rules.yaml
+    role: evidence_confirmation_separate_from_candidate_geometry
+  area:
+    implementation: urban_monitor.submeter.label_transfer.aggregate
+    role: metric_polygon_union_full_cell_denominator
+application:
+  schema_version: URBAN_SUBMETER_APPLICATION_V1
+  product_level: research_candidate
+  run_scope: manifest_only
+  execution:
+    gpu_workers: 1
+    module_workers_serial: true
+    training_enabled: false
+    cloud_enabled: false
+    download_models_automatically: false
+    overwrite: false
+    resume: true
+    max_wallclock_seconds: 1800
+    max_input_pixels: 20000000
+  model_routing:
+    profile: retained_candidate_20261201
+    facade:
+      enabled: true
+      apply_subtraction_to_roof: false
+      missing_model_action: mark_unavailable_continue_roof
+    alignment:
+      enabled: true
+      formal_geometry_requires_admission: true
+    tracking:
+      use_unvalidated_newest_automatically: false
+      keep_candidate_track_separate_from_physical_id: true
+  m1_recognition:
+    aspect_screen:
+      enabled: false
+      mode: screen_only
+  m2_position_area:
+    prediction_uses_gt: false
+    compose_transforms_once: true
+    physical_area_recovery:
+      no_camera_geometry_action: null_physical_correction_continue_pipeline
+  m3_temporal:
+    enabled: true
+    context_mode: retrospective
+    pair_mode: adjacent_actual_observations
+    timeline_from_filename: false
+    candidate_and_qualified_states_separate: true
+    active_recheck:
+      enabled: true
+      max_requests_per_run: 200
+    canonical_geometry:
+      union_across_dates_as_canonical: false
+  evaluation:
+    enabled: false

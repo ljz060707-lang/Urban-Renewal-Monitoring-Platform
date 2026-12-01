@@ -1,5 +1,7 @@
 # 亚米遥感系统代码基线
 
+**当前入口已迁移至 [整体系统说明](SYSTEM_PRODUCTION.md)。** 通用代码为 `src/urban_monitor/submeter`，命令为 `run.py system`。下列西安入口和研究目录仅作历史追溯，当前选择以 release 为准。
+
 本系统面向多城市的亚米级建筑制图与变化监测。西安是已实施的应用与验证案例，各模块的通用职责、城市适配范围和 F 盘归档方式见[模型与城市应用范围](MODEL_AND_CITY_SCOPE.md)。
 
 从单期建筑识别开始，经外立面、分栋和位置治理，最后进行跨期身份关联、状态识别与面积交付。仓库保留既有城市更新平台的公共变化教师、建筑教师和审阅工具。西安模块可通过下表找到入口。
@@ -8,7 +10,7 @@
 |---|---|---|
 | 建筑识别 | [单期 B0](../applications/single_date/xian_single_date/b0.py)、[应用模型适配](../src/xian_r5/application_models.py)、[单期调度](../applications/single_date/xian_single_date/supervisor.py) | [独立屋顶候选、原生分辨率补检、轮廓精修](../research/building_recognition/) |
 | 建筑治理 | [位置治理](../src/xian_r5/alignment/)、[外立面和模型调用](../src/xian_r5/application_models.py)、[空间几何](../src/xian_r5/application_geometry.py) | [2019 全市治理与训练、LOFT、成对分栋和切口选择](../research/building_governance/) |
-| 时序追踪 | [跨期编排与状态](../src/xian_r5/application_temporal.py)、[R4 追踪入口](../work/run_xian_r4_tracking_candidate.py)、[追踪实现](../src/xian_r5/tracking/) | [任务对齐、时序升级及原生图匹配](../research/temporal_tracking/) |
+| 时序追踪 | [跨期编排与状态](../src/xian_r5/application_temporal.py)、[R4 追踪入口](../applications/cases/xian/legacy_tracking/run_xian_r4_tracking_candidate.py)、[追踪实现](../src/xian_r5/tracking/) | [任务对齐、时序升级及原生图匹配](../research/temporal_tracking/) |
 | 面积和交付 | [精确面积分数](../src/xian_r5/label_transfer.py)、[单期合并](../applications/single_date/xian_single_date/assemble.py)、[完整应用](../src/xian_r5/application.py) | [模型及数据角色](../applications/xian_r5/MODEL_AND_DATA_ROLES.md) |
 
 ## 版本状态

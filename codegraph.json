@@ -1,0 +1,3 @@
+{
+  "exclude": ["work/", "external/", "data/", "outputs/", "docs/validation/", "archive/"]
+}

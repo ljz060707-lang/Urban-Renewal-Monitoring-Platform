@@ -289,8 +289,8 @@ class MosaicTileGrid:
         )
         model_to_mosaic = (
             Affine(*self.mosaic_transform)
-            @ Affine.translation(window.col_off, window.row_off)
-            @ model_to_source
+            * Affine.translation(window.col_off, window.row_off)
+            * model_to_source
         )
         return TileModelInputGrid(
             tile_x=int(tile_x),

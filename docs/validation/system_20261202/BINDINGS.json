@@ -1,0 +1,27 @@
+{
+  "weight_copies": [
+    {
+      "model_id": "b0_visible_roof_retained",
+      "source": "F:\\亚米遥感系统\\05_训练记录与模型\\西安\\西安2026-1020\\XIAN_R5_CLOUD_JOINT_V1_20261020_01\\payload\\weights\\B0.pth",
+      "checkpoint": "F:\\亚米遥感系统\\05_训练记录与模型\\按模块管理\\01_建筑识别\\B0_retained\\checkpoint.pth",
+      "sha256": "f71c0c0807e33ef422511e9b24766dbe89e7215d0837ea21d0ffa2d8d185cfa7"
+    },
+    {
+      "model_id": "e3_facade_diagnostic",
+      "source": "F:\\亚米遥感系统\\05_训练记录与模型\\西安\\西安2026-1020\\XIAN_R5_CLOUD_JOINT_V1_20261020_01\\incoming\\cloud\\JOINT_TRAINING_01\\best.pth",
+      "checkpoint": "F:\\亚米遥感系统\\05_训练记录与模型\\按模块管理\\02_外立面治理\\E3_step120\\checkpoint.pth",
+      "sha256": "edd60b9fa93b8f8229c64e3349e72cb49803dc600ac3a6263b7b69af368e100c"
+    },
+    {
+      "model_id": "v2_m_corr_retained",
+      "source": "F:\\亚米遥感系统\\05_训练记录与模型\\西安\\西安2026-1022\\XIAN_R5_A_CORR_V2_SERIAL_RESUME_20261022_132949\\M_CORR\\best.pth",
+      "checkpoint": "F:\\亚米遥感系统\\05_训练记录与模型\\按模块管理\\03_位移与配准\\V2_step3634\\checkpoint.pth",
+      "sha256": "00d668cb8838aed8537db451c54bed887ccfeb578d1f9c07031b21b5823d65e5"
+    }
+  ],
+  "routing_manifest": "F:\\亚米遥感系统\\05_训练记录与模型\\通用系统绑定\\urban_submeter_20261201\\MODEL_ROUTING.json",
+  "routing_sha256": "102a73c808feb7042306885251ee848b195884aafe6cc91fb9dcf93d0399d665",
+  "local_city_batch": "F:\\亚米遥感系统\\02_城市成果\\西安\\西安2026-1202\\01_输入\\batch.yaml",
+  "city_inputs_sha256": "42d327c0f77eb742bd9d77d17c57ac843804d8ac343b8b6edb256350624f7a64",
+  "runtime_files": 447
+}

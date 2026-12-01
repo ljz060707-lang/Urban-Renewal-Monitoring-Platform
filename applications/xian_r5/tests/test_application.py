@@ -149,7 +149,7 @@ def test_end_to_end_mask_only_and_resume(tmp_path,monkeypatch):
         a=np.zeros((20,20),np.uint8);a[4:12,4:12]=1;f=tmp_path/('e%d.tif'%i);write_tif(f,a,grid,['synthetic_roof'],'SYNTHETIC')
         epochs.append(dict(epoch_id='t%d'%i,actual_date='2020-0%d-01'%(i+1),parents=[dict(parent_id='p%d'%i,hr_image=None,hr_building_tif=str(f),building_tif_schema=dict(kind='binary',foreground_values=[1],nodata=None),actual_date='2020-0%d-01'%(i+1),source_acquisition_id='SYNTHETIC%d'%i)]))
     template=tmp_path/'grid.tif';write_tif(template,np.zeros((2,2),np.uint8),Grid(Affine(10,0,300000,0,-10,3800020),2,2,grid.crs),['template'],'SYNTHETIC')
-    rules=tmp_path/'rule.json';save(rules,dict(threshold=9.647));dictionary=app.HOME/'CLASS_DICTIONARY_V1.json'
+    rules=tmp_path/'rule.json';save(rules,dict(threshold=9.647));dictionary=app.HOME/'classes.json'
     c=dict(schema_version=SCHEMA,run_name='SYNTHETIC_INTEGRATION',output_root=str(tmp_path),product_level='research_candidate',evidence_role='SYNTHETIC_FIXTURE',execution=dict(max_wallclock_seconds=120),model_routing=dict(routing_manifest='not_read_by_fixture',facade={'enabled':False},alignment={'enabled':False}),inputs={'epochs':epochs},grid=dict(target_lr_grid_template=str(template),map_fine_grid={'subdivision_of_lr_axes':10}),m1_recognition=dict(aspect_screen=dict(enabled=True,rule_manifest=str(rules),mode='screen_only')),m3_temporal=dict(class_dictionary_path=str(dictionary),active_recheck=dict(enabled=False)))
     route={};pins={str(rules):sha(rules)}
     monkeypatch.setattr(app,'validate',lambda p:(copy.deepcopy(c),pins,dict(runtime_bindings={})))

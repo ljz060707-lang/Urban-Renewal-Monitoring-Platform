@@ -1,0 +1,11 @@
+{
+  "entry": "python run.py system {validate,plan,run,resume} --batch <city-batch.yaml>",
+  "M1": "B0 native probability and visible-roof instances; E3 independent diagnostic",
+  "M2": "V2 total translation candidate; native/raw geometry retained; exact metric area",
+  "M3": "Standalone metric R4 rules; actual-date identity and presence; bounded B0 recheck",
+  "formal": "Evidence-based reconstruction; no automatic qualified identity or absence",
+  "state_confirmation": "urban_monitor.temporal.state_engine.TemporalStateEngine through temporal-fuse",
+  "candidate_vs_confirmation": "Candidate geometry pipeline does not fabricate vacant/construction probabilities for the confirmation engine",
+  "training": "Disabled in production entry",
+  "city_parameters": "Explicit batch-local adaptation; no update to universal release"
+}

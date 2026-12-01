@@ -1181,7 +1181,7 @@ def _write_candidate_cell_context_images(
                 continue
 
             crop_panels = []
-            for panel_index, panel_label in enumerate(("10 m base", "moving → 10 m", "50:50 overlay")):
+            for panel_index, panel_label in enumerate(("10 m base", "moving -> 10 m", "50:50 overlay")):
                 panel = source_image.crop((panel_index * panel_width, 32,
                                            (panel_index + 1) * panel_width,
                                            32 + panel_height))

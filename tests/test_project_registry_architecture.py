@@ -21,7 +21,9 @@ def test_registry_has_authoritative_models_and_test_policies() -> None:
     models = {row["model_id"]: row for row in load_models()}
     datasets = {row["dataset_id"]: row for row in load_datasets()}
     assert models["full20_multisource_v2"]["status"] == "validation_candidate"
-    assert models["rsbuilding_swin_t_whu_candidate"]["status"] == "blocked"
+    assert "rsbuilding_swin_t_whu_candidate" not in models
+    assert models["b0_visible_roof_retained"]["production_default"] is True
+    assert models["b0_visible_roof_retained"]["national_accuracy_qualified"] is False
     assert datasets["dsifn"]["test_policy"] == "spent_test"
     assert datasets["s2looking"]["test_policy"] == "spent_test"
     assert datasets["second"]["test_policy"] == "locked_holdout"

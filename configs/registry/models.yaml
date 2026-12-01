@@ -1,230 +1,150 @@
-schema_version: "1.0"
+schema_version: '1.0'
 allowed_status:
-  - active
-  - archived
-  - validation_candidate
-  - external_pretrained
-  - training_pending
-  - blocked
-  - deprecated
+- active
+- archived
+- validation_candidate
+- external_pretrained
+- training_pending
+- blocked
+- deprecated
 models:
-  - model_id: dsifn_binary_v1
-    display_name: DSIFN Binary Change Teacher
-    task: [any_change]
-    architecture: multitask_siamese_unet
-    encoder: resnet34
-    heads: [any_change]
-    training_datasets: [dsifn]
-    validation_datasets: [dsifn]
-    test_status: spent_test
-    run_id: "20260725_232317"
-    checkpoint: outputs/pretraining/change/20260725_232317/checkpoints/best_binary_change.pth
-    checkpoint_sha256: d458e9b6bed969fcf79a38603608834b5bcafd8c055ba6b61ffcba8387819210
-    config: outputs/pretraining/change/20260725_232317/resolved_config.yaml
-    metrics_file: outputs/pretraining/change/20260725_232317/metrics/combined.json
-    best_metric: {name: binary_pr_auc, value: 0.9156440659989253}
-    best_epoch: 29
-    thresholds: {any_change: 0.75}
-    status: archived
-    supersedes: null
-    superseded_by: full20_multisource_v2
-    inference_ready: true
-    known_limitations:
-      - DSIFN final test is spent and showed a material generalization gap.
-      - Binary-only teacher; directional and semantic heads are unsupported.
-    visualization_root: outputs/pretraining/change/20260725_232317
-    notes: Candidate teacher retained for binary initialization; forbidden for further test-driven tuning.
-
-  - model_id: s2looking_directional_v1
-    display_name: S2Looking Directional Change Teacher
-    task: [any_change, new_building, demolition]
-    architecture: multitask_siamese_unet
-    encoder: resnet34
-    heads: [any_change, new_building, demolition]
-    training_datasets: [s2looking]
-    validation_datasets: [s2looking]
-    test_status: spent_test
-    run_id: "20260721_232528"
-    checkpoint: outputs/models/urban_change_v1_s2looking/checkpoints/best_directional_change.pth
-    checkpoint_sha256: 4fd4c10cc8ceb0ce66c10c7e1f6bde4902404ff465a01423bdf4585653a6978c
-    config: outputs/pretraining/change_s2looking/20260721_232528/resolved_config.yaml
-    metrics_file: outputs/pretraining/change_s2looking/20260721_232528/metrics/combined.json
-    best_metric: {name: new_pr_auc, value: 0.393635}
-    best_epoch: 22
-    thresholds: {any_change: 0.50, new_building: 0.60, demolition: 0.30}
-    status: archived
-    supersedes: null
-    superseded_by: full20_multisource_v2
-    inference_ready: true
-    known_limitations:
-      - S2Looking final test is spent and cannot be reused for tuning.
-      - Demolition performance is weaker than new-building performance.
-      - Historical new/demolition negative gradient-cosine rate was 32 percent.
-    visualization_root: outputs/pretraining/change_s2looking/20260721_232528
-    notes: Directional teacher and initialization source; not a current final model.
-
-  - model_id: full20_multisource_v2
-    display_name: Full20 Multi-source Urban Change V2
-    task: [any_change, new_building, demolition, semantic_t1, semantic_t2, uncertainty]
-    architecture: multitask_siamese_unet
-    encoder: resnet34
-    heads: [any_change, new_building, demolition, semantic_t1, semantic_t2, uncertainty]
-    training_datasets: [dsifn, s2looking, second]
-    validation_datasets: [dsifn, s2looking, second_dev_validation]
-    test_status: locked_holdout
-    run_id: "20260727_001029"
-    checkpoint: outputs/pretraining/change_v2/20260727_001029/checkpoints/best_v2_multisource_change.pth
-    checkpoint_sha256: 70040ca0e688537fd63479589690d5be5eefef859f39763c6b45a09852bc2621
-    config: outputs/pretraining/change_v2/20260727_001029/resolved_config.yaml
-    metrics_file: outputs/pretraining/change_v2/20260727_001029/metrics/combined.json
-    best_metric: {name: new_pr_auc, value: 0.784629376425548}
-    best_epoch: 19
-    thresholds: {any_change: 0.75, new_building: 0.60, demolition: 0.35}
-    status: validation_candidate
-    supersedes: [dsifn_binary_v1, s2looking_directional_v1]
-    superseded_by: null
-    inference_ready: true
-    known_limitations:
-      - Validation-only candidate; not test-proven and not a final model.
-      - Surface-state vacant/construction/building probabilities are not available.
-      - Tongzhou outputs are candidate building-change objects, not confirmed buildings.
-    visualization_root: outputs/pretraining/change_v2/20260727_001029
-    notes: Current core multi-source candidate for building-change screening.
-
-  - model_id: rsbuilding_swin_t_pretrained
-    display_name: RSBuilding Swin-T Geometry Teacher
-    task: [building_probability, building_mask, building_boundary]
-    architecture: rsbuilding_swin_t
-    encoder: swin_t
-    heads: [building_probability, building_mask, building_boundary]
-    training_datasets: [rsbuilding_pretraining]
-    validation_datasets: []
-    test_status: locked_holdout
-    run_id: null
-    checkpoint: D:/Data Set/RSBuilding/weights/Swin_T.pth
-    checkpoint_sha256: null
-    config: null
-    metrics_file: null
-    best_metric: null
-    best_epoch: null
-    thresholds: {}
-    status: external_pretrained
-    supersedes: null
-    superseded_by: null
-    inference_ready: false
-    known_limitations:
-      - Must run in C:/Users/ljz52/.conda/envs/rsbuilding-win/python.exe.
-      - Current CUDA runtime is missing nvrtc-builtins64_117.dll.
-    visualization_root: null
-    notes: Static geometry teacher; deliberately isolated from .venv-gpu.
-
-  - model_id: rsbuilding_swin_t_whu_candidate
-    display_name: RSBuilding WHU Fine-tune Candidate
-    task: [building_probability, building_mask, building_boundary]
-    architecture: rsbuilding_swin_t
-    encoder: swin_t
-    heads: [building_probability, building_mask, building_boundary]
-    training_datasets: [whu_building]
-    validation_datasets: [whu_building]
-    test_status: locked_holdout
-    run_id: null
-    checkpoint: null
-    checkpoint_sha256: null
-    config: configs/rsbuilding_whu_windows.yaml
-    metrics_file: null
-    best_metric: null
-    best_epoch: null
-    thresholds: {}
-    status: blocked
-    supersedes: rsbuilding_swin_t_pretrained
-    superseded_by: null
-    inference_ready: false
-    known_limitations:
-      - Smoke pending CUDA NVRTC fix; no successful fine-tune checkpoint exists.
-      - WHU Test remains locked with zero pixel reads.
-    visualization_root: outputs/v2_readiness
-    notes: assets_ready, dataset_ready, manifest_ready, smoke_pending_cuda_nvrtc_fix.
-
-  - model_id: scannet_second_control_20261128
-    display_name: SCanNet SECOND control 10000
-    task:
-    - any_change
-    - new_building
-    - demolition
-    architecture: scannet_second_256
-    training_datasets:
-    - second
-    validation_datasets:
-    - second_internal_development
-    test_status: not_evaluated
-    run_id: temporal_scannet_consistency_duration_20261128_v1/control
-    checkpoint: F:\亚米遥感系统\05_训练记录与模型\按模块管理\时序检测\SCanNet_SECOND_20261128\control\last.pth
-    checkpoint_sha256: 6fd152d33f04e35ec88067b61e78afa3291895e490f0b179e4e76d3240f18c64
-    config: configs/temporal/scannet_control_20261128.json
-    metrics_file: docs/validation/temporal_closeout_20261128/RESULTS.json
-    status: validation_candidate
-    inference_ready: true
-    production_default: false
-    inference_entrypoint: python -m urban_monitor.change.scannet_inference
-    known_limitations:
-    - Repeated internal validation; no independent test
-    - No stable-building or identity head
-    - Neither arm exceeds inherited SECOND reference for both event tasks; no promotion
-    supersedes: null
-    superseded_by: null
-
-  - model_id: scannet_second_consistent_20261128
-    display_name: SCanNet SECOND consistent 10000
-    task:
-    - any_change
-    - new_building
-    - demolition
-    architecture: scannet_second_256
-    training_datasets:
-    - second
-    validation_datasets:
-    - second_internal_development
-    test_status: not_evaluated
-    run_id: temporal_scannet_consistency_duration_20261128_v1/consistent
-    checkpoint: F:\亚米遥感系统\05_训练记录与模型\按模块管理\时序检测\SCanNet_SECOND_20261128\consistent\last.pth
-    checkpoint_sha256: be5ed8b3d7bdfa14416d9ba304255fb8ace064b4110c0564bb5405496771cf24
-    config: configs/temporal/scannet_consistent_20261128.json
-    metrics_file: docs/validation/temporal_closeout_20261128/RESULTS.json
-    status: validation_candidate
-    inference_ready: true
-    production_default: false
-    inference_entrypoint: python -m urban_monitor.change.scannet_inference
-    known_limitations:
-    - Repeated internal validation; no independent test
-    - No stable-building or identity head
-    - Neither arm exceeds inherited SECOND reference for both event tasks; no promotion
-    supersedes: null
-    superseded_by: null
-
-  - model_id: sn7_native_presence_detail_20261129
-    display_name: SN7 single-date presence detail 3000
-    task:
-    - building_presence
-    architecture: detail_resnet34_presence_256
-    training_datasets:
-    - sn7
-    validation_datasets:
-    - sn7_internal_development
-    test_status: not_evaluated
-    run_id: temporal_presence_detail_matched_20261129_v1/detail
-    checkpoint: F:\亚米遥感系统\05_训练记录与模型\按模块管理\时序检测\SN7_stable_tiny_20261129\detail\last.pth
-    checkpoint_sha256: 7b344d1ee130d08ce42b319766e136ce561b643bb8ca430753d3c08c85915616
-    config: configs/temporal/sn7_presence_detail_20261129.json
-    metrics_file: docs/validation/stable_tiny_20261129/INDEPENDENT_AUDIT.json
-    status: validation_candidate
-    inference_ready: true
-    production_default: false
-    inference_entrypoint: urban_monitor.change.models.presence_adapter.NativePresenceAdapter
-    known_limitations:
-    - Per-date SN7-scale presence only; sigmoid scores are not calibrated physical-event probabilities
-    - No stable identity, demolition, new-building, or absence-confirmation head
-    - Approximately 3-5 metre development imagery; no sub-metre or new-city qualification
-    - Tiny-demolition recall not improved; no automatic promotion or city-route replacement
-    - Explicit RGB uint8 tiles and boolean validity required; invalid pixels remain NaN
-    supersedes: null
-    superseded_by: null
+- model_id: b0_visible_roof_retained
+  test_status: not_evaluated_nationally
+  display_name: B0_retained
+  task:
+  - visible_roof_candidate
+  architecture: Original RSBuilding FoundationEncoderDecoder Swin-T
+  checkpoint: F:\亚米遥感系统\05_训练记录与模型\按模块管理\01_建筑识别\B0_retained\checkpoint.pth
+  checkpoint_sha256: f71c0c0807e33ef422511e9b24766dbe89e7215d0837ea21d0ffa2d8d185cfa7
+  status: active
+  inference_ready: true
+  production_default: true
+  qualification: retained_research_candidate
+  national_accuracy_qualified: false
+  config: configs/system/release.yaml
+  inference_entrypoint: python run.py system run --batch CITY_BATCH
+  known_limitations:
+  - 'B0 retained: B1/S2 and later S updates not promoted; target-domain superiority
+    of E3 not established'
+  - RESEARCH_ROOF_CANDIDATE
+  - Default means selected pipeline role, not nationwide accuracy certification.
+- model_id: e3_facade_diagnostic
+  test_status: not_evaluated_nationally
+  display_name: E3_step120
+  task:
+  - diagnostic_only
+  architecture: Original B0 roof plus independent facade 64->1 head
+  checkpoint: F:\亚米遥感系统\05_训练记录与模型\按模块管理\02_外立面治理\E3_step120\checkpoint.pth
+  checkpoint_sha256: edd60b9fa93b8f8229c64e3349e72cb49803dc600ac3a6263b7b69af368e100c
+  status: active
+  inference_ready: true
+  production_default: true
+  qualification: retained_research_candidate
+  national_accuracy_qualified: false
+  config: configs/system/release.yaml
+  inference_entrypoint: python run.py system run --batch CITY_BATCH
+  known_limitations:
+  - Original E3 step120 retained; recent 10000/5000-step best0 experiments not promoted
+  - DIAGNOSTIC_ONLY_NO_ROOF_SUBTRACTION
+  - Default means selected pipeline role, not nationwide accuracy certification.
+- model_id: v2_m_corr_retained
+  test_status: not_evaluated_nationally
+  display_name: V2_step3634
+  task:
+  - reference_grid_translation_candidate
+  architecture: Native-support CostVolume CorrespondencePredictor
+  checkpoint: F:\亚米遥感系统\05_训练记录与模型\按模块管理\03_位移与配准\V2_step3634\checkpoint.pth
+  checkpoint_sha256: 00d668cb8838aed8537db451c54bed887ccfeb578d1f9c07031b21b5823d65e5
+  status: active
+  inference_ready: true
+  production_default: true
+  qualification: retained_research_candidate
+  national_accuracy_qualified: false
+  config: configs/system/release.yaml
+  inference_entrypoint: python run.py system run --batch CITY_BATCH
+  known_limitations:
+  - V2 best step3634 retained; V3/V4/R1/R2 and negativeBCE33 not promoted
+  - COMPLETE_INSTANCE_RESEARCH_TRANSLATION
+  - Default means selected pipeline role, not nationwide accuracy certification.
+- model_id: full20_multisource_v2
+  display_name: Full20 Multi-source Urban Change V2
+  task:
+  - any_change
+  - new_building
+  - demolition
+  - semantic_t1
+  - semantic_t2
+  - uncertainty
+  architecture: multitask_siamese_unet
+  encoder: resnet34
+  heads:
+  - any_change
+  - new_building
+  - demolition
+  - semantic_t1
+  - semantic_t2
+  - uncertainty
+  training_datasets:
+  - dsifn
+  - s2looking
+  - second
+  validation_datasets:
+  - dsifn
+  - s2looking
+  - second_dev_validation
+  test_status: locked_holdout
+  run_id: '20260727_001029'
+  checkpoint: outputs/pretraining/change_v2/20260727_001029/checkpoints/best_v2_multisource_change.pth
+  checkpoint_sha256: 70040ca0e688537fd63479589690d5be5eefef859f39763c6b45a09852bc2621
+  config: outputs/pretraining/change_v2/20260727_001029/resolved_config.yaml
+  metrics_file: outputs/pretraining/change_v2/20260727_001029/metrics/combined.json
+  best_metric:
+    name: new_pr_auc
+    value: 0.784629376425548
+  best_epoch: 19
+  thresholds:
+    any_change: 0.75
+    new_building: 0.6
+    demolition: 0.35
+  status: validation_candidate
+  supersedes:
+  - dsifn_binary_v1
+  - s2looking_directional_v1
+  superseded_by: null
+  inference_ready: true
+  known_limitations:
+  - Validation-only candidate; not test-proven and not a final model.
+  - Surface-state vacant/construction/building probabilities are not available.
+  - Tongzhou outputs are candidate building-change objects, not confirmed buildings.
+  visualization_root: outputs/pretraining/change_v2/20260727_001029
+  notes: Current core multi-source candidate for building-change screening.
+  production_default: false
+- model_id: sn7_native_presence_detail_20261129
+  display_name: SN7 single-date presence detail 3000
+  task:
+  - building_presence
+  architecture: detail_resnet34_presence_256
+  training_datasets:
+  - sn7
+  validation_datasets:
+  - sn7_internal_development
+  test_status: not_evaluated
+  run_id: temporal_presence_detail_matched_20261129_v1/detail
+  checkpoint: F:\亚米遥感系统\05_训练记录与模型\按模块管理\时序检测\SN7_stable_tiny_20261129\detail\last.pth
+  checkpoint_sha256: 7b344d1ee130d08ce42b319766e136ce561b643bb8ca430753d3c08c85915616
+  config: configs/temporal/sn7_presence_detail_20261129.json
+  metrics_file: docs/validation/stable_tiny_20261129/INDEPENDENT_AUDIT.json
+  status: validation_candidate
+  inference_ready: true
+  production_default: false
+  inference_entrypoint: urban_monitor.change.models.presence_adapter.NativePresenceAdapter
+  known_limitations:
+  - Per-date SN7-scale presence only; sigmoid scores are not calibrated physical-event
+    probabilities
+  - No stable identity, demolition, new-building, or absence-confirmation head
+  - Approximately 3-5 metre development imagery; no sub-metre or new-city qualification
+  - Tiny-demolition recall not improved; no automatic promotion or city-route replacement
+  - Explicit RGB uint8 tiles and boolean validity required; invalid pixels remain
+    NaN
+  supersedes: null
+  superseded_by: null

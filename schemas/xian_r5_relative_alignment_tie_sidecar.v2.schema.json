@@ -1,0 +1,235 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "xian_r5.relative_alignment_tie_sidecar.v2",
+  "description": "Historical Xian relative-image-grid review contract. General production does not use this city CRS. Numeric and provenance relations are recomputed by reviewed_field.py.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "absolute_position_accuracy",
+    "candidate_dx_m",
+    "candidate_dy_m",
+    "candidate_source_ref",
+    "cell_id",
+    "coordinates_crs",
+    "field_id",
+    "fit_max_adjusted_bound_m",
+    "holdout_max_adjusted_bound_m",
+    "moving_date",
+    "positional_uncertainty_m",
+    "reference_source",
+    "reference_source_sha256",
+    "relative_registration_uncertainty_m",
+    "review_contract_amendment",
+    "schema_version",
+    "support_geometry_sha256",
+    "ties",
+    "uncertainty_rule",
+    "uncertainty_semantics"
+  ],
+  "properties": {
+    "absolute_position_accuracy": {
+      "const": "UNKNOWN"
+    },
+    "candidate_dx_m": {
+      "type": "number"
+    },
+    "candidate_dy_m": {
+      "type": "number"
+    },
+    "candidate_source_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cell_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "coordinates_crs": {
+      "const": "EPSG:32649"
+    },
+    "field_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "fit_max_adjusted_bound_m": {
+      "type": "number"
+    },
+    "holdout_max_adjusted_bound_m": {
+      "type": "number"
+    },
+    "moving_date": {
+      "type": "string",
+      "minLength": 1
+    },
+    "positional_uncertainty_m": {
+      "type": "number"
+    },
+    "reference_source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reference_source_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "relative_registration_uncertainty_m": {
+      "type": "number"
+    },
+    "review_contract_amendment": {
+      "const": "R5_RELATIVE_ALIGNMENT_REVIEW_CONTRACT_AMENDMENT_V2"
+    },
+    "schema_version": {
+      "const": "xian_r5.relative_alignment_tie_sidecar.v2"
+    },
+    "support_geometry_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "ties": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "FIT_or_HOLDOUT",
+          "adjusted_bound_m",
+          "candidate_dx_m",
+          "candidate_dy_m",
+          "cell_id",
+          "evidence_path",
+          "evidence_sha256",
+          "feature_class",
+          "feature_type",
+          "field_id",
+          "ge_localization_bound_m",
+          "ge_x",
+          "ge_y",
+          "independence_group",
+          "localization_basis",
+          "moving_date",
+          "precision_eligible",
+          "precision_ineligibility_reason",
+          "reference_localization_bound_m",
+          "reference_x",
+          "reference_y",
+          "residual_dx_m",
+          "residual_dy_m",
+          "residual_m",
+          "stability_basis",
+          "stable_nonbuilding_ground_evidence",
+          "tie_id",
+          "within_exact_support"
+        ],
+        "properties": {
+          "FIT_or_HOLDOUT": {
+            "enum": [
+              "FIT",
+              "HOLDOUT"
+            ]
+          },
+          "adjusted_bound_m": {
+            "type": "number"
+          },
+          "candidate_dx_m": {
+            "type": "number"
+          },
+          "candidate_dy_m": {
+            "type": "number"
+          },
+          "cell_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "feature_class": {
+            "const": "STABLE_NONBUILDING_GROUND_FEATURE"
+          },
+          "feature_type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "field_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "ge_localization_bound_m": {
+            "type": "number"
+          },
+          "ge_x": {
+            "type": "number"
+          },
+          "ge_y": {
+            "type": "number"
+          },
+          "independence_group": {
+            "type": "string",
+            "minLength": 1
+          },
+          "localization_basis": {
+            "type": "string",
+            "minLength": 1
+          },
+          "moving_date": {
+            "type": "string",
+            "minLength": 1
+          },
+          "precision_eligible": {
+            "type": "boolean"
+          },
+          "precision_ineligibility_reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reference_localization_bound_m": {
+            "type": "number"
+          },
+          "reference_x": {
+            "type": "number"
+          },
+          "reference_y": {
+            "type": "number"
+          },
+          "residual_dx_m": {
+            "type": "number"
+          },
+          "residual_dy_m": {
+            "type": "number"
+          },
+          "residual_m": {
+            "type": "number"
+          },
+          "stability_basis": {
+            "type": "string",
+            "minLength": 1
+          },
+          "stable_nonbuilding_ground_evidence": {
+            "const": true
+          },
+          "tie_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "within_exact_support": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "uncertainty_rule": {
+      "const": "R5_RELATIVE_ALIGNMENT_UNCERTAINTY_RULE_V1"
+    },
+    "uncertainty_semantics": {
+      "const": "RELATIVE_IMAGE_GRID_ONLY"
+    }
+  }
+}

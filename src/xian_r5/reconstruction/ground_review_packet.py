@@ -170,13 +170,13 @@ def _read_vectors(geopackage: Path):
 def _tile_support(transform: Affine, tile_col: int, tile_row: int):
     c0, r0 = tile_col * 256, tile_row * 256
     return Polygon([
-        transform @ (c0, r0), transform @ (c0 + 256, r0),
-        transform @ (c0 + 256, r0 + 256), transform @ (c0, r0 + 256),
+        transform * (c0, r0), transform * (c0 + 256, r0),
+        transform * (c0 + 256, r0 + 256), transform * (c0, r0 + 256),
     ])
 
 
 def _raster_bounds(transform: Affine, width: int, height: int):
-    corners = [transform @ point for point in (
+    corners = [transform * point for point in (
         (0, 0), (width, 0), (width, height), (0, height))]
     return (min(point[0] for point in corners), min(point[1] for point in corners),
             max(point[0] for point in corners), max(point[1] for point in corners))
@@ -321,7 +321,7 @@ def _draw_outline(draw: ImageDraw.ImageDraw, geometry, inverse: Affine,
         for ring in rings:
             points = []
             for x, y in ring.coords:
-                col, row = inverse @ (x, y)
+                col, row = inverse * (x, y)
                 points.append((int(round(col - crop_left)),
                                int(round(row - crop_top + image_top))))
             if len(points) >= 2:
@@ -351,7 +351,7 @@ def _write_review_card(uid: str, focus_date: str, roof: dict,
     for index, actual_date in enumerate(dates):
         scene = scenes[actual_date]
         inverse = ~scene["transform"]
-        center_col, center_row = inverse @ (center.x, center.y)
+        center_col, center_row = inverse * (center.x, center.y)
         crop_left = int(math.floor(center_col - patch_size / 2))
         crop_top = int(math.floor(center_row - patch_size / 2))
         raw = Image.fromarray(scene["rgb"])
@@ -370,7 +370,7 @@ def _write_review_card(uid: str, focus_date: str, roof: dict,
         for roof_record in roofs_by_date.get(actual_date, []):
             geom = roof_record["geometry"]
             point = geom.centroid
-            pcol, prow = inverse @ (point.x, point.y)
+            pcol, prow = inverse * (point.x, point.y)
             if (crop_left - 16 <= pcol <= crop_left + patch_size + 16
                     and crop_top - 16 <= prow <= crop_top + patch_size + 16):
                 props = roof_record["properties"]
@@ -379,7 +379,7 @@ def _write_review_card(uid: str, focus_date: str, roof: dict,
                 _draw_outline(canvas, geom, inverse, crop_left, crop_top,
                               header, color, 3 if props.get("uid") == uid else 2)
         for candidate_geometry in candidate_geometries:
-            pcol, prow = inverse @ (candidate_geometry.centroid.x,
+            pcol, prow = inverse * (candidate_geometry.centroid.x,
                                    candidate_geometry.centroid.y)
             if (crop_left - 16 <= pcol <= crop_left + patch_size + 16
                     and crop_top - 16 <= prow <= crop_top + patch_size + 16):

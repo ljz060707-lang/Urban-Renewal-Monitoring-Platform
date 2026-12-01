@@ -1,0 +1,15 @@
+inputs:
+  epochs:
+    - epoch_id: t0
+      actual_date: null
+      # Fill an evidence-backed acquisition date or explicit actual_time_window.
+      parents:
+        - parent_id: source_001
+          hr_image: /absolute/path/to/source_rgb.tif
+          source_acquisition_id: replace_with_source_ledger_id
+          source_valid_mask: /absolute/path/to/validity.tif
+          source_registry_ref: /absolute/path/to/source_ledger.json
+grid:
+  target_lr_grid_template: /absolute/path/to/local_projected_metre_grid.tif
+  map_fine_grid:
+    subdivision_of_lr_axes: 10

@@ -453,7 +453,7 @@ def export_component_tie_consensus_candidates(
     width, height = window_values[2], window_values[3]
     if width < 1 or height < 1:
         raise ValueError("Diagnostic local base-grid window is empty")
-    grid_corners = [transform @ point for point in ((0, 0), (width, 0),
+    grid_corners = [transform * point for point in ((0, 0), (width, 0),
                                                      (width, height), (0, height))]
     local_grid_polygon = box(
         min(point[0] for point in grid_corners), min(point[1] for point in grid_corners),

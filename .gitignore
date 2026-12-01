@@ -36,3 +36,7 @@ pytest_tmp/
 *.pem
 *.key
 *.egg-info/
+
+# Local experiments and code navigation cache are never production inputs.
+work/
+.codegraph/

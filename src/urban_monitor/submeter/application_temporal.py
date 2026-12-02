@@ -8,8 +8,30 @@ import math
 import numpy as np
 from shapely.geometry import shape,mapping
 from shapely.ops import unary_union
+from shapely.strtree import STRtree
 from .application_contract import save,lines,digest,valid_pair
 from .application_geometry import EMPTY,medoid
+
+def split_merge_conflicts(before, after):
+    """Same overlap rule with indexed candidates instead of citywide N x M."""
+    if not before or not after:
+        return set()
+    target = [shape(r['geometry']) for r in after]
+    tree = STRtree(target)
+    edges = []
+    source_degree = defaultdict(int)
+    target_degree = defaultdict(int)
+    for a in before:
+        ga = shape(a['geometry'])
+        if ga.is_empty or ga.area <= 0:
+            continue
+        for index in tree.query(ga):
+            gb = target[int(index)]
+            minimum = min(ga.area, gb.area)
+            if minimum > 0 and ga.intersection(gb).area/minimum > .2:
+                x, y = a['observation_id'], after[int(index)]['observation_id']
+                edges.append((x, y));source_degree[x] += 1;target_degree[y] += 1
+    return {uid for x,y in edges if source_degree[x] > 1 or target_degree[y] > 1 for uid in (x,y)}
 
 def r4_tracks(observations,epochs,output,code_root):
     import geopandas as gpd
@@ -61,14 +83,7 @@ def r4_tracks(observations,epochs,output,code_root):
     # Explicit overlap graph prevents a segmentation split/merge being an event.
     for ea,eb in zip(epochs,epochs[1:]):
         aa=[r for r in observations if r['epoch_id']==ea['epoch_id']];bb=[r for r in observations if r['epoch_id']==eb['epoch_id']]
-        overlap=[]
-        for a in aa:
-            ga=shape(a['geometry'])
-            for b in bb:
-                gb=shape(b['geometry']);inter=ga.intersection(gb).area
-                if inter>0 and inter/min(ga.area,gb.area)>.2:overlap.append((a['observation_id'],b['observation_id']))
-        for a,b in overlap:
-            if sum(x==a for x,y in overlap)>1 or sum(y==b for x,y in overlap)>1:conflict_ids.update([a,b])
+        conflict_ids.update(split_merge_conflicts(aa,bb))
     return tracks,edges,mapping_ids,conflict_ids
 
 def candidate_presence(observations,tracks,epochs,recheck_results,conflicts):

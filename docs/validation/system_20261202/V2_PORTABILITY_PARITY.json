@@ -1,0 +1,31 @@
+{
+  "status": "PASS_FROZEN_SOURCE_PARITY",
+  "checkpoint_sha256": "00d668cb8838aed8537db451c54bed887ccfeb578d1f9c07031b21b5823d65e5",
+  "cases": [
+    {
+      "case": "full_reference",
+      "max_absolute_errors": {
+        "resolved_total_shift_px": 0.0,
+        "unmatched_logits": 0.0,
+        "source_shift_px": 0.0
+      }
+    },
+    {
+      "case": "reference_hole",
+      "max_absolute_errors": {
+        "resolved_total_shift_px": 0.0,
+        "unmatched_logits": 0.0,
+        "source_shift_px": 0.0
+      }
+    },
+    {
+      "case": "partial_source",
+      "max_absolute_errors": {
+        "unmatched_logits": 0.0
+      }
+    }
+  ],
+  "accuracy_claim": false,
+  "torch": "2.0.1",
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+}

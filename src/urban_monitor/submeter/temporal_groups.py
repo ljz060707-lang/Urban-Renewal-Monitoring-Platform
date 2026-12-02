@@ -10,7 +10,7 @@ from shapely.strtree import STRtree
 from shapely.ops import unary_union
 
 
-def interval_groups(before, after, overlap_fraction=.2):
+def interval_groups(before, after, overlap_fraction=.2, association_links=()):
     """Rows require id and metric geometry; return explicit three-state groups."""
     if not 0 < overlap_fraction <= 1:
         raise ValueError('Overlap fraction must be in (0, 1]')
@@ -33,6 +33,11 @@ def interval_groups(before, after, overlap_fraction=.2):
                 gb=target[int(j)];minimum=min(ga.area,gb.area)
                 if minimum>0 and ga.intersection(gb).area/minimum>overlap_fraction:
                     union(i,n0+int(j))
+    before_lookup={r['id']:i for i,r in enumerate(before)}
+    after_lookup={r['id']:n0+i for i,r in enumerate(after)}
+    for a,b in association_links:
+        if a not in before_lookup or b not in after_lookup:raise ValueError('Association link refers to missing observation')
+        union(before_lookup[a],after_lookup[b])
     groups=defaultdict(list)
     for i in range(len(rows)):groups[find(i)].append(i)
     result=[]

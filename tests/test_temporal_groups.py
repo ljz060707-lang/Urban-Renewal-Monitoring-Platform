@@ -32,3 +32,11 @@ def test_empty_epoch_keeps_all_objects_and_area():
     r=interval_groups([],[row('a',(0,0,1,1)),row('b',(2,0,3,1))])
     assert len(r)==2 and all(x['state']=='addition' for x in r)
     assert sum(x['after_area_m2'] for x in r)==2
+def test_explicit_rule_link_can_join_shifted_observations_but_unknown_id_fails():
+    import pytest
+    from shapely.geometry import box
+    from urban_monitor.submeter.temporal_groups import interval_groups
+    a=[dict(id='a',geometry=box(0,0,2,2))];b=[dict(id='b',geometry=box(4,0,6,2))]
+    rows=interval_groups(a,b,association_links=[('a','b')])
+    assert len(rows)==1 and rows[0]['state']=='stable'
+    with pytest.raises(ValueError,match='missing observation'):interval_groups(a,b,association_links=[('bad','b')])

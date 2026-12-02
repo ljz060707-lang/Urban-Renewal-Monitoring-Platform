@@ -1,5 +1,7 @@
 # 西安三期全流程补齐与新云端执行
 
+> 2026-12-03 execution update: [current full-area automation](full_automation_20261203.md). The status below is the historical 2026-12-02 snapshot.
+
 ## 当前执行状态
 
 目标实例：`i-0jlgaxnwtjq9qpyxdj24`，公网 `8.160.118.122`。

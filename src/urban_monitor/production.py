@@ -153,10 +153,26 @@ def execute(action, batch_path):
 
 def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('action',choices=['status','validate','plan','run','resume'])
+    p.add_argument('action',choices=['status','validate','plan','run','resume','full-plan','full-run','full-status'])
     p.add_argument('--batch',type=Path)
+    p.add_argument('--manifest',type=Path)
     args=p.parse_args(argv)
-    if args.action=='status':
+    if args.action.startswith('full-'):
+        if not args.manifest:p.error('--manifest required for full-area delivery')
+        cfg=json.loads(args.manifest.read_text(encoding='utf-8-sig'))
+        if args.action=='full-run':
+            from .submeter.full_orchestrator import run
+            run(args.manifest)
+            return 0
+        if args.action=='full-status':
+            path=Path(cfg['root'])/cfg['output']/'PIPELINE.json'
+            result=json.loads(path.read_text()) if path.exists() else dict(stage='NOT_STARTED',final_delivery_ready=False)
+        else:
+            result=dict(entry='system full-run',output=str(Path(cfg['root'])/cfg['output']),
+                        epochs=[e['label'] for e in cfg['epochs']],
+                        stages=['real_pixel_coverage_repair_if_configured','input_hashes','whole_area_omission_scan','facade_subtraction','object_visual_review','local_geometry_reinference','geometry_visual_review','V2_application','ground_residual_audit','R4_tracking','split_merge_groups','event_visual_review','missing_epoch_recovery','raster_vector_area_export','delivery_audit','verified_local_mirror'],
+                        visual_review_required=True,retired_model_fallback=False)
+    elif args.action=='status':
         result=read_yaml(RELEASE)
     else:
         if not args.batch: p.error('--batch required')

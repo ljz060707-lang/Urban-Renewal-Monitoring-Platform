@@ -4,6 +4,8 @@
 
 当前版本 `urban_submeter_20261201`，整理日期 2026-12-02。先读 [整体系统与生产说明](docs/SYSTEM_PRODUCTION.md)、[当前模块状态](docs/MODULE_STATUS.md) 和 [本轮验收](docs/validation/system_20261202/ACCEPTANCE.md)。
 
+从零接手或交给其他 AI 审查，读 [完整工作区交接与现实堵点](docs/REMOTE_SENSING_WORKSPACE_HANDOFF_20261203.md)：包含项目/资产索引、固定权重和参数、实际生产链、历史负结果、三天预算，以及12月3日晚新核实的补检坐标错误和重启后未恢复问题。
+
 ```powershell
 $env:PYTHONPATH = "$PWD\src"
 python run.py system status

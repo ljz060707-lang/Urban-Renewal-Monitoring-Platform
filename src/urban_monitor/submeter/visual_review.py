@@ -10,6 +10,24 @@ from shapely.ops import unary_union
 from shapely.geometry import GeometryCollection
 from .full_delivery import decode,encode,review_image,STATES
 
+def parse_review(raw,kind,prompt):
+    answer=json.loads(raw[raw.index('{'):raw.rindex('}')+1])
+    if kind=='object':
+        if 'candidate_class' in answer:
+            category=answer['candidate_class'];coverage=answer.get('roof_coverage')
+            if category not in ['roof_only','facade_only','roof_and_facade','nonbuilding','indeterminate'] or coverage not in ['complete','incomplete','indeterminate']:raise ValueError('Bad visual geometry category')
+            answer.update(building=category!='nonbuilding',geometry='exclude' if category=='nonbuilding' else 'clean',
+                          geometry_sufficient=category=='roof_only' and coverage=='complete',
+                          facade_remaining=category in ['facade_only','roof_and_facade'],roof_missing=coverage=='incomplete')
+        if type(answer.get('building')) is not bool or answer.get('geometry') not in ['clean','raw','exclude']:raise ValueError('Bad object decision')
+        if answer['building'] and answer['geometry']=='exclude':raise ValueError('Contradictory object decision')
+        if 'geometry_sufficient' in prompt and any(type(answer.get(k)) is not bool for k in ['geometry_sufficient','facade_remaining','roof_missing']):raise ValueError('Missing geometry assessment')
+    elif answer.get('state') not in (*STATES,'not_building'):raise ValueError('Bad event state')
+    confidence=float(answer['confidence'])
+    if not 0<=confidence<=1 or not isinstance(answer.get('reason'),str):raise ValueError('Bad evidence fields')
+    answer['confidence']=confidence
+    return answer
+
 class Reviewer:
     def __init__(self,j):
         import torch
@@ -25,6 +43,10 @@ class Reviewer:
             if sha(root/name)!=digest:raise ValueError('Visual model binding mismatch: '+name)
         self.processor=AutoProcessor.from_pretrained(root,local_files_only=True,min_pixels=256*28*28,max_pixels=1536*28*28)
         self.model=Qwen2_5_VLForConditionalGeneration.from_pretrained(root,local_files_only=True,torch_dtype=torch.bfloat16,device_map='cuda',attn_implementation='sdpa').eval()
+    def ask_many(self,requests):
+        from .visual_review_queue import ask_many
+        return ask_many(self,requests)
+
     def ask(self,image,prompt,kind,target):
         folder=self.j.out/'visual_evidence'/kind;folder.mkdir(parents=True,exist_ok=True)
         name=hashlib.sha256((str(target)+prompt+hashlib.sha256(image.tobytes()).hexdigest()).encode()).hexdigest()
@@ -45,21 +67,7 @@ class Reviewer:
             with self.torch.inference_mode():out=self.model.generate(**inputs,max_new_tokens=512,do_sample=False)
             raw=self.processor.batch_decode(out[:,inputs.input_ids.shape[1]:],skip_special_tokens=True)[0]
             try:
-                answer=json.loads(raw[raw.index('{'):raw.rindex('}')+1])
-                if kind=='object':
-                    if 'candidate_class' in answer:
-                        category=answer['candidate_class'];coverage=answer.get('roof_coverage')
-                        if category not in ['roof_only','facade_only','roof_and_facade','nonbuilding','indeterminate'] or coverage not in ['complete','incomplete','indeterminate']:raise ValueError('Bad visual geometry category')
-                        answer.update(building=category!='nonbuilding',geometry='exclude' if category=='nonbuilding' else 'clean',
-                                      geometry_sufficient=category=='roof_only' and coverage=='complete',
-                                      facade_remaining=category in ['facade_only','roof_and_facade'],roof_missing=coverage=='incomplete')
-                    if type(answer.get('building')) is not bool or answer.get('geometry') not in ['clean','raw','exclude']:raise ValueError('Bad object decision')
-                    if answer['building'] and answer['geometry']=='exclude':raise ValueError('Contradictory object decision')
-                    if 'geometry_sufficient' in prompt and any(type(answer.get(k)) is not bool for k in ['geometry_sufficient','facade_remaining','roof_missing']):raise ValueError('Missing geometry assessment')
-                elif answer.get('state') not in (*STATES,'not_building'):raise ValueError('Bad event state')
-                confidence=float(answer['confidence'])
-                if not 0<=confidence<=1 or not isinstance(answer.get('reason'),str):raise ValueError('Bad evidence fields')
-                answer['confidence']=confidence
+                answer=parse_review(raw,kind,prompt)
             except (ValueError,KeyError,TypeError) as exc:
                 (folder/(name+f'.parse_failure_{attempt}.txt')).write_text(raw,encoding='utf-8')
                 prompt+=' Use strict JSON booleans and exactly the requested enum values.'
@@ -111,11 +119,18 @@ def run_review(j,stage):
             j.db.commit();count+=1;j.progress(stage,dict(objects=count,uid=r['uid'],repair_accepted=accepted is not None))
         j.reindex('objects','uid','object_index')
     elif stage=='object_review':
+        from .visual_review_queue import configured_workers
+        workers=configured_workers(reviewer);pending=[]
+        j.db.execute('CREATE INDEX IF NOT EXISTS objects_review_queue ON objects(reviewed,uid)');j.db.commit()
         while True:
-            r=j.db.execute('SELECT * FROM objects WHERE reviewed=0 ORDER BY uid LIMIT 1').fetchone()
-            if r is None:break
-            g=decode(r['raw']);clean=decode(r['clean']);image=review_image(j,[r['epoch']],g,clean)
-            answer=reviewer.ask(image,OBJECT_PROMPT,'object',r['uid'])
+            if not pending:
+                rows=list(j.db.execute('SELECT * FROM objects WHERE reviewed=0 ORDER BY uid LIMIT ?',(workers*4 if workers>1 else 1,)))
+                if not rows:break
+                geometries=[(decode(r['raw']),decode(r['clean'])) for r in rows]
+                images=[review_image(j,[r['epoch']],g,clean) for r,(g,clean) in zip(rows,geometries)]
+                answers=reviewer.ask_many([(im,OBJECT_PROMPT,'object',r['uid']) for r,im in zip(rows,images)])
+                pending=list(zip(rows,geometries,answers))
+            r,(g,clean),answer=pending.pop(0)
             if answer['confidence']<.7:
                 image=review_image(j,[e['label'] for e in j.epochs],g,clean,context=3)
                 answer=reviewer.ask(image,OBJECT_PROMPT+' Judge specifically period '+r['epoch']+'. Other periods are supporting context, not proof of presence in this period.','object',str(r['uid'])+'_context')

@@ -1,0 +1,14 @@
+{
+  "old_parent": 78999,
+  "old_child": 211795,
+  "new_parent": 211861,
+  "reason": "Reset coordinator retry budget after two controlled benchmark interruptions; exact command/environment/source/manifest retained",
+  "at": 1796262860.6487103,
+  "completed": [
+    "coverage_repair",
+    "preflight",
+    "supplement",
+    "objects"
+  ],
+  "identity": "f36f8d6057a9e0d120c44ad24c0406ffdd67834d63be9d073e35c94276a16a10"
+}

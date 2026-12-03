@@ -1,0 +1,27 @@
+{
+  "status": "PRELIMINARY_ONLY",
+  "approved": false,
+  "reason": "Bounded comparison completed; extended replay not completed. Preserve current production backend.",
+  "speedup": 1.1246829786863848,
+  "baseline": {
+    "arm": "single",
+    "workers": 1,
+    "count": 32,
+    "seconds": 114.97004690399626,
+    "per_second": 0.2783333647477855,
+    "mismatches": 0,
+    "peak_allocated_bytes": 16998475264
+  },
+  "concurrent": {
+    "arm": "concurrent_2",
+    "workers": 2,
+    "count": 32,
+    "seconds": 102.22440375000588,
+    "per_second": 0.31303679773234344,
+    "mismatches": 0,
+    "peak_allocated_bytes": 17190576640
+  },
+  "extended_replay_completed": false,
+  "independent_accuracy_certified": false,
+  "at": 1796262831.6871312
+}

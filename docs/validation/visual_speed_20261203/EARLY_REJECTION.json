@@ -1,0 +1,14 @@
+{
+  "reason": "All batch candidates changed decision paths; stop extended replay early",
+  "progress": {
+    "arm": "validation_1000",
+    "batch": 8,
+    "completed": 104,
+    "total": 1000,
+    "seconds": 143.0980361050024,
+    "per_second": 0.726774474554542,
+    "mismatches": 32
+  },
+  "at": 1796262457.736537,
+  "approved": false
+}

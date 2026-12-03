@@ -1,0 +1,796 @@
+{
+  "arm": "batch_1",
+  "batch": 1,
+  "oom": false,
+  "count": 32,
+  "seconds": 115.15269627398811,
+  "per_second": 0.27789188647273116,
+  "peak_allocated_bytes": 16981435392,
+  "peak_reserved_bytes": 17366515712,
+  "mismatches": 0,
+  "results": [
+    {
+      "index": 0,
+      "kind": "event",
+      "target": "3",
+      "image_sha": "0389efdfe65502bc5f8975d08f3b3b441ec01de74e186abd8f622b4b02cd2881",
+      "answer": {
+        "state": "demolition",
+        "confidence": 0.8,
+        "reason": "The yellow-marked target is present in 2018 but absent in 2019, indicating demolition."
+      },
+      "reference": {
+        "state": "demolition",
+        "confidence": 0.8,
+        "reason": "The yellow-marked target is present in 2018 but absent in 2019, indicating demolition."
+      },
+      "decision_match": true,
+      "error": null,
+      "raw": "{\n  \"state\": \"demolition\",\n  \"confidence\": 0.8,\n  \"reason\": \"The yellow-marked target is present in 2018 but absent in 2019, indicating demolition.\"\n}"
+    },
+    {
+      "index": 1,
+      "kind": "event",
+      "target": "2",
+      "image_sha": "0a9137968536a99c4654b81cd5402a4c3a9568d8b4e98a25b5453789f82b88a4",
+      "answer": {
+        "state": "not_building",
+        "confidence": 0.5,
+        "reason": "No building is visible in either period, making it impossible to determine if there was an addition, demolition, or stability."
+      },
+      "reference": {
+        "state": "not_building",
+        "confidence": 0.5,
+        "reason": "No building is visible in either period, making it impossible to determine if there was an addition, demolition, or stability."
+      },
+      "decision_match": true,
+      "error": null,
+      "raw": "{\n  \"state\": \"not_building\",\n  \"confidence\": 0.5,\n  \"reason\": \"No building is visible in either period, making it impossible to determine if there was an addition, demolition, or stability.\"\n}"
+    },
+    {
+      "index": 2,
+      "kind": "event",
+      "target": "11",
+      "image_sha": "0fc78eba45557943ce18072589eb17022cc34c797d2f8da16ec348c02e139a5a",
+      "answer": {
+        "state": "stable",
+        "confidence": 0.9,
+        "reason": "The yellow-marked target shows consistent roof structure and outline between 2018 and 2019, indicating stability."
+      },
+      "reference": {
+        "state": "stable",
+        "confidence": 0.9,
+        "reason": "The yellow-marked target shows consistent roof structure and outline between 2018 and 2019, indicating stability."
+      },
+      "decision_match": true,
+      "error": null,
+      "raw": "{\n  \"state\": \"stable\",\n  \"confidence\": 0.9,\n  \"reason\": \"The yellow-marked target shows consistent roof structure and outline between 2018 and 2019, indicating stability.\"\n}"
+    },
+    {
+      "index": 3,
+      "kind": "object",
+      "target": "790",
+      "image_sha": "da024a20e367dda2855e313a6c1e893d98a110bbca48645269c150df289d4004",
+      "answer": {
+        "candidate_class": "roof_and_facade",
+        "roof_coverage": "complete",
+        "confidence": 0.8,
+        "reason": "The cyan target includes both horizontal and vertical elements that suggest a building structure. The top part appears to be a roof, and the sides appear to be walls with windows, indicating a facade. The cyan outline encompasses the entire visible roof area of the yellow candidate."
+      },
+      "reference": {
+        "candidate_class": "roof_and_facade",
+        "roof_coverage": "complete",
+        "confidence": 0.8,
+        "reason": "The cyan target includes both horizontal and vertical elements that suggest a building structure. The top part appears to be a roof, and the sides appear to be walls with windows, indicating a facade. The cyan outline encompasses the entire visible roof area of the yellow candidate.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": false,
+        "facade_remaining": true,
+        "roof_missing": false
+      },
+      "decision_match": true,
+      "error": null,
+      "raw": "```json\n{\n  \"candidate_class\": \"roof_and_facade\",\n  \"roof_coverage\": \"complete\",\n  \"confidence\": 0.8,\n  \"reason\": \"The cyan target includes both horizontal and vertical elements that suggest a building structure. The top part appears to be a roof, and the sides appear to be walls with windows, indicating a facade. The cyan outline encompasses the entire visible roof area of the yellow candidate.\"\n}\n```"
+    },
+    {
+      "index": 4,
+      "kind": "object",
+      "target": "566",
+      "image_sha": "acf88e3e7f6ceed5cbce83924a233b9032fba312f6f745391280c15e4da63c94",
+      "answer": {
+        "candidate_class": "roof_and_facade",
+        "roof_coverage": "incomplete",
+        "confidence": 0.7,
+        "reason": "The cyan target includes both horizontal and vertical elements, indicating a combination of a roof and a facade. The cyan outline suggests the presence of a roof, but it does not cover the entire visible roof area, which appears to be partially obscured by the facade. The texture within the cyan outline shows a mix of smooth and textured surfaces, consistent with a building's roof and wall."
+      },
+      "reference": {
+        "candidate_class": "roof_and_facade",
+        "roof_coverage": "incomplete",
+        "confidence": 0.7,
+        "reason": "The cyan target includes both horizontal and vertical elements, indicating a combination of a roof and a facade. The cyan outline suggests the presence of a roof, but it does not cover the entire visible roof area, which appears to be partially obscured by the facade. The texture within the cyan outline shows a mix of smooth and textured surfaces, consistent with a building's roof and wall.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": false,
+        "facade_remaining": true,
+        "roof_missing": true
+      },
+      "decision_match": true,
+      "error": null,
+      "raw": "```json\n{\n  \"candidate_class\": \"roof_and_facade\",\n  \"roof_coverage\": \"incomplete\",\n  \"confidence\": 0.7,\n  \"reason\": \"The cyan target includes both horizontal and vertical elements, indicating a combination of a roof and a facade. The cyan outline suggests the presence of a roof, but it does not cover the entire visible roof area, which appears to be partially obscured by the facade. The texture within the cyan outline shows a mix of smooth and textured surfaces, consistent with a building's roof and wall.\"\n}\n```"
+    },
+    {
+      "index": 5,
+      "kind": "object",
+      "target": "4093",
+      "image_sha": "178512564043c09ab080c600623995ff6b0f9946c735b9e4092400250419b5d0",
+      "answer": {
+        "candidate_class": "roof_and_facade",
+        "roof_coverage": "indeterminate",
+        "confidence": 0.6,
+        "reason": "The cyan target shows a section that appears to be part of a vertical wall with horizontal lines suggesting windows, indicating it's likely a facade. There is also a hint of a horizontal structure at the top, which could be a roof. However, due to the blurriness and lack of clear edges, the coverage cannot be determined accurately."
+      },
+      "reference": {
+        "candidate_class": "roof_and_facade",
+        "roof_coverage": "indeterminate",
+        "confidence": 0.6,
+        "reason": "The cyan target shows a section that appears to be part of a vertical wall with horizontal lines suggesting windows, indicating it's likely a facade. There is also a hint of a horizontal structure at the top, which could be a roof. However, due to the blurriness and lack of clear edges, the coverage cannot be determined accurately.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": false,
+        "facade_remaining": true,
+        "roof_missing": false
+      },
+      "decision_match": true,
+      "error": null,
+      "raw": "```json\n{\n  \"candidate_class\": \"roof_and_facade\",\n  \"roof_coverage\": \"indeterminate\",\n  \"confidence\": 0.6,\n  \"reason\": \"The cyan target shows a section that appears to be part of a vertical wall with horizontal lines suggesting windows, indicating it's likely a facade. There is also a hint of a horizontal structure at the top, which could be a roof. However, due to the blurriness and lack of clear edges, the coverage cannot be determined accurately.\"\n}\n```"
+    },
+    {
+      "index": 6,
+      "kind": "object",
+      "target": "1718",
+      "image_sha": "f7f5fd8dcef128fb380058452b627a9a44ae3e41a761c37aac91c56a80ad8c5d",
+      "answer": {
+        "candidate_class": "roof_and_facade",
+        "roof_coverage": "indeterminate",
+        "confidence": 0.7,
+        "reason": "The cyan target includes both a horizontal surface that could be a roof and vertical surfaces that appear to be part of a facade. The edges suggest a combination of a roof and walls, but the exact coverage cannot be determined due to the lack of clear separation between the roof and the facade."
+      },
+      "reference": {
+        "candidate_class": "roof_and_facade",
+        "roof_coverage": "indeterminate",
+        "confidence": 0.7,
+        "reason": "The cyan target includes both a horizontal surface that could be a roof and vertical surfaces that appear to be part of a facade. The edges suggest a combination of a roof and walls, but the exact coverage cannot be determined due to the lack of clear separation between the roof and the facade.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": false,
+        "facade_remaining": true,
+        "roof_missing": false
+      },
+      "decision_match": true,
+      "error": null,
+      "raw": "```json\n{\n  \"candidate_class\": \"roof_and_facade\",\n  \"roof_coverage\": \"indeterminate\",\n  \"confidence\": 0.7,\n  \"reason\": \"The cyan target includes both a horizontal surface that could be a roof and vertical surfaces that appear to be part of a facade. The edges suggest a combination of a roof and walls, but the exact coverage cannot be determined due to the lack of clear separation between the roof and the facade.\"\n}\n```"
+    },
+    {
+      "index": 7,
+      "kind": "object",
+      "target": "6406",
+      "image_sha": "01378d7a0a10e8e369f65ada52fb7edf9a1c382afb0b11aa54d8b560fbcd7c48",
+      "answer": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.9,
+        "reason": "The cyan target outline encompasses a horizontal surface that appears to be a roof, with clear edges and no visible vertical elements that would suggest it is part of a facade. The texture within the outline is consistent with a roof, and there is no indication of walls or other structures. The coverage is complete as the entire visible roof area is enclosed by the cyan outline."
+      },
+      "reference": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.9,
+        "reason": "The cyan target outline encompasses a horizontal surface that appears to be a roof, with clear edges and no visible vertical elements that would suggest it is part of a facade. The texture within the outline is consistent with a roof, and there is no indication of walls or other structures. The coverage is complete as the entire visible roof area is enclosed by the cyan outline.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": true,
+        "facade_remaining": false,
+        "roof_missing": false
+      },
+      "decision_match": true,
+      "error": null,
+      "raw": "```json\n{\n  \"candidate_class\": \"roof_only\",\n  \"roof_coverage\": \"complete\",\n  \"confidence\": 0.9,\n  \"reason\": \"The cyan target outline encompasses a horizontal surface that appears to be a roof, with clear edges and no visible vertical elements that would suggest it is part of a facade. The texture within the outline is consistent with a roof, and there is no indication of walls or other structures. The coverage is complete as the entire visible roof area is enclosed by the cyan outline.\"\n}\n```"
+    },
+    {
+      "index": 8,
+      "kind": "object",
+      "target": "4190",
+      "image_sha": "09acea608afac7f06640701e5a1c7367e95f90942d1f0aea4e7f708ecc903ee9",
+      "answer": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "indeterminate",
+        "confidence": 0.6,
+        "reason": "The cyan target appears to be a horizontal surface that could be part of a roof. However, due to the blurriness and lack of clear edges, it is difficult to determine if this is the complete visible roof belonging to the yellow candidate. The texture suggests a flat surface, which is consistent with a roof."
+      },
+      "reference": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "indeterminate",
+        "confidence": 0.6,
+        "reason": "The cyan target appears to be a horizontal surface that could be part of a roof. However, due to the blurriness and lack of clear edges, it is difficult to determine if this is the complete visible roof belonging to the yellow candidate. The texture suggests a flat surface, which is consistent with a roof.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": false,
+        "facade_remaining": false,
+        "roof_missing": false
+      },
+      "decision_match": true,
+      "error": null,
+      "raw": "```json\n{\n  \"candidate_class\": \"roof_only\",\n  \"roof_coverage\": \"indeterminate\",\n  \"confidence\": 0.6,\n  \"reason\": \"The cyan target appears to be a horizontal surface that could be part of a roof. However, due to the blurriness and lack of clear edges, it is difficult to determine if this is the complete visible roof belonging to the yellow candidate. The texture suggests a flat surface, which is consistent with a roof.\"\n}\n```"
+    },
+    {
+      "index": 9,
+      "kind": "object",
+      "target": "2640",
+      "image_sha": "7d9529223fee58ef51b420c71589f32e3538d54212d31e3d1ec13a3e884f73af",
+      "answer": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "indeterminate",
+        "confidence": 0.7,
+        "reason": "The cyan target appears to be a horizontal surface, likely a roof, but the lack of clear edges or additional context makes it difficult to determine if it is part of the complete visible roof belonging to the yellow candidate."
+      },
+      "reference": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "indeterminate",
+        "confidence": 0.7,
+        "reason": "The cyan target appears to be a horizontal surface, likely a roof, but the lack of clear edges or additional context makes it difficult to determine if it is part of the complete visible roof belonging to the yellow candidate.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": false,
+        "facade_remaining": false,
+        "roof_missing": false
+      },
+      "decision_match": true,
+      "error": null,
+      "raw": "```json\n{\n  \"candidate_class\": \"roof_only\",\n  \"roof_coverage\": \"indeterminate\",\n  \"confidence\": 0.7,\n  \"reason\": \"The cyan target appears to be a horizontal surface, likely a roof, but the lack of clear edges or additional context makes it difficult to determine if it is part of the complete visible roof belonging to the yellow candidate.\"\n}\n```"
+    },
+    {
+      "index": 10,
+      "kind": "event",
+      "target": "1",
+      "image_sha": "253fc02bc473563a4a8a922f6245b293afb4671fc50af327f53bbef0f1878835",
+      "answer": {
+        "state": "demolition",
+        "confidence": 0.7,
+        "reason": "The yellow-marked target is present in 2018 but absent in 2019, indicating demolition."
+      },
+      "reference": {
+        "state": "demolition",
+        "confidence": 0.7,
+        "reason": "The yellow-marked target is present in 2018 but absent in 2019, indicating demolition."
+      },
+      "decision_match": true,
+      "error": null,
+      "raw": "{\n  \"state\": \"demolition\",\n  \"confidence\": 0.7,\n  \"reason\": \"The yellow-marked target is present in 2018 but absent in 2019, indicating demolition.\"\n}"
+    },
+    {
+      "index": 11,
+      "kind": "event",
+      "target": "4",
+      "image_sha": "ad5f4417569eea3fe216c10e2ce4f33ca23006c0713136348737f627a6a06603",
+      "answer": {
+        "state": "stable",
+        "confidence": 0.9,
+        "reason": "The yellow-marked target appears to be the same roof structure in both years with no significant changes in outline, color, or shadows that would suggest demolition or addition."
+      },
+      "reference": {
+        "state": "stable",
+        "confidence": 0.9,
+        "reason": "The yellow-marked target appears to be the same roof structure in both years with no significant changes in outline, color, or shadows that would suggest demolition or addition."
+      },
+      "decision_match": true,
+      "error": null,
+      "raw": "{\n  \"state\": \"stable\",\n  \"confidence\": 0.9,\n  \"reason\": \"The yellow-marked target appears to be the same roof structure in both years with no significant changes in outline, color, or shadows that would suggest demolition or addition.\"\n}"
+    },
+    {
+      "index": 12,
+      "kind": "object",
+      "target": "579",
+      "image_sha": "2abf597934eca41409eb9851201b454975b579de00df4bbe096eb5b1c1fcd172",
+      "answer": {
+        "candidate_class": "roof_and_facade",
+        "roof_coverage": "complete",
+        "confidence": 0.8,
+        "reason": "The cyan target includes both horizontal and vertical elements that appear to be part of a building structure. The horizontal element resembles a roof, while the vertical element suggests a facade. The cyan target encompasses the entire visible roof area of the yellow candidate, indicating a complete coverage."
+      },
+      "reference": {
+        "candidate_class": "roof_and_facade",
+        "roof_coverage": "complete",
+        "confidence": 0.8,
+        "reason": "The cyan target includes both horizontal and vertical elements that appear to be part of a building structure. The horizontal element resembles a roof, while the vertical element suggests a facade. The cyan target encompasses the entire visible roof area of the yellow candidate, indicating a complete coverage.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": false,
+        "facade_remaining": true,
+        "roof_missing": false
+      },
+      "decision_match": true,
+      "error": null,
+      "raw": "```json\n{\n  \"candidate_class\": \"roof_and_facade\",\n  \"roof_coverage\": \"complete\",\n  \"confidence\": 0.8,\n  \"reason\": \"The cyan target includes both horizontal and vertical elements that appear to be part of a building structure. The horizontal element resembles a roof, while the vertical element suggests a facade. The cyan target encompasses the entire visible roof area of the yellow candidate, indicating a complete coverage.\"\n}\n```"
+    },
+    {
+      "index": 13,
+      "kind": "object",
+      "target": "3133",
+      "image_sha": "c8522cc16481ed4eae2d6b470ced6b40a14a45b53d66211cec155ffc9c8e9f76",
+      "answer": {
+        "candidate_class": "roof_and_facade",
+        "roof_coverage": "indeterminate",
+        "confidence": 0.6,
+        "reason": "The cyan target shows a section that appears to be part of a building's facade with vertical lines suggesting windows. There is also a horizontal element that could be interpreted as a roof, but due to the limited view and lack of clear edges, it is difficult to determine if this is a complete roof belonging to the yellow candidate. The texture suggests a combination of wall and roof features."
+      },
+      "reference": {
+        "candidate_class": "roof_and_facade",
+        "roof_coverage": "indeterminate",
+        "confidence": 0.6,
+        "reason": "The cyan target shows a section that appears to be part of a building's facade with vertical lines suggesting windows. There is also a horizontal element that could be interpreted as a roof, but due to the limited view and lack of clear edges, it is difficult to determine if this is a complete roof belonging to the yellow candidate. The texture suggests a combination of wall and roof features.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": false,
+        "facade_remaining": true,
+        "roof_missing": false
+      },
+      "decision_match": true,
+      "error": null,
+      "raw": "```json\n{\n  \"candidate_class\": \"roof_and_facade\",\n  \"roof_coverage\": \"indeterminate\",\n  \"confidence\": 0.6,\n  \"reason\": \"The cyan target shows a section that appears to be part of a building's facade with vertical lines suggesting windows. There is also a horizontal element that could be interpreted as a roof, but due to the limited view and lack of clear edges, it is difficult to determine if this is a complete roof belonging to the yellow candidate. The texture suggests a combination of wall and roof features.\"\n}\n```"
+    },
+    {
+      "index": 14,
+      "kind": "object",
+      "target": "955",
+      "image_sha": "84af45a3aaf815d621831160f0acd4a714b4612aec1f93e418bd430c58156fa1",
+      "answer": {
+        "candidate_class": "roof_and_facade",
+        "roof_coverage": "indeterminate",
+        "confidence": 0.7,
+        "reason": "The cyan target appears to encompass both horizontal and vertical surfaces, suggesting it includes parts of a roof and a facade. However, due to the lack of clear separation between the roof and facade textures within the cyan outline, the exact coverage cannot be determined with certainty."
+      },
+      "reference": {
+        "candidate_class": "roof_and_facade",
+        "roof_coverage": "indeterminate",
+        "confidence": 0.7,
+        "reason": "The cyan target appears to encompass both horizontal and vertical surfaces, suggesting it includes parts of a roof and a facade. However, due to the lack of clear separation between the roof and facade textures within the cyan outline, the exact coverage cannot be determined with certainty.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": false,
+        "facade_remaining": true,
+        "roof_missing": false
+      },
+      "decision_match": true,
+      "error": null,
+      "raw": "```json\n{\n  \"candidate_class\": \"roof_and_facade\",\n  \"roof_coverage\": \"indeterminate\",\n  \"confidence\": 0.7,\n  \"reason\": \"The cyan target appears to encompass both horizontal and vertical surfaces, suggesting it includes parts of a roof and a facade. However, due to the lack of clear separation between the roof and facade textures within the cyan outline, the exact coverage cannot be determined with certainty.\"\n}\n```"
+    },
+    {
+      "index": 15,
+      "kind": "object",
+      "target": "903",
+      "image_sha": "a031da3403a3258ef4388240366de3dea7099475538ab701f855d2f81ac8ca86",
+      "answer": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.8,
+        "reason": "The cyan target appears to be a horizontal surface that aligns with the top edge of the yellow candidate, suggesting it is part of the roof. There are no visible signs of vertical walls or other features that would indicate a facade. The texture and edges are consistent with a flat roof."
+      },
+      "reference": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.8,
+        "reason": "The cyan target appears to be a horizontal surface that aligns with the top edge of the yellow candidate, suggesting it is part of the roof. There are no visible signs of vertical walls or other features that would indicate a facade. The texture and edges are consistent with a flat roof.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": true,
+        "facade_remaining": false,
+        "roof_missing": false
+      },
+      "decision_match": true,
+      "error": null,
+      "raw": "```json\n{\n  \"candidate_class\": \"roof_only\",\n  \"roof_coverage\": \"complete\",\n  \"confidence\": 0.8,\n  \"reason\": \"The cyan target appears to be a horizontal surface that aligns with the top edge of the yellow candidate, suggesting it is part of the roof. There are no visible signs of vertical walls or other features that would indicate a facade. The texture and edges are consistent with a flat roof.\"\n}\n```"
+    },
+    {
+      "index": 16,
+      "kind": "object",
+      "target": "1046",
+      "image_sha": "902d25ef9c1dcda35f332c63dc4944cbb55f54ad0c7afb08157a985f4f1c2797",
+      "answer": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "indeterminate",
+        "confidence": 0.6,
+        "reason": "The cyan target appears to outline a portion of a roof, but the texture and edges are not clear enough to determine if it is a complete roof or just part of a larger structure. There is no visible indication of a vertical facade or other features that would suggest a facade_only classification."
+      },
+      "reference": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "indeterminate",
+        "confidence": 0.6,
+        "reason": "The cyan target appears to outline a portion of a roof, but the texture and edges are not clear enough to determine if it is a complete roof or just part of a larger structure. There is no visible indication of a vertical facade or other features that would suggest a facade_only classification.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": false,
+        "facade_remaining": false,
+        "roof_missing": false
+      },
+      "decision_match": true,
+      "error": null,
+      "raw": "```json\n{\n  \"candidate_class\": \"roof_only\",\n  \"roof_coverage\": \"indeterminate\",\n  \"confidence\": 0.6,\n  \"reason\": \"The cyan target appears to outline a portion of a roof, but the texture and edges are not clear enough to determine if it is a complete roof or just part of a larger structure. There is no visible indication of a vertical facade or other features that would suggest a facade_only classification.\"\n}\n```"
+    },
+    {
+      "index": 17,
+      "kind": "object",
+      "target": "2982",
+      "image_sha": "75f2ac542eee51a71f1d40a06061325f24cd98bc1b7b18d832927b37f16df4c7",
+      "answer": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "indeterminate",
+        "confidence": 0.7,
+        "reason": "The cyan target appears to be a horizontal surface that could be part of a roof. However, due to the lack of clear vertical edges or additional context, it is difficult to determine if this is the complete visible roof belonging to the yellow candidate. The texture suggests a flat surface, which is consistent with a roof."
+      },
+      "reference": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "indeterminate",
+        "confidence": 0.7,
+        "reason": "The cyan target appears to be a horizontal surface that could be part of a roof. However, due to the lack of clear vertical edges or additional context, it is difficult to determine if this is the complete visible roof belonging to the yellow candidate. The texture suggests a flat surface, which is consistent with a roof.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": false,
+        "facade_remaining": false,
+        "roof_missing": false
+      },
+      "decision_match": true,
+      "error": null,
+      "raw": "```json\n{\n  \"candidate_class\": \"roof_only\",\n  \"roof_coverage\": \"indeterminate\",\n  \"confidence\": 0.7,\n  \"reason\": \"The cyan target appears to be a horizontal surface that could be part of a roof. However, due to the lack of clear vertical edges or additional context, it is difficult to determine if this is the complete visible roof belonging to the yellow candidate. The texture suggests a flat surface, which is consistent with a roof.\"\n}\n```"
+    },
+    {
+      "index": 18,
+      "kind": "event",
+      "target": "16",
+      "image_sha": "0fd42b03ad4c0e3fc1d4e6f8fdaa40d2619f9e3bec632fad5da981ef6145af8e",
+      "answer": {
+        "state": "stable",
+        "confidence": 0.9,
+        "reason": "The yellow-marked target appears to be the same structure with consistent roof color and outline in both 2019 and 2020 images. There is no evidence of addition or demolition."
+      },
+      "reference": {
+        "state": "stable",
+        "confidence": 0.9,
+        "reason": "The yellow-marked target appears to be the same structure with consistent roof color and outline in both 2019 and 2020 images. There is no evidence of addition or demolition."
+      },
+      "decision_match": true,
+      "error": null,
+      "raw": "{\n  \"state\": \"stable\",\n  \"confidence\": 0.9,\n  \"reason\": \"The yellow-marked target appears to be the same structure with consistent roof color and outline in both 2019 and 2020 images. There is no evidence of addition or demolition.\"\n}"
+    },
+    {
+      "index": 19,
+      "kind": "object",
+      "target": "4495",
+      "image_sha": "dc261551e72cb377a2859499cba3aab7f258e1bab29796cc86d90318d01b7c45",
+      "answer": {
+        "candidate_class": "roof_and_facade",
+        "roof_coverage": "complete",
+        "confidence": 0.8,
+        "reason": "The cyan target includes both horizontal surfaces that appear to be part of a roof and vertical surfaces that resemble a facade. The cyan outline encompasses the entire visible roof area of the yellow candidate, indicating a complete coverage."
+      },
+      "reference": {
+        "candidate_class": "roof_and_facade",
+        "roof_coverage": "complete",
+        "confidence": 0.8,
+        "reason": "The cyan target includes both horizontal surfaces that appear to be part of a roof and vertical surfaces that resemble a facade. The cyan outline encompasses the entire visible roof area of the yellow candidate, indicating a complete coverage.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": false,
+        "facade_remaining": true,
+        "roof_missing": false
+      },
+      "decision_match": true,
+      "error": null,
+      "raw": "```json\n{\n  \"candidate_class\": \"roof_and_facade\",\n  \"roof_coverage\": \"complete\",\n  \"confidence\": 0.8,\n  \"reason\": \"The cyan target includes both horizontal surfaces that appear to be part of a roof and vertical surfaces that resemble a facade. The cyan outline encompasses the entire visible roof area of the yellow candidate, indicating a complete coverage.\"\n}\n```"
+    },
+    {
+      "index": 20,
+      "kind": "object",
+      "target": "6677",
+      "image_sha": "485a20614628c767d4b68c1d29b9707addb433550a02be2e69eb3163c28d4b5c",
+      "answer": {
+        "candidate_class": "roof_and_facade",
+        "roof_coverage": "indeterminate",
+        "confidence": 0.6,
+        "reason": "The cyan target shows both horizontal and vertical elements that suggest a combination of a roof and a facade. The texture appears consistent with a building structure, but the exact coverage of the roof cannot be determined due to the blurriness and lack of clear edge definition."
+      },
+      "reference": {
+        "candidate_class": "roof_and_facade",
+        "roof_coverage": "indeterminate",
+        "confidence": 0.6,
+        "reason": "The cyan target shows both horizontal and vertical elements that suggest a combination of a roof and a facade. The texture appears consistent with a building structure, but the exact coverage of the roof cannot be determined due to the blurriness and lack of clear edge definition.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": false,
+        "facade_remaining": true,
+        "roof_missing": false
+      },
+      "decision_match": true,
+      "error": null,
+      "raw": "```json\n{\n  \"candidate_class\": \"roof_and_facade\",\n  \"roof_coverage\": \"indeterminate\",\n  \"confidence\": 0.6,\n  \"reason\": \"The cyan target shows both horizontal and vertical elements that suggest a combination of a roof and a facade. The texture appears consistent with a building structure, but the exact coverage of the roof cannot be determined due to the blurriness and lack of clear edge definition.\"\n}\n```"
+    },
+    {
+      "index": 21,
+      "kind": "object",
+      "target": "3201",
+      "image_sha": "a9cc7d030e0ee61b4d39611eb8d364df3e62a72eb087d3a82d7397b0853dcfef",
+      "answer": {
+        "candidate_class": "roof_and_facade",
+        "roof_coverage": "indeterminate",
+        "confidence": 0.7,
+        "reason": "The cyan target shows a portion of what appears to be a building's roof and facade. The texture suggests a flat roof, but the edges are not clearly defined, making it difficult to determine if the entire roof is present. There are also vertical elements that resemble a facade, indicating the presence of both roof and facade features."
+      },
+      "reference": {
+        "candidate_class": "roof_and_facade",
+        "roof_coverage": "indeterminate",
+        "confidence": 0.7,
+        "reason": "The cyan target shows a portion of what appears to be a building's roof and facade. The texture suggests a flat roof, but the edges are not clearly defined, making it difficult to determine if the entire roof is present. There are also vertical elements that resemble a facade, indicating the presence of both roof and facade features.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": false,
+        "facade_remaining": true,
+        "roof_missing": false
+      },
+      "decision_match": true,
+      "error": null,
+      "raw": "```json\n{\n  \"candidate_class\": \"roof_and_facade\",\n  \"roof_coverage\": \"indeterminate\",\n  \"confidence\": 0.7,\n  \"reason\": \"The cyan target shows a portion of what appears to be a building's roof and facade. The texture suggests a flat roof, but the edges are not clearly defined, making it difficult to determine if the entire roof is present. There are also vertical elements that resemble a facade, indicating the presence of both roof and facade features.\"\n}\n```"
+    },
+    {
+      "index": 22,
+      "kind": "object",
+      "target": "304",
+      "image_sha": "f3d4fd0bb1df96cf4c5743b1ee4a73c47f0281910d95df55a74f68110f9888ea",
+      "answer": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.8,
+        "reason": "The cyan target appears to be a horizontal surface that aligns with the roof of the yellow candidate. The edges are smooth and consistent with a roof structure, and there is no indication of a vertical facade within the cyan outline."
+      },
+      "reference": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.8,
+        "reason": "The cyan target appears to be a horizontal surface that aligns with the roof of the yellow candidate. The edges are smooth and consistent with a roof structure, and there is no indication of a vertical facade within the cyan outline.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": true,
+        "facade_remaining": false,
+        "roof_missing": false
+      },
+      "decision_match": true,
+      "error": null,
+      "raw": "```json\n{\n  \"candidate_class\": \"roof_only\",\n  \"roof_coverage\": \"complete\",\n  \"confidence\": 0.8,\n  \"reason\": \"The cyan target appears to be a horizontal surface that aligns with the roof of the yellow candidate. The edges are smooth and consistent with a roof structure, and there is no indication of a vertical facade within the cyan outline.\"\n}\n```"
+    },
+    {
+      "index": 23,
+      "kind": "object",
+      "target": "2813",
+      "image_sha": "12ccad073df2367fd5a3673547785f96e709e3a9ee1198053b9082e82cd53e8c",
+      "answer": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "indeterminate",
+        "confidence": 0.6,
+        "reason": "The cyan target appears to be a horizontal surface, likely a roof, but the edges and texture are not clearly defined due to the resolution and lack of distinct features. There is no clear indication of a vertical facade or additional roof coverage."
+      },
+      "reference": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "indeterminate",
+        "confidence": 0.6,
+        "reason": "The cyan target appears to be a horizontal surface, likely a roof, but the edges and texture are not clearly defined due to the resolution and lack of distinct features. There is no clear indication of a vertical facade or additional roof coverage.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": false,
+        "facade_remaining": false,
+        "roof_missing": false
+      },
+      "decision_match": true,
+      "error": null,
+      "raw": "```json\n{\n  \"candidate_class\": \"roof_only\",\n  \"roof_coverage\": \"indeterminate\",\n  \"confidence\": 0.6,\n  \"reason\": \"The cyan target appears to be a horizontal surface, likely a roof, but the edges and texture are not clearly defined due to the resolution and lack of distinct features. There is no clear indication of a vertical facade or additional roof coverage.\"\n}\n```"
+    },
+    {
+      "index": 24,
+      "kind": "object",
+      "target": "738",
+      "image_sha": "995a415d5963622bcdecf22ff752be88967120332912d0a0a4a9460997117857",
+      "answer": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "indeterminate",
+        "confidence": 0.7,
+        "reason": "The cyan target appears to be a horizontal surface, likely a roof, but the lack of clear edges or additional context makes it difficult to determine if it is part of the complete visible roof belonging to the yellow candidate."
+      },
+      "reference": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "indeterminate",
+        "confidence": 0.7,
+        "reason": "The cyan target appears to be a horizontal surface, likely a roof, but the lack of clear edges or additional context makes it difficult to determine if it is part of the complete visible roof belonging to the yellow candidate.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": false,
+        "facade_remaining": false,
+        "roof_missing": false
+      },
+      "decision_match": true,
+      "error": null,
+      "raw": "```json\n{\n  \"candidate_class\": \"roof_only\",\n  \"roof_coverage\": \"indeterminate\",\n  \"confidence\": 0.7,\n  \"reason\": \"The cyan target appears to be a horizontal surface, likely a roof, but the lack of clear edges or additional context makes it difficult to determine if it is part of the complete visible roof belonging to the yellow candidate.\"\n}\n```"
+    },
+    {
+      "index": 25,
+      "kind": "event",
+      "target": "27",
+      "image_sha": "98ab019e16f125ddd78704ffd30d5906787ec83339e39ea8f915acb2e971596f",
+      "answer": {
+        "state": "stable",
+        "confidence": 0.9,
+        "reason": "The yellow-marked target appears to be the same building with consistent roof structure and outline in both 2019 and 2020 images. There is no evidence of addition or demolition."
+      },
+      "reference": {
+        "state": "stable",
+        "confidence": 0.9,
+        "reason": "The yellow-marked target appears to be the same building with consistent roof structure and outline in both 2019 and 2020 images. There is no evidence of addition or demolition."
+      },
+      "decision_match": true,
+      "error": null,
+      "raw": "{\n  \"state\": \"stable\",\n  \"confidence\": 0.9,\n  \"reason\": \"The yellow-marked target appears to be the same building with consistent roof structure and outline in both 2019 and 2020 images. There is no evidence of addition or demolition.\"\n}"
+    },
+    {
+      "index": 26,
+      "kind": "object",
+      "target": "3234",
+      "image_sha": "6227c2f8f6ba80bbeab46080a453ec68a6cf2a372dc3690728b04f7ca37b6196",
+      "answer": {
+        "candidate_class": "roof_and_facade",
+        "roof_coverage": "complete",
+        "confidence": 0.8,
+        "reason": "The cyan target outline encompasses both horizontal and vertical surfaces, indicating a combination of a roof and a facade. The texture within the cyan outline shows a pattern consistent with a roof, and there are no indications of missing parts of the roof that would suggest it is incomplete."
+      },
+      "reference": {
+        "candidate_class": "roof_and_facade",
+        "roof_coverage": "complete",
+        "confidence": 0.8,
+        "reason": "The cyan target outline encompasses both horizontal and vertical surfaces, indicating a combination of a roof and a facade. The texture within the cyan outline shows a pattern consistent with a roof, and there are no indications of missing parts of the roof that would suggest it is incomplete.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": false,
+        "facade_remaining": true,
+        "roof_missing": false
+      },
+      "decision_match": true,
+      "error": null,
+      "raw": "```json\n{\n  \"candidate_class\": \"roof_and_facade\",\n  \"roof_coverage\": \"complete\",\n  \"confidence\": 0.8,\n  \"reason\": \"The cyan target outline encompasses both horizontal and vertical surfaces, indicating a combination of a roof and a facade. The texture within the cyan outline shows a pattern consistent with a roof, and there are no indications of missing parts of the roof that would suggest it is incomplete.\"\n}\n```"
+    },
+    {
+      "index": 27,
+      "kind": "object",
+      "target": "3850",
+      "image_sha": "e5dca27ad218957733d7411cf33c3bcd4008ecf98fb062084cdf4e07764643d3",
+      "answer": {
+        "candidate_class": "roof_and_facade",
+        "roof_coverage": "indeterminate",
+        "confidence": 0.6,
+        "reason": "The cyan target shows a section that appears to be part of a vertical wall with horizontal lines that could represent windows or structural elements, indicating it's likely a facade. There is also a suggestion of a horizontal surface at the top, which might be a roof. However, due to the limited view and lack of clear evidence, the roof coverage cannot be determined definitively."
+      },
+      "reference": {
+        "candidate_class": "roof_and_facade",
+        "roof_coverage": "indeterminate",
+        "confidence": 0.6,
+        "reason": "The cyan target shows a section that appears to be part of a vertical wall with horizontal lines that could represent windows or structural elements, indicating it's likely a facade. There is also a suggestion of a horizontal surface at the top, which might be a roof. However, due to the limited view and lack of clear evidence, the roof coverage cannot be determined definitively.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": false,
+        "facade_remaining": true,
+        "roof_missing": false
+      },
+      "decision_match": true,
+      "error": null,
+      "raw": "```json\n{\n  \"candidate_class\": \"roof_and_facade\",\n  \"roof_coverage\": \"indeterminate\",\n  \"confidence\": 0.6,\n  \"reason\": \"The cyan target shows a section that appears to be part of a vertical wall with horizontal lines that could represent windows or structural elements, indicating it's likely a facade. There is also a suggestion of a horizontal surface at the top, which might be a roof. However, due to the limited view and lack of clear evidence, the roof coverage cannot be determined definitively.\"\n}\n```"
+    },
+    {
+      "index": 28,
+      "kind": "object",
+      "target": "69",
+      "image_sha": "e99563cdd1642f700a1345878c4ee116ce682e7133b157c896c3774594ced79a",
+      "answer": {
+        "candidate_class": "roof_and_facade",
+        "roof_coverage": "indeterminate",
+        "confidence": 0.7,
+        "reason": "The cyan target appears to include both a horizontal surface that could be a roof and vertical elements that resemble a facade. The texture within the cyan outline suggests a combination of smooth and textured areas, which is typical for buildings with both roofs and facades. However, due to the blurriness and lack of clear distinct edges, it is difficult to determine if the entire visible roof belongs to the yellow candidate."
+      },
+      "reference": {
+        "candidate_class": "roof_and_facade",
+        "roof_coverage": "indeterminate",
+        "confidence": 0.7,
+        "reason": "The cyan target appears to include both a horizontal surface that could be a roof and vertical elements that resemble a facade. The texture within the cyan outline suggests a combination of smooth and textured areas, which is typical for buildings with both roofs and facades. However, due to the blurriness and lack of clear distinct edges, it is difficult to determine if the entire visible roof belongs to the yellow candidate.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": false,
+        "facade_remaining": true,
+        "roof_missing": false
+      },
+      "decision_match": true,
+      "error": null,
+      "raw": "```json\n{\n  \"candidate_class\": \"roof_and_facade\",\n  \"roof_coverage\": \"indeterminate\",\n  \"confidence\": 0.7,\n  \"reason\": \"The cyan target appears to include both a horizontal surface that could be a roof and vertical elements that resemble a facade. The texture within the cyan outline suggests a combination of smooth and textured areas, which is typical for buildings with both roofs and facades. However, due to the blurriness and lack of clear distinct edges, it is difficult to determine if the entire visible roof belongs to the yellow candidate.\"\n}\n```"
+    },
+    {
+      "index": 29,
+      "kind": "object",
+      "target": "6535",
+      "image_sha": "9ad9d56db85bf97112ba3928a05d5dc0c806335ff733f99ea5f3fedac8b3ddd7",
+      "answer": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.8,
+        "reason": "The cyan target outline closely follows the edge of the roof, indicating that it encompasses the entire visible roof area. The texture within the cyan outline appears consistent with a roof, showing a flat surface with some details that could be indicative of shingles or tiles."
+      },
+      "reference": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.8,
+        "reason": "The cyan target outline closely follows the edge of the roof, indicating that it encompasses the entire visible roof area. The texture within the cyan outline appears consistent with a roof, showing a flat surface with some details that could be indicative of shingles or tiles.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": true,
+        "facade_remaining": false,
+        "roof_missing": false
+      },
+      "decision_match": true,
+      "error": null,
+      "raw": "```json\n{\n  \"candidate_class\": \"roof_only\",\n  \"roof_coverage\": \"complete\",\n  \"confidence\": 0.8,\n  \"reason\": \"The cyan target outline closely follows the edge of the roof, indicating that it encompasses the entire visible roof area. The texture within the cyan outline appears consistent with a roof, showing a flat surface with some details that could be indicative of shingles or tiles.\"\n}\n```"
+    },
+    {
+      "index": 30,
+      "kind": "object",
+      "target": "654",
+      "image_sha": "15b140bc8c480b753696f3dc4100062899b6ad32f691dbb31c0feffeac4cd697",
+      "answer": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "indeterminate",
+        "confidence": 0.6,
+        "reason": "The cyan target appears to be a small, horizontal area that could potentially be part of a roof. However, due to the lack of context and the limited size of the cyan target, it is difficult to determine if this is a complete roof belonging to the yellow candidate. The texture within the cyan target suggests a flat surface, which is consistent with a roof. The edges are not clearly defined, making it challenging to confirm the coverage."
+      },
+      "reference": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "indeterminate",
+        "confidence": 0.6,
+        "reason": "The cyan target appears to be a small, horizontal area that could potentially be part of a roof. However, due to the lack of context and the limited size of the cyan target, it is difficult to determine if this is a complete roof belonging to the yellow candidate. The texture within the cyan target suggests a flat surface, which is consistent with a roof. The edges are not clearly defined, making it challenging to confirm the coverage.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": false,
+        "facade_remaining": false,
+        "roof_missing": false
+      },
+      "decision_match": true,
+      "error": null,
+      "raw": "```json\n{\n  \"candidate_class\": \"roof_only\",\n  \"roof_coverage\": \"indeterminate\",\n  \"confidence\": 0.6,\n  \"reason\": \"The cyan target appears to be a small, horizontal area that could potentially be part of a roof. However, due to the lack of context and the limited size of the cyan target, it is difficult to determine if this is a complete roof belonging to the yellow candidate. The texture within the cyan target suggests a flat surface, which is consistent with a roof. The edges are not clearly defined, making it challenging to confirm the coverage.\"\n}\n```"
+    },
+    {
+      "index": 31,
+      "kind": "object",
+      "target": "3393",
+      "image_sha": "115700dc2e583f7d4b6790d52a40bac31d667c7fb4345f4b73f115f32bdb1926",
+      "answer": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "indeterminate",
+        "confidence": 0.7,
+        "reason": "The cyan target appears to outline a section of a roof, but the edges are not clearly defined, making it difficult to determine if it is a complete roof or part of a larger structure. The texture within the cyan outline suggests a flat surface typical of a roof."
+      },
+      "reference": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "indeterminate",
+        "confidence": 0.7,
+        "reason": "The cyan target appears to outline a section of a roof, but the edges are not clearly defined, making it difficult to determine if it is a complete roof or part of a larger structure. The texture within the cyan outline suggests a flat surface typical of a roof.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": false,
+        "facade_remaining": false,
+        "roof_missing": false
+      },
+      "decision_match": true,
+      "error": null,
+      "raw": "```json\n{\n  \"candidate_class\": \"roof_only\",\n  \"roof_coverage\": \"indeterminate\",\n  \"confidence\": 0.7,\n  \"reason\": \"The cyan target appears to outline a section of a roof, but the edges are not clearly defined, making it difficult to determine if it is a complete roof or part of a larger structure. The texture within the cyan outline suggests a flat surface typical of a roof.\"\n}\n```"
+    }
+  ]
+}

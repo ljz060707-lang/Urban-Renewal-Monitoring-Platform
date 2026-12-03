@@ -1,0 +1,2555 @@
+{
+  "manifest": "/root/urban-production/xian_full_20261202/recovery_pilots/supplement/MANIFEST.json",
+  "stages": [
+    {
+      "stage": "preflight",
+      "operation": "preflight",
+      "seconds": 0.35115651700107264,
+      "exit_code": 0,
+      "peak_rss_kib": 121140,
+      "user_seconds": 0.643587,
+      "system_seconds": 0.246911,
+      "input_blocks": 0,
+      "output_blocks": 408,
+      "gpu_samples": [
+        {
+          "at": 1796319229.7294858,
+          "gpu": "0, 0"
+        }
+      ],
+      "gpu_sampling_interval_seconds": 1,
+      "output_bytes_growth": 59748,
+      "counts": {
+        "objects": 0,
+        "reviews": 0,
+        "events": 0
+      },
+      "geometry_repairs_pending": 0,
+      "progress_counters": {}
+    },
+    {
+      "stage": "supplement",
+      "operation": "supplement",
+      "seconds": 0.3432729010000912,
+      "exit_code": 0,
+      "peak_rss_kib": 123044,
+      "user_seconds": 0.657585,
+      "system_seconds": 0.233987,
+      "input_blocks": 0,
+      "output_blocks": 216,
+      "gpu_samples": [
+        {
+          "at": 1796319230.0813072,
+          "gpu": "0, 0"
+        }
+      ],
+      "gpu_sampling_interval_seconds": 1,
+      "output_bytes_growth": 3057,
+      "counts": {
+        "objects": 0,
+        "reviews": 0,
+        "events": 0
+      },
+      "geometry_repairs_pending": 0,
+      "progress_counters": {
+        "supplement_2018": 1,
+        "supplement_2019": 1,
+        "supplement_2020": 1
+      }
+    },
+    {
+      "stage": "objects",
+      "operation": "objects",
+      "seconds": 0.4257981539994944,
+      "exit_code": 0,
+      "peak_rss_kib": 155240,
+      "user_seconds": 0.729638,
+      "system_seconds": 0.241869,
+      "input_blocks": 0,
+      "output_blocks": 776,
+      "gpu_samples": [
+        {
+          "at": 1796319230.4251344,
+          "gpu": "0, 0"
+        }
+      ],
+      "gpu_sampling_interval_seconds": 1,
+      "output_bytes_growth": 110849,
+      "counts": {
+        "objects": 11,
+        "reviews": 0,
+        "events": 0
+      },
+      "geometry_repairs_pending": 0,
+      "progress_counters": {
+        "supplement_2018": 1,
+        "supplement_2019": 1,
+        "supplement_2020": 1,
+        "objects_2018": {
+          "complete": true,
+          "processed": 4
+        },
+        "objects_2019": {
+          "complete": true,
+          "processed": 3
+        },
+        "objects_2020": {
+          "complete": true,
+          "processed": 4
+        }
+      }
+    },
+    {
+      "stage": "object_review",
+      "operation": "object_review",
+      "seconds": 53.32919051800127,
+      "exit_code": 0,
+      "peak_rss_kib": 4705076,
+      "user_seconds": 105.809076,
+      "system_seconds": 14.742813,
+      "input_blocks": 8,
+      "output_blocks": 2648,
+      "gpu_samples": [
+        {
+          "at": 1796319230.8518956,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319231.8708088,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319232.8897436,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319233.9119265,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319234.9341831,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319235.956344,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319236.978443,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319238.0006738,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319239.0229647,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319240.045241,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319241.0673232,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319242.0894334,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319243.1114545,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319244.1333683,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319245.155527,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319246.177445,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319247.1997952,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319248.2221994,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319249.2409265,
+          "gpu": "29, 16057"
+        },
+        {
+          "at": 1796319250.2599988,
+          "gpu": "32, 16057"
+        },
+        {
+          "at": 1796319251.2793224,
+          "gpu": "14, 16057"
+        },
+        {
+          "at": 1796319252.2974358,
+          "gpu": "0, 16057"
+        },
+        {
+          "at": 1796319253.3147738,
+          "gpu": "0, 16057"
+        },
+        {
+          "at": 1796319254.3322504,
+          "gpu": "0, 16057"
+        },
+        {
+          "at": 1796319255.3567176,
+          "gpu": "94, 17183"
+        },
+        {
+          "at": 1796319256.3781128,
+          "gpu": "100, 18415"
+        },
+        {
+          "at": 1796319257.4078047,
+          "gpu": "100, 19553"
+        },
+        {
+          "at": 1796319258.437941,
+          "gpu": "100, 19553"
+        },
+        {
+          "at": 1796319259.4683893,
+          "gpu": "93, 19553"
+        },
+        {
+          "at": 1796319260.4964604,
+          "gpu": "100, 19553"
+        },
+        {
+          "at": 1796319261.5267565,
+          "gpu": "94, 19553"
+        },
+        {
+          "at": 1796319262.5585573,
+          "gpu": "94, 19553"
+        },
+        {
+          "at": 1796319263.5861444,
+          "gpu": "100, 19553"
+        },
+        {
+          "at": 1796319264.6164231,
+          "gpu": "94, 19553"
+        },
+        {
+          "at": 1796319265.6461198,
+          "gpu": "94, 19553"
+        },
+        {
+          "at": 1796319266.674839,
+          "gpu": "100, 19553"
+        },
+        {
+          "at": 1796319267.7055914,
+          "gpu": "94, 19553"
+        },
+        {
+          "at": 1796319268.7369304,
+          "gpu": "94, 19553"
+        },
+        {
+          "at": 1796319269.765371,
+          "gpu": "100, 19553"
+        },
+        {
+          "at": 1796319270.7977078,
+          "gpu": "94, 19553"
+        },
+        {
+          "at": 1796319271.8277788,
+          "gpu": "100, 19553"
+        },
+        {
+          "at": 1796319272.8567352,
+          "gpu": "100, 19665"
+        },
+        {
+          "at": 1796319273.886492,
+          "gpu": "94, 19665"
+        },
+        {
+          "at": 1796319274.9181716,
+          "gpu": "100, 19665"
+        },
+        {
+          "at": 1796319275.940922,
+          "gpu": "100, 19665"
+        },
+        {
+          "at": 1796319276.9712515,
+          "gpu": "100, 19665"
+        },
+        {
+          "at": 1796319278.0003467,
+          "gpu": "100, 19665"
+        },
+        {
+          "at": 1796319279.0280342,
+          "gpu": "100, 19667"
+        },
+        {
+          "at": 1796319280.0560308,
+          "gpu": "100, 19671"
+        },
+        {
+          "at": 1796319281.0814898,
+          "gpu": "97, 19671"
+        },
+        {
+          "at": 1796319282.1065545,
+          "gpu": "97, 19671"
+        },
+        {
+          "at": 1796319283.1328435,
+          "gpu": "97, 19673"
+        },
+        {
+          "at": 1796319284.1635754,
+          "gpu": "0, 0"
+        }
+      ],
+      "gpu_sampling_interval_seconds": 1,
+      "output_bytes_growth": 512563,
+      "counts": {
+        "objects": 11,
+        "reviews": 9,
+        "events": 0
+      },
+      "geometry_repairs_pending": 2,
+      "progress_counters": {
+        "supplement_2018": 1,
+        "supplement_2019": 1,
+        "supplement_2020": 1,
+        "objects_2018": {
+          "complete": true,
+          "processed": 4
+        },
+        "objects_2019": {
+          "complete": true,
+          "processed": 3
+        },
+        "objects_2020": {
+          "complete": true,
+          "processed": 4
+        },
+        "object_review": {
+          "complete": true,
+          "reviewed_this_run": 9
+        }
+      }
+    },
+    {
+      "stage": "geometry_proposals",
+      "operation": "geometry_proposals",
+      "seconds": 8.117383115999473,
+      "exit_code": 0,
+      "peak_rss_kib": 3826420,
+      "user_seconds": 7.338533,
+      "system_seconds": 1.710335,
+      "input_blocks": 0,
+      "output_blocks": 408,
+      "gpu_samples": [
+        {
+          "at": 1796319284.1840498,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319285.205105,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319286.2218146,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319287.2412822,
+          "gpu": "0, 3"
+        },
+        {
+          "at": 1796319288.2596571,
+          "gpu": "4, 283"
+        },
+        {
+          "at": 1796319289.2784965,
+          "gpu": "8, 837"
+        },
+        {
+          "at": 1796319290.296795,
+          "gpu": "0, 1469"
+        },
+        {
+          "at": 1796319291.3174846,
+          "gpu": "43, 1469"
+        }
+      ],
+      "gpu_sampling_interval_seconds": 1,
+      "output_bytes_growth": 623,
+      "counts": {
+        "objects": 11,
+        "reviews": 9,
+        "events": 0
+      },
+      "geometry_repairs_pending": 2,
+      "progress_counters": {
+        "supplement_2018": 1,
+        "supplement_2019": 1,
+        "supplement_2020": 1,
+        "objects_2018": {
+          "complete": true,
+          "processed": 4
+        },
+        "objects_2019": {
+          "complete": true,
+          "processed": 3
+        },
+        "objects_2020": {
+          "complete": true,
+          "processed": 4
+        },
+        "object_review": {
+          "complete": true,
+          "reviewed_this_run": 9
+        },
+        "geometry_proposals": {
+          "uid": 11,
+          "actual_b0_calls": 8
+        }
+      }
+    },
+    {
+      "stage": "geometry_review",
+      "operation": "geometry_review",
+      "seconds": 29.68479854600082,
+      "exit_code": 0,
+      "peak_rss_kib": 4704420,
+      "user_seconds": 26.475392,
+      "system_seconds": 3.733606,
+      "input_blocks": 8,
+      "output_blocks": 1560,
+      "gpu_samples": [
+        {
+          "at": 1796319292.304752,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319293.3230565,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319294.342166,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319295.3617277,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319296.3806226,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319297.3996727,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319298.421626,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319299.4435995,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319300.4657288,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319301.4877706,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319302.5098708,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319303.5319233,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319304.5539942,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319305.5759797,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319306.5981934,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319307.6204286,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319308.6423545,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319309.6643803,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319310.6833591,
+          "gpu": "33, 16057"
+        },
+        {
+          "at": 1796319311.7025614,
+          "gpu": "19, 16057"
+        },
+        {
+          "at": 1796319312.7221742,
+          "gpu": "13, 16057"
+        },
+        {
+          "at": 1796319313.742952,
+          "gpu": "82, 16477"
+        },
+        {
+          "at": 1796319314.7693093,
+          "gpu": "97, 17053"
+        },
+        {
+          "at": 1796319315.793344,
+          "gpu": "97, 17053"
+        },
+        {
+          "at": 1796319316.8188393,
+          "gpu": "97, 17053"
+        },
+        {
+          "at": 1796319317.8386998,
+          "gpu": "80, 17053"
+        },
+        {
+          "at": 1796319318.8636527,
+          "gpu": "97, 17053"
+        },
+        {
+          "at": 1796319319.8885934,
+          "gpu": "97, 17053"
+        },
+        {
+          "at": 1796319320.9146974,
+          "gpu": "97, 17053"
+        },
+        {
+          "at": 1796319321.9695306,
+          "gpu": "0, 0"
+        }
+      ],
+      "gpu_sampling_interval_seconds": 1,
+      "output_bytes_growth": 321750,
+      "counts": {
+        "objects": 11,
+        "reviews": 11,
+        "events": 0
+      },
+      "geometry_repairs_pending": 1,
+      "progress_counters": {
+        "supplement_2018": 1,
+        "supplement_2019": 1,
+        "supplement_2020": 1,
+        "objects_2018": {
+          "complete": true,
+          "processed": 4
+        },
+        "objects_2019": {
+          "complete": true,
+          "processed": 3
+        },
+        "objects_2020": {
+          "complete": true,
+          "processed": 4
+        },
+        "object_review": {
+          "complete": true,
+          "reviewed_this_run": 9
+        },
+        "geometry_proposals": {
+          "uid": 11,
+          "actual_b0_calls": 8
+        },
+        "geometry_review": {
+          "complete": true,
+          "reviewed_this_run": 2
+        }
+      }
+    },
+    {
+      "stage": "alignment",
+      "operation": "alignment",
+      "seconds": 4.008016832000067,
+      "exit_code": 0,
+      "peak_rss_kib": 3502460,
+      "user_seconds": 3.5310449999999998,
+      "system_seconds": 1.255129,
+      "input_blocks": 0,
+      "output_blocks": 1000,
+      "gpu_samples": [
+        {
+          "at": 1796319321.9896493,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319323.00804,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319324.026701,
+          "gpu": "0, 349"
+        },
+        {
+          "at": 1796319325.0453796,
+          "gpu": "1, 687"
+        }
+      ],
+      "gpu_sampling_interval_seconds": 1,
+      "output_bytes_growth": 12499,
+      "counts": {
+        "objects": 11,
+        "reviews": 11,
+        "events": 0
+      },
+      "geometry_repairs_pending": 1,
+      "progress_counters": {
+        "supplement_2018": 1,
+        "supplement_2019": 1,
+        "supplement_2020": 1,
+        "objects_2018": {
+          "complete": true,
+          "processed": 4
+        },
+        "objects_2019": {
+          "complete": true,
+          "processed": 3
+        },
+        "objects_2020": {
+          "complete": true,
+          "processed": 4
+        },
+        "object_review": {
+          "complete": true,
+          "reviewed_this_run": 9
+        },
+        "geometry_proposals": {
+          "uid": 11,
+          "actual_b0_calls": 8
+        },
+        "geometry_review": {
+          "complete": true,
+          "reviewed_this_run": 2
+        },
+        "alignment_2018": {
+          "complete": true,
+          "v2_calls": 4
+        },
+        "alignment_2019": {
+          "complete": true,
+          "v2_calls": 7
+        },
+        "alignment_2020": {
+          "complete": true,
+          "v2_calls": 11
+        }
+      }
+    },
+    {
+      "stage": "registration",
+      "operation": "registration",
+      "seconds": 0.3427752689985937,
+      "exit_code": 0,
+      "peak_rss_kib": 147488,
+      "user_seconds": 0.654219,
+      "system_seconds": 0.275677,
+      "input_blocks": 0,
+      "output_blocks": 240,
+      "gpu_samples": [
+        {
+          "at": 1796319326.0007703,
+          "gpu": "0, 0"
+        }
+      ],
+      "gpu_sampling_interval_seconds": 1,
+      "output_bytes_growth": 447,
+      "counts": {
+        "objects": 11,
+        "reviews": 11,
+        "events": 0
+      },
+      "geometry_repairs_pending": 1,
+      "progress_counters": {
+        "supplement_2018": 1,
+        "supplement_2019": 1,
+        "supplement_2020": 1,
+        "objects_2018": {
+          "complete": true,
+          "processed": 4
+        },
+        "objects_2019": {
+          "complete": true,
+          "processed": 3
+        },
+        "objects_2020": {
+          "complete": true,
+          "processed": 4
+        },
+        "object_review": {
+          "complete": true,
+          "reviewed_this_run": 9
+        },
+        "geometry_proposals": {
+          "uid": 11,
+          "actual_b0_calls": 8
+        },
+        "geometry_review": {
+          "complete": true,
+          "reviewed_this_run": 2
+        },
+        "alignment_2018": {
+          "complete": true,
+          "v2_calls": 4
+        },
+        "alignment_2019": {
+          "complete": true,
+          "v2_calls": 7
+        },
+        "alignment_2020": {
+          "complete": true,
+          "v2_calls": 11
+        },
+        "registration_2018_2019": 1,
+        "registration_2019_2020": 1
+      }
+    },
+    {
+      "stage": "tracking",
+      "operation": "tracking",
+      "seconds": 0.5399503440003173,
+      "exit_code": 0,
+      "peak_rss_kib": 193036,
+      "user_seconds": 0.813873,
+      "system_seconds": 0.27397699999999997,
+      "input_blocks": 0,
+      "output_blocks": 232,
+      "gpu_samples": [
+        {
+          "at": 1796319326.3445241,
+          "gpu": "0, 0"
+        }
+      ],
+      "gpu_sampling_interval_seconds": 1,
+      "output_bytes_growth": 4755,
+      "counts": {
+        "objects": 11,
+        "reviews": 11,
+        "events": 0
+      },
+      "geometry_repairs_pending": 1,
+      "progress_counters": {
+        "supplement_2018": 1,
+        "supplement_2019": 1,
+        "supplement_2020": 1,
+        "objects_2018": {
+          "complete": true,
+          "processed": 4
+        },
+        "objects_2019": {
+          "complete": true,
+          "processed": 3
+        },
+        "objects_2020": {
+          "complete": true,
+          "processed": 4
+        },
+        "object_review": {
+          "complete": true,
+          "reviewed_this_run": 9
+        },
+        "geometry_proposals": {
+          "uid": 11,
+          "actual_b0_calls": 8
+        },
+        "geometry_review": {
+          "complete": true,
+          "reviewed_this_run": 2
+        },
+        "alignment_2018": {
+          "complete": true,
+          "v2_calls": 4
+        },
+        "alignment_2019": {
+          "complete": true,
+          "v2_calls": 7
+        },
+        "alignment_2020": {
+          "complete": true,
+          "v2_calls": 11
+        },
+        "registration_2018_2019": 1,
+        "registration_2019_2020": 1
+      }
+    },
+    {
+      "stage": "events",
+      "operation": "events",
+      "seconds": 0.318863054000758,
+      "exit_code": 0,
+      "peak_rss_kib": 119508,
+      "user_seconds": 0.599812,
+      "system_seconds": 0.265688,
+      "input_blocks": 0,
+      "output_blocks": 400,
+      "gpu_samples": [
+        {
+          "at": 1796319326.886999,
+          "gpu": "0, 0"
+        }
+      ],
+      "gpu_sampling_interval_seconds": 1,
+      "output_bytes_growth": 8447,
+      "counts": {
+        "objects": 11,
+        "reviews": 11,
+        "events": 6
+      },
+      "geometry_repairs_pending": 1,
+      "progress_counters": {
+        "supplement_2018": 1,
+        "supplement_2019": 1,
+        "supplement_2020": 1,
+        "objects_2018": {
+          "complete": true,
+          "processed": 4
+        },
+        "objects_2019": {
+          "complete": true,
+          "processed": 3
+        },
+        "objects_2020": {
+          "complete": true,
+          "processed": 4
+        },
+        "object_review": {
+          "complete": true,
+          "reviewed_this_run": 9
+        },
+        "geometry_proposals": {
+          "uid": 11,
+          "actual_b0_calls": 8
+        },
+        "geometry_review": {
+          "complete": true,
+          "reviewed_this_run": 2
+        },
+        "alignment_2018": {
+          "complete": true,
+          "v2_calls": 4
+        },
+        "alignment_2019": {
+          "complete": true,
+          "v2_calls": 7
+        },
+        "alignment_2020": {
+          "complete": true,
+          "v2_calls": 11
+        },
+        "registration_2018_2019": 1,
+        "registration_2019_2020": 1,
+        "events_2018_2019": {
+          "groups": 3,
+          "before_objects": 4,
+          "after_objects": 3
+        },
+        "events_2019_2020": {
+          "groups": 3,
+          "before_objects": 3,
+          "after_objects": 4
+        }
+      }
+    },
+    {
+      "stage": "event_review",
+      "operation": "event_review",
+      "seconds": 44.05942653800048,
+      "exit_code": 0,
+      "peak_rss_kib": 4704312,
+      "user_seconds": 40.901596,
+      "system_seconds": 3.679783,
+      "input_blocks": 8,
+      "output_blocks": 2712,
+      "gpu_samples": [
+        {
+          "at": 1796319327.2081563,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319328.228064,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319329.250315,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319330.2727945,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319331.2948027,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319332.3169243,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319333.3390472,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319334.3611739,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319335.3831756,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319336.405367,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319337.4275043,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319338.4496982,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319339.4718745,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319340.4939108,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319341.5160077,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319342.5379755,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319343.5600653,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319344.5825305,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319345.6012647,
+          "gpu": "30, 16057"
+        },
+        {
+          "at": 1796319346.6203947,
+          "gpu": "32, 16057"
+        },
+        {
+          "at": 1796319347.6397974,
+          "gpu": "13, 16057"
+        },
+        {
+          "at": 1796319348.6604252,
+          "gpu": "100, 16809"
+        },
+        {
+          "at": 1796319349.6870208,
+          "gpu": "97, 16811"
+        },
+        {
+          "at": 1796319350.7127602,
+          "gpu": "97, 16815"
+        },
+        {
+          "at": 1796319351.7331743,
+          "gpu": "77, 16817"
+        },
+        {
+          "at": 1796319352.7583373,
+          "gpu": "97, 16817"
+        },
+        {
+          "at": 1796319353.7777894,
+          "gpu": "37, 16817"
+        },
+        {
+          "at": 1796319354.803567,
+          "gpu": "97, 17219"
+        },
+        {
+          "at": 1796319355.829605,
+          "gpu": "97, 17219"
+        },
+        {
+          "at": 1796319356.849802,
+          "gpu": "75, 17219"
+        },
+        {
+          "at": 1796319357.8738055,
+          "gpu": "97, 17219"
+        },
+        {
+          "at": 1796319358.8984206,
+          "gpu": "97, 17219"
+        },
+        {
+          "at": 1796319359.9237883,
+          "gpu": "97, 17221"
+        },
+        {
+          "at": 1796319360.949714,
+          "gpu": "97, 17221"
+        },
+        {
+          "at": 1796319361.969843,
+          "gpu": "100, 17221"
+        },
+        {
+          "at": 1796319362.9944746,
+          "gpu": "96, 17221"
+        },
+        {
+          "at": 1796319364.0200455,
+          "gpu": "97, 17221"
+        },
+        {
+          "at": 1796319365.0411632,
+          "gpu": "100, 17221"
+        },
+        {
+          "at": 1796319366.067139,
+          "gpu": "97, 17221"
+        },
+        {
+          "at": 1796319367.0928538,
+          "gpu": "97, 17221"
+        },
+        {
+          "at": 1796319368.1133673,
+          "gpu": "83, 17221"
+        },
+        {
+          "at": 1796319369.139814,
+          "gpu": "97, 17221"
+        },
+        {
+          "at": 1796319370.1640162,
+          "gpu": "97, 17221"
+        },
+        {
+          "at": 1796319371.183416,
+          "gpu": "0, 17221"
+        }
+      ],
+      "gpu_sampling_interval_seconds": 1,
+      "output_bytes_growth": 808767,
+      "counts": {
+        "objects": 11,
+        "reviews": 19,
+        "events": 6
+      },
+      "geometry_repairs_pending": 1,
+      "progress_counters": {
+        "supplement_2018": 1,
+        "supplement_2019": 1,
+        "supplement_2020": 1,
+        "objects_2018": {
+          "complete": true,
+          "processed": 4
+        },
+        "objects_2019": {
+          "complete": true,
+          "processed": 3
+        },
+        "objects_2020": {
+          "complete": true,
+          "processed": 4
+        },
+        "object_review": {
+          "complete": true,
+          "reviewed_this_run": 9
+        },
+        "geometry_proposals": {
+          "uid": 11,
+          "actual_b0_calls": 8
+        },
+        "geometry_review": {
+          "complete": true,
+          "reviewed_this_run": 2
+        },
+        "alignment_2018": {
+          "complete": true,
+          "v2_calls": 4
+        },
+        "alignment_2019": {
+          "complete": true,
+          "v2_calls": 7
+        },
+        "alignment_2020": {
+          "complete": true,
+          "v2_calls": 11
+        },
+        "registration_2018_2019": 1,
+        "registration_2019_2020": 1,
+        "events_2018_2019": {
+          "groups": 3,
+          "before_objects": 4,
+          "after_objects": 3
+        },
+        "events_2019_2020": {
+          "groups": 3,
+          "before_objects": 3,
+          "after_objects": 4
+        },
+        "event_review": {
+          "complete": true,
+          "reviewed_this_run": 6
+        }
+      }
+    },
+    {
+      "stage": "recovery_0",
+      "operation": "recovery",
+      "seconds": 6.672090850001041,
+      "exit_code": 0,
+      "peak_rss_kib": 3849460,
+      "user_seconds": 6.016479,
+      "system_seconds": 1.598252,
+      "input_blocks": 16,
+      "output_blocks": 296,
+      "gpu_samples": [
+        {
+          "at": 1796319371.2727065,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319372.291064,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319373.3076074,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319374.3277352,
+          "gpu": "0, 3"
+        },
+        {
+          "at": 1796319375.3468263,
+          "gpu": "0, 325"
+        },
+        {
+          "at": 1796319376.3655982,
+          "gpu": "8, 835"
+        },
+        {
+          "at": 1796319377.3844085,
+          "gpu": "0, 1469"
+        }
+      ],
+      "gpu_sampling_interval_seconds": 1,
+      "output_bytes_growth": 41895,
+      "counts": {
+        "objects": 11,
+        "reviews": 19,
+        "events": 6
+      },
+      "geometry_repairs_pending": 1,
+      "progress_counters": {
+        "supplement_2018": 1,
+        "supplement_2019": 1,
+        "supplement_2020": 1,
+        "objects_2018": {
+          "complete": true,
+          "processed": 4
+        },
+        "objects_2019": {
+          "complete": true,
+          "processed": 3
+        },
+        "objects_2020": {
+          "complete": true,
+          "processed": 4
+        },
+        "object_review": {
+          "complete": true,
+          "reviewed_this_run": 9
+        },
+        "geometry_proposals": {
+          "uid": 11,
+          "actual_b0_calls": 8
+        },
+        "geometry_review": {
+          "complete": true,
+          "reviewed_this_run": 2
+        },
+        "alignment_2018": {
+          "complete": true,
+          "v2_calls": 4
+        },
+        "alignment_2019": {
+          "complete": true,
+          "v2_calls": 7
+        },
+        "alignment_2020": {
+          "complete": true,
+          "v2_calls": 11
+        },
+        "registration_2018_2019": 1,
+        "registration_2019_2020": 1,
+        "events_2018_2019": {
+          "groups": 3,
+          "before_objects": 4,
+          "after_objects": 3
+        },
+        "events_2019_2020": {
+          "groups": 3,
+          "before_objects": 3,
+          "after_objects": 4
+        },
+        "event_review": {
+          "complete": true,
+          "reviewed_this_run": 6
+        },
+        "recovery": {
+          "target": "b5823dcde76a4f288755f5d616d118a0cf5882910ad784a412f006fce0a455c2",
+          "roof_model_calls": 4
+        }
+      }
+    },
+    {
+      "stage": "object_review_0",
+      "operation": "object_review",
+      "seconds": 21.092831009000292,
+      "exit_code": 0,
+      "peak_rss_kib": 4705308,
+      "user_seconds": 18.144044,
+      "system_seconds": 3.492778,
+      "input_blocks": 8,
+      "output_blocks": 112,
+      "gpu_samples": [
+        {
+          "at": 1796319377.9482317,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319378.9659138,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319379.9848404,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319381.0038142,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319382.0226943,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319383.0417469,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319384.0635858,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319385.086344,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319386.1083953,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319387.1310103,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319388.1530218,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319389.1754763,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319390.1976845,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319391.2198224,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319392.2419853,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319393.2643569,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319394.2866163,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319395.3087814,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319396.3274982,
+          "gpu": "33, 16057"
+        },
+        {
+          "at": 1796319397.3464482,
+          "gpu": "33, 16057"
+        },
+        {
+          "at": 1796319398.3660579,
+          "gpu": "26, 16057"
+        }
+      ],
+      "gpu_sampling_interval_seconds": 1,
+      "output_bytes_growth": 17415,
+      "counts": {
+        "objects": 11,
+        "reviews": 19,
+        "events": 6
+      },
+      "geometry_repairs_pending": 1,
+      "progress_counters": {
+        "supplement_2018": 1,
+        "supplement_2019": 1,
+        "supplement_2020": 1,
+        "objects_2018": {
+          "complete": true,
+          "processed": 4
+        },
+        "objects_2019": {
+          "complete": true,
+          "processed": 3
+        },
+        "objects_2020": {
+          "complete": true,
+          "processed": 4
+        },
+        "geometry_proposals": {
+          "uid": 11,
+          "actual_b0_calls": 8
+        },
+        "geometry_review": {
+          "complete": true,
+          "reviewed_this_run": 2
+        },
+        "alignment_2018": {
+          "complete": true,
+          "v2_calls": 4
+        },
+        "alignment_2019": {
+          "complete": true,
+          "v2_calls": 7
+        },
+        "alignment_2020": {
+          "complete": true,
+          "v2_calls": 11
+        },
+        "registration_2018_2019": 1,
+        "registration_2019_2020": 1,
+        "events_2018_2019": {
+          "groups": 3,
+          "before_objects": 4,
+          "after_objects": 3
+        },
+        "events_2019_2020": {
+          "groups": 3,
+          "before_objects": 3,
+          "after_objects": 4
+        },
+        "event_review": {
+          "complete": true,
+          "reviewed_this_run": 6
+        },
+        "recovery": {
+          "target": "b5823dcde76a4f288755f5d616d118a0cf5882910ad784a412f006fce0a455c2",
+          "roof_model_calls": 4
+        },
+        "object_review": {
+          "complete": true,
+          "reviewed_this_run": 0
+        }
+      }
+    },
+    {
+      "stage": "geometry_proposals_0",
+      "operation": "geometry_proposals",
+      "seconds": 4.854062313999748,
+      "exit_code": 0,
+      "peak_rss_kib": 2082880,
+      "user_seconds": 4.50931,
+      "system_seconds": 1.227268,
+      "input_blocks": 8,
+      "output_blocks": 104,
+      "gpu_samples": [
+        {
+          "at": 1796319399.0439613,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319400.0623531,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319401.0792592,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319402.0987458,
+          "gpu": "0, 3"
+        },
+        {
+          "at": 1796319403.116968,
+          "gpu": "1, 279"
+        }
+      ],
+      "gpu_sampling_interval_seconds": 1,
+      "output_bytes_growth": 473,
+      "counts": {
+        "objects": 11,
+        "reviews": 19,
+        "events": 6
+      },
+      "geometry_repairs_pending": 1,
+      "progress_counters": {
+        "supplement_2018": 1,
+        "supplement_2019": 1,
+        "supplement_2020": 1,
+        "objects_2018": {
+          "complete": true,
+          "processed": 4
+        },
+        "objects_2019": {
+          "complete": true,
+          "processed": 3
+        },
+        "objects_2020": {
+          "complete": true,
+          "processed": 4
+        },
+        "geometry_proposals": {
+          "uid": 11,
+          "actual_b0_calls": 8
+        },
+        "geometry_review": {
+          "complete": true,
+          "reviewed_this_run": 2
+        },
+        "alignment_2018": {
+          "complete": true,
+          "v2_calls": 4
+        },
+        "alignment_2019": {
+          "complete": true,
+          "v2_calls": 7
+        },
+        "alignment_2020": {
+          "complete": true,
+          "v2_calls": 11
+        },
+        "registration_2018_2019": 1,
+        "registration_2019_2020": 1,
+        "events_2018_2019": {
+          "groups": 3,
+          "before_objects": 4,
+          "after_objects": 3
+        },
+        "events_2019_2020": {
+          "groups": 3,
+          "before_objects": 3,
+          "after_objects": 4
+        },
+        "event_review": {
+          "complete": true,
+          "reviewed_this_run": 6
+        },
+        "recovery": {
+          "target": "b5823dcde76a4f288755f5d616d118a0cf5882910ad784a412f006fce0a455c2",
+          "roof_model_calls": 4
+        },
+        "object_review": {
+          "complete": true,
+          "reviewed_this_run": 0
+        }
+      }
+    },
+    {
+      "stage": "geometry_review_0",
+      "operation": "geometry_review",
+      "seconds": 21.146026291000453,
+      "exit_code": 0,
+      "peak_rss_kib": 4704632,
+      "user_seconds": 18.160024,
+      "system_seconds": 3.528782,
+      "input_blocks": 8,
+      "output_blocks": 464,
+      "gpu_samples": [
+        {
+          "at": 1796319403.900141,
+          "gpu": "10, 0"
+        },
+        {
+          "at": 1796319404.9178715,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319405.9404013,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319406.9630084,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319407.985167,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319409.0072978,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319410.029586,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319411.051791,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319412.0739095,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319413.0963566,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319414.1184168,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319415.1406145,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319416.1625876,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319417.1846783,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319418.2067819,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319419.2289515,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319420.2510152,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319421.2733083,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319422.2921162,
+          "gpu": "32, 16057"
+        },
+        {
+          "at": 1796319423.3113286,
+          "gpu": "33, 16057"
+        },
+        {
+          "at": 1796319424.3308923,
+          "gpu": "15, 16057"
+        }
+      ],
+      "gpu_sampling_interval_seconds": 1,
+      "output_bytes_growth": 25804,
+      "counts": {
+        "objects": 11,
+        "reviews": 19,
+        "events": 6
+      },
+      "geometry_repairs_pending": 1,
+      "progress_counters": {
+        "supplement_2018": 1,
+        "supplement_2019": 1,
+        "supplement_2020": 1,
+        "objects_2018": {
+          "complete": true,
+          "processed": 4
+        },
+        "objects_2019": {
+          "complete": true,
+          "processed": 3
+        },
+        "objects_2020": {
+          "complete": true,
+          "processed": 4
+        },
+        "geometry_proposals": {
+          "uid": 11,
+          "actual_b0_calls": 8
+        },
+        "alignment_2018": {
+          "complete": true,
+          "v2_calls": 4
+        },
+        "alignment_2019": {
+          "complete": true,
+          "v2_calls": 7
+        },
+        "alignment_2020": {
+          "complete": true,
+          "v2_calls": 11
+        },
+        "registration_2018_2019": 1,
+        "registration_2019_2020": 1,
+        "events_2018_2019": {
+          "groups": 3,
+          "before_objects": 4,
+          "after_objects": 3
+        },
+        "events_2019_2020": {
+          "groups": 3,
+          "before_objects": 3,
+          "after_objects": 4
+        },
+        "event_review": {
+          "complete": true,
+          "reviewed_this_run": 6
+        },
+        "recovery": {
+          "target": "b5823dcde76a4f288755f5d616d118a0cf5882910ad784a412f006fce0a455c2",
+          "roof_model_calls": 4
+        },
+        "object_review": {
+          "complete": true,
+          "reviewed_this_run": 0
+        },
+        "geometry_review": {
+          "complete": true,
+          "reviewed_this_run": 1
+        }
+      }
+    },
+    {
+      "stage": "alignment_0",
+      "operation": "alignment",
+      "seconds": 2.287617455000145,
+      "exit_code": 0,
+      "peak_rss_kib": 1708900,
+      "user_seconds": 2.278933,
+      "system_seconds": 0.838136,
+      "input_blocks": 0,
+      "output_blocks": 152,
+      "gpu_samples": [
+        {
+          "at": 1796319425.050383,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319426.068771,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319427.087399,
+          "gpu": "0, 339"
+        }
+      ],
+      "gpu_sampling_interval_seconds": 1,
+      "output_bytes_growth": 33168,
+      "counts": {
+        "objects": 11,
+        "reviews": 19,
+        "events": 6
+      },
+      "geometry_repairs_pending": 1,
+      "progress_counters": {
+        "supplement_2018": 1,
+        "supplement_2019": 1,
+        "supplement_2020": 1,
+        "objects_2018": {
+          "complete": true,
+          "processed": 4
+        },
+        "objects_2019": {
+          "complete": true,
+          "processed": 3
+        },
+        "objects_2020": {
+          "complete": true,
+          "processed": 4
+        },
+        "geometry_proposals": {
+          "uid": 11,
+          "actual_b0_calls": 8
+        },
+        "registration_2018_2019": 1,
+        "registration_2019_2020": 1,
+        "events_2018_2019": {
+          "groups": 3,
+          "before_objects": 4,
+          "after_objects": 3
+        },
+        "events_2019_2020": {
+          "groups": 3,
+          "before_objects": 3,
+          "after_objects": 4
+        },
+        "event_review": {
+          "complete": true,
+          "reviewed_this_run": 6
+        },
+        "recovery": {
+          "target": "b5823dcde76a4f288755f5d616d118a0cf5882910ad784a412f006fce0a455c2",
+          "roof_model_calls": 4
+        },
+        "object_review": {
+          "complete": true,
+          "reviewed_this_run": 0
+        },
+        "geometry_review": {
+          "complete": true,
+          "reviewed_this_run": 1
+        },
+        "alignment_2018": {
+          "complete": true,
+          "v2_calls": 0
+        },
+        "alignment_2019": {
+          "complete": true,
+          "v2_calls": 0
+        },
+        "alignment_2020": {
+          "complete": true,
+          "v2_calls": 0
+        }
+      }
+    },
+    {
+      "stage": "tracking_0",
+      "operation": "tracking",
+      "seconds": 0.5366478569994797,
+      "exit_code": 0,
+      "peak_rss_kib": 193860,
+      "user_seconds": 0.823697,
+      "system_seconds": 0.264056,
+      "input_blocks": 0,
+      "output_blocks": 40,
+      "gpu_samples": [
+        {
+          "at": 1796319427.3489637,
+          "gpu": "0, 0"
+        }
+      ],
+      "gpu_sampling_interval_seconds": 1,
+      "output_bytes_growth": 3640,
+      "counts": {
+        "objects": 11,
+        "reviews": 19,
+        "events": 0
+      },
+      "geometry_repairs_pending": 1,
+      "progress_counters": {
+        "supplement_2018": 1,
+        "supplement_2019": 1,
+        "supplement_2020": 1,
+        "objects_2018": {
+          "complete": true,
+          "processed": 4
+        },
+        "objects_2019": {
+          "complete": true,
+          "processed": 3
+        },
+        "objects_2020": {
+          "complete": true,
+          "processed": 4
+        },
+        "geometry_proposals": {
+          "uid": 11,
+          "actual_b0_calls": 8
+        },
+        "registration_2018_2019": 1,
+        "registration_2019_2020": 1,
+        "event_review": {
+          "complete": true,
+          "reviewed_this_run": 6
+        },
+        "recovery": {
+          "target": "b5823dcde76a4f288755f5d616d118a0cf5882910ad784a412f006fce0a455c2",
+          "roof_model_calls": 4
+        },
+        "object_review": {
+          "complete": true,
+          "reviewed_this_run": 0
+        },
+        "geometry_review": {
+          "complete": true,
+          "reviewed_this_run": 1
+        },
+        "alignment_2018": {
+          "complete": true,
+          "v2_calls": 0
+        },
+        "alignment_2019": {
+          "complete": true,
+          "v2_calls": 0
+        },
+        "alignment_2020": {
+          "complete": true,
+          "v2_calls": 0
+        }
+      }
+    },
+    {
+      "stage": "events_0",
+      "operation": "events",
+      "seconds": 0.31371863999993366,
+      "exit_code": 0,
+      "peak_rss_kib": 119020,
+      "user_seconds": 0.634284,
+      "system_seconds": 0.228824,
+      "input_blocks": 0,
+      "output_blocks": 208,
+      "gpu_samples": [
+        {
+          "at": 1796319427.8879826,
+          "gpu": "0, 0"
+        }
+      ],
+      "gpu_sampling_interval_seconds": 1,
+      "output_bytes_growth": 82619,
+      "counts": {
+        "objects": 11,
+        "reviews": 19,
+        "events": 5
+      },
+      "geometry_repairs_pending": 1,
+      "progress_counters": {
+        "supplement_2018": 1,
+        "supplement_2019": 1,
+        "supplement_2020": 1,
+        "objects_2018": {
+          "complete": true,
+          "processed": 4
+        },
+        "objects_2019": {
+          "complete": true,
+          "processed": 3
+        },
+        "objects_2020": {
+          "complete": true,
+          "processed": 4
+        },
+        "geometry_proposals": {
+          "uid": 11,
+          "actual_b0_calls": 8
+        },
+        "registration_2018_2019": 1,
+        "registration_2019_2020": 1,
+        "event_review": {
+          "complete": true,
+          "reviewed_this_run": 6
+        },
+        "recovery": {
+          "target": "b5823dcde76a4f288755f5d616d118a0cf5882910ad784a412f006fce0a455c2",
+          "roof_model_calls": 4
+        },
+        "object_review": {
+          "complete": true,
+          "reviewed_this_run": 0
+        },
+        "geometry_review": {
+          "complete": true,
+          "reviewed_this_run": 1
+        },
+        "alignment_2018": {
+          "complete": true,
+          "v2_calls": 0
+        },
+        "alignment_2019": {
+          "complete": true,
+          "v2_calls": 0
+        },
+        "alignment_2020": {
+          "complete": true,
+          "v2_calls": 0
+        },
+        "events_2018_2019": {
+          "groups": 2,
+          "before_objects": 4,
+          "after_objects": 2
+        },
+        "events_2019_2020": {
+          "groups": 3,
+          "before_objects": 2,
+          "after_objects": 4
+        }
+      }
+    },
+    {
+      "stage": "event_review_0",
+      "operation": "event_review",
+      "seconds": 32.882569612000225,
+      "exit_code": 0,
+      "peak_rss_kib": 4704700,
+      "user_seconds": 29.527904,
+      "system_seconds": 3.88746,
+      "input_blocks": 8,
+      "output_blocks": 1568,
+      "gpu_samples": [
+        {
+          "at": 1796319428.2049918,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319429.2244508,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319430.2465801,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319431.268714,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319432.2909875,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319433.313036,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319434.335111,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319435.3580992,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319436.3802183,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319437.4014907,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319438.4235003,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319439.446564,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319440.469399,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319441.4919171,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319442.5149996,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319443.53809,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319444.5604634,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319445.5831325,
+          "gpu": "0, 0"
+        },
+        {
+          "at": 1796319446.6025786,
+          "gpu": "32, 16055"
+        },
+        {
+          "at": 1796319447.6220095,
+          "gpu": "32, 16057"
+        },
+        {
+          "at": 1796319448.6414292,
+          "gpu": "33, 16057"
+        },
+        {
+          "at": 1796319449.6612365,
+          "gpu": "71, 16365"
+        },
+        {
+          "at": 1796319450.6867614,
+          "gpu": "97, 16811"
+        },
+        {
+          "at": 1796319451.7127762,
+          "gpu": "97, 16811"
+        },
+        {
+          "at": 1796319452.7389548,
+          "gpu": "100, 16817"
+        },
+        {
+          "at": 1796319453.7641401,
+          "gpu": "96, 16817"
+        },
+        {
+          "at": 1796319454.7857192,
+          "gpu": "99, 16817"
+        },
+        {
+          "at": 1796319455.8117163,
+          "gpu": "97, 16817"
+        },
+        {
+          "at": 1796319456.8382502,
+          "gpu": "97, 16817"
+        },
+        {
+          "at": 1796319457.8576593,
+          "gpu": "48, 16817"
+        },
+        {
+          "at": 1796319458.883197,
+          "gpu": "97, 17219"
+        },
+        {
+          "at": 1796319459.9086268,
+          "gpu": "97, 17219"
+        },
+        {
+          "at": 1796319460.9269416,
+          "gpu": "0, 17219"
+        }
+      ],
+      "gpu_sampling_interval_seconds": 1,
+      "output_bytes_growth": 573025,
+      "counts": {
+        "objects": 11,
+        "reviews": 23,
+        "events": 5
+      },
+      "geometry_repairs_pending": 1,
+      "progress_counters": {
+        "supplement_2018": 1,
+        "supplement_2019": 1,
+        "supplement_2020": 1,
+        "objects_2018": {
+          "complete": true,
+          "processed": 4
+        },
+        "objects_2019": {
+          "complete": true,
+          "processed": 3
+        },
+        "objects_2020": {
+          "complete": true,
+          "processed": 4
+        },
+        "geometry_proposals": {
+          "uid": 11,
+          "actual_b0_calls": 8
+        },
+        "registration_2018_2019": 1,
+        "registration_2019_2020": 1,
+        "recovery": {
+          "target": "b5823dcde76a4f288755f5d616d118a0cf5882910ad784a412f006fce0a455c2",
+          "roof_model_calls": 4
+        },
+        "object_review": {
+          "complete": true,
+          "reviewed_this_run": 0
+        },
+        "geometry_review": {
+          "complete": true,
+          "reviewed_this_run": 1
+        },
+        "alignment_2018": {
+          "complete": true,
+          "v2_calls": 0
+        },
+        "alignment_2019": {
+          "complete": true,
+          "v2_calls": 0
+        },
+        "alignment_2020": {
+          "complete": true,
+          "v2_calls": 0
+        },
+        "events_2018_2019": {
+          "groups": 2,
+          "before_objects": 4,
+          "after_objects": 2
+        },
+        "events_2019_2020": {
+          "groups": 3,
+          "before_objects": 2,
+          "after_objects": 4
+        },
+        "event_review": {
+          "complete": true,
+          "reviewed_this_run": 4
+        }
+      }
+    },
+    {
+      "stage": "export",
+      "operation": "export",
+      "seconds": 0.48786171699975966,
+      "exit_code": 0,
+      "peak_rss_kib": 154732,
+      "user_seconds": 0.729151,
+      "system_seconds": 0.295711,
+      "input_blocks": 0,
+      "output_blocks": 1752,
+      "gpu_samples": [
+        {
+          "at": 1796319461.094318,
+          "gpu": "6, 0"
+        }
+      ],
+      "gpu_sampling_interval_seconds": 1,
+      "output_bytes_growth": 412954,
+      "counts": {
+        "objects": 11,
+        "reviews": 23,
+        "events": 5
+      },
+      "geometry_repairs_pending": 1,
+      "progress_counters": {
+        "supplement_2018": 1,
+        "supplement_2019": 1,
+        "supplement_2020": 1,
+        "objects_2018": {
+          "complete": true,
+          "processed": 4
+        },
+        "objects_2019": {
+          "complete": true,
+          "processed": 3
+        },
+        "objects_2020": {
+          "complete": true,
+          "processed": 4
+        },
+        "geometry_proposals": {
+          "uid": 11,
+          "actual_b0_calls": 8
+        },
+        "registration_2018_2019": 1,
+        "registration_2019_2020": 1,
+        "recovery": {
+          "target": "b5823dcde76a4f288755f5d616d118a0cf5882910ad784a412f006fce0a455c2",
+          "roof_model_calls": 4
+        },
+        "object_review": {
+          "complete": true,
+          "reviewed_this_run": 0
+        },
+        "geometry_review": {
+          "complete": true,
+          "reviewed_this_run": 1
+        },
+        "alignment_2018": {
+          "complete": true,
+          "v2_calls": 0
+        },
+        "alignment_2019": {
+          "complete": true,
+          "v2_calls": 0
+        },
+        "alignment_2020": {
+          "complete": true,
+          "v2_calls": 0
+        },
+        "events_2018_2019": {
+          "groups": 2,
+          "before_objects": 4,
+          "after_objects": 2
+        },
+        "events_2019_2020": {
+          "groups": 3,
+          "before_objects": 2,
+          "after_objects": 4
+        },
+        "event_review": {
+          "complete": true,
+          "reviewed_this_run": 4
+        },
+        "export_buildings_2018": {
+          "complete": true,
+          "path": "/root/urban-production/xian_full_20261202/outputs/recovery_pilot_supplement/products/2018/buildings_2018.tif",
+          "sha256": "a2a463f7851fcb182b817aa96ed1502cfadf45a78295c64bb368add0475aa1b7",
+          "outline_sha256": "e9638031060659d3ccbe3b7a2c8d02634c37f8fbb473d912c418dd3ff691e2ac",
+          "class_pixels": {
+            "1": 20345
+          },
+          "class_area_m2": {
+            "1": 1492.3641581879929
+          },
+          "overlap_pixels_before_priority": 0,
+          "class_codes": {
+            "building": 1
+          },
+          "nodata": 255,
+          "background": 0,
+          "area_method": "source_pixel_geodesic"
+        },
+        "export_buildings_2019": {
+          "complete": true,
+          "path": "/root/urban-production/xian_full_20261202/outputs/recovery_pilot_supplement/products/2019/buildings_2019.tif",
+          "sha256": "f578a27cbfea46667f007558c78db02ae80df2b35c3ca59009ae93db0c31a26b",
+          "outline_sha256": "f2d6e14d0bc266baa965ba42ccbce9be5e50763f5a382746c0edd952eff05a7b",
+          "class_pixels": {
+            "1": 62444
+          },
+          "class_area_m2": {
+            "1": 4580.471108711092
+          },
+          "overlap_pixels_before_priority": 0,
+          "class_codes": {
+            "building": 1
+          },
+          "nodata": 255,
+          "background": 0,
+          "area_method": "source_pixel_geodesic"
+        },
+        "export_buildings_2020": {
+          "complete": true,
+          "path": "/root/urban-production/xian_full_20261202/outputs/recovery_pilot_supplement/products/2020/buildings_2020.tif",
+          "sha256": "f9d3c841f441179a890e9f09b1c8e6c3753ff101a20dedb69890834128de0047",
+          "outline_sha256": "2238bae07c80faf171f0b499830e521db62c7d68113ed5228809236d6eaed1b9",
+          "class_pixels": {
+            "1": 41838
+          },
+          "class_area_m2": {
+            "1": 3068.962512247497
+          },
+          "overlap_pixels_before_priority": 0,
+          "class_codes": {
+            "building": 1
+          },
+          "nodata": 255,
+          "background": 0,
+          "area_method": "source_pixel_geodesic"
+        },
+        "export_states_2018_2019": {
+          "complete": true,
+          "path": "/root/urban-production/xian_full_20261202/outputs/recovery_pilot_supplement/products/2018_2019/states_2018_2019.tif",
+          "sha256": "f578a27cbfea46667f007558c78db02ae80df2b35c3ca59009ae93db0c31a26b",
+          "outline_sha256": "f2d6e14d0bc266baa965ba42ccbce9be5e50763f5a382746c0edd952eff05a7b",
+          "class_pixels": {
+            "1": 62444,
+            "3": 0,
+            "2": 0
+          },
+          "class_area_m2": {
+            "1": 4580.471108711092,
+            "3": 0.0,
+            "2": 0.0
+          },
+          "overlap_pixels_before_priority": 0,
+          "class_codes": {
+            "stable": 1,
+            "demolition": 3,
+            "addition": 2
+          },
+          "nodata": 255,
+          "background": 0,
+          "area_method": "source_pixel_geodesic"
+        },
+        "export_states_2019_2020": {
+          "complete": true,
+          "path": "/root/urban-production/xian_full_20261202/outputs/recovery_pilot_supplement/products/2019_2020/states_2019_2020.tif",
+          "sha256": "2447cab4d0f7cf102b7c23224600761c1ab2a1d2ab9ec9e2f9f6b2af5c3f91b0",
+          "outline_sha256": "a359c36ed0b420e971171726a10ae345ea232043f7e037dc9dd104c865f61a66",
+          "class_pixels": {
+            "1": 32387,
+            "3": 27281,
+            "2": 0
+          },
+          "class_area_m2": {
+            "1": 2375.7048634910025,
+            "3": 2001.1396052101627,
+            "2": 0.0
+          },
+          "overlap_pixels_before_priority": 0,
+          "class_codes": {
+            "stable": 1,
+            "demolition": 3,
+            "addition": 2
+          },
+          "nodata": 255,
+          "background": 0,
+          "area_method": "source_pixel_geodesic"
+        }
+      }
+    },
+    {
+      "stage": "audit",
+      "operation": "audit",
+      "seconds": 0.29963561600015964,
+      "exit_code": 1,
+      "peak_rss_kib": 117684,
+      "user_seconds": 0.611804,
+      "system_seconds": 0.241501,
+      "input_blocks": 0,
+      "output_blocks": 8,
+      "gpu_samples": [
+        {
+          "at": 1796319461.5859375,
+          "gpu": "46, 0"
+        }
+      ],
+      "gpu_sampling_interval_seconds": 1,
+      "output_bytes_growth": 903,
+      "counts": {
+        "objects": 11,
+        "reviews": 23,
+        "events": 5
+      },
+      "geometry_repairs_pending": 1,
+      "progress_counters": {
+        "supplement_2018": 1,
+        "supplement_2019": 1,
+        "supplement_2020": 1,
+        "objects_2018": {
+          "complete": true,
+          "processed": 4
+        },
+        "objects_2019": {
+          "complete": true,
+          "processed": 3
+        },
+        "objects_2020": {
+          "complete": true,
+          "processed": 4
+        },
+        "geometry_proposals": {
+          "uid": 11,
+          "actual_b0_calls": 8
+        },
+        "registration_2018_2019": 1,
+        "registration_2019_2020": 1,
+        "recovery": {
+          "target": "b5823dcde76a4f288755f5d616d118a0cf5882910ad784a412f006fce0a455c2",
+          "roof_model_calls": 4
+        },
+        "object_review": {
+          "complete": true,
+          "reviewed_this_run": 0
+        },
+        "geometry_review": {
+          "complete": true,
+          "reviewed_this_run": 1
+        },
+        "alignment_2018": {
+          "complete": true,
+          "v2_calls": 0
+        },
+        "alignment_2019": {
+          "complete": true,
+          "v2_calls": 0
+        },
+        "alignment_2020": {
+          "complete": true,
+          "v2_calls": 0
+        },
+        "events_2018_2019": {
+          "groups": 2,
+          "before_objects": 4,
+          "after_objects": 2
+        },
+        "events_2019_2020": {
+          "groups": 3,
+          "before_objects": 2,
+          "after_objects": 4
+        },
+        "event_review": {
+          "complete": true,
+          "reviewed_this_run": 4
+        },
+        "export_buildings_2018": {
+          "complete": true,
+          "path": "/root/urban-production/xian_full_20261202/outputs/recovery_pilot_supplement/products/2018/buildings_2018.tif",
+          "sha256": "a2a463f7851fcb182b817aa96ed1502cfadf45a78295c64bb368add0475aa1b7",
+          "outline_sha256": "e9638031060659d3ccbe3b7a2c8d02634c37f8fbb473d912c418dd3ff691e2ac",
+          "class_pixels": {
+            "1": 20345
+          },
+          "class_area_m2": {
+            "1": 1492.3641581879929
+          },
+          "overlap_pixels_before_priority": 0,
+          "class_codes": {
+            "building": 1
+          },
+          "nodata": 255,
+          "background": 0,
+          "area_method": "source_pixel_geodesic"
+        },
+        "export_buildings_2019": {
+          "complete": true,
+          "path": "/root/urban-production/xian_full_20261202/outputs/recovery_pilot_supplement/products/2019/buildings_2019.tif",
+          "sha256": "f578a27cbfea46667f007558c78db02ae80df2b35c3ca59009ae93db0c31a26b",
+          "outline_sha256": "f2d6e14d0bc266baa965ba42ccbce9be5e50763f5a382746c0edd952eff05a7b",
+          "class_pixels": {
+            "1": 62444
+          },
+          "class_area_m2": {
+            "1": 4580.471108711092
+          },
+          "overlap_pixels_before_priority": 0,
+          "class_codes": {
+            "building": 1
+          },
+          "nodata": 255,
+          "background": 0,
+          "area_method": "source_pixel_geodesic"
+        },
+        "export_buildings_2020": {
+          "complete": true,
+          "path": "/root/urban-production/xian_full_20261202/outputs/recovery_pilot_supplement/products/2020/buildings_2020.tif",
+          "sha256": "f9d3c841f441179a890e9f09b1c8e6c3753ff101a20dedb69890834128de0047",
+          "outline_sha256": "2238bae07c80faf171f0b499830e521db62c7d68113ed5228809236d6eaed1b9",
+          "class_pixels": {
+            "1": 41838
+          },
+          "class_area_m2": {
+            "1": 3068.962512247497
+          },
+          "overlap_pixels_before_priority": 0,
+          "class_codes": {
+            "building": 1
+          },
+          "nodata": 255,
+          "background": 0,
+          "area_method": "source_pixel_geodesic"
+        },
+        "export_states_2018_2019": {
+          "complete": true,
+          "path": "/root/urban-production/xian_full_20261202/outputs/recovery_pilot_supplement/products/2018_2019/states_2018_2019.tif",
+          "sha256": "f578a27cbfea46667f007558c78db02ae80df2b35c3ca59009ae93db0c31a26b",
+          "outline_sha256": "f2d6e14d0bc266baa965ba42ccbce9be5e50763f5a382746c0edd952eff05a7b",
+          "class_pixels": {
+            "1": 62444,
+            "3": 0,
+            "2": 0
+          },
+          "class_area_m2": {
+            "1": 4580.471108711092,
+            "3": 0.0,
+            "2": 0.0
+          },
+          "overlap_pixels_before_priority": 0,
+          "class_codes": {
+            "stable": 1,
+            "demolition": 3,
+            "addition": 2
+          },
+          "nodata": 255,
+          "background": 0,
+          "area_method": "source_pixel_geodesic"
+        },
+        "export_states_2019_2020": {
+          "complete": true,
+          "path": "/root/urban-production/xian_full_20261202/outputs/recovery_pilot_supplement/products/2019_2020/states_2019_2020.tif",
+          "sha256": "2447cab4d0f7cf102b7c23224600761c1ab2a1d2ab9ec9e2f9f6b2af5c3f91b0",
+          "outline_sha256": "a359c36ed0b420e971171726a10ae345ea232043f7e037dc9dd104c865f61a66",
+          "class_pixels": {
+            "1": 32387,
+            "3": 27281,
+            "2": 0
+          },
+          "class_area_m2": {
+            "1": 2375.7048634910025,
+            "3": 2001.1396052101627,
+            "2": 0.0
+          },
+          "overlap_pixels_before_priority": 0,
+          "class_codes": {
+            "stable": 1,
+            "demolition": 3,
+            "addition": 2
+          },
+          "nodata": 255,
+          "background": 0,
+          "area_method": "source_pixel_geodesic"
+        }
+      }
+    }
+  ],
+  "final_delivery_ready": false,
+  "stage": "audit",
+  "rebuilt_0": true,
+  "status": "AUDIT_BLOCKED"
+}

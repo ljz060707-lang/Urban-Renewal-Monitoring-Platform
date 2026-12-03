@@ -1,0 +1,110 @@
+{
+  "status": "COMPLETE",
+  "results": [
+    {
+      "name": "road_lanes",
+      "epoch": "2019",
+      "bounds": [
+        6878,
+        55354,
+        6902,
+        55372
+      ],
+      "production_prompt": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.8,
+        "reason": "The cyan target appears to be a horizontal surface that aligns with the top edge of the yellow candidate, suggesting it is part of the roof. There are no visible vertical elements that would indicate a facade. The texture and edges are consistent with a flat roof.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": true,
+        "facade_remaining": false,
+        "roof_missing": false
+      },
+      "neutral_prompt": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.9,
+        "reason": "The pixels within the cyan polygon appear to be part of a smooth, horizontal surface that resembles a roof, with no visible signs of pavement, road lanes, vegetation, or field beds. The outline suggests a single, continuous roof structure.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": true,
+        "facade_remaining": false,
+        "roof_missing": false
+      },
+      "free_description_prompt": "Describe what is visibly present in this overhead image. Identify the surface inside the cyan rectangle, using the unannotated left panel for reference. Do not assume a building. Answer in plain text.",
+      "free_description": "The image appears to show an aerial view of a road or highway with multiple lanes. The surface inside the cyan rectangle seems to be a section of the road, possibly indicating a specific area of interest or anomaly. The unannotated left panel provides a reference for the overall scene but does not offer additional details about the specific surface within the cyan rectangle."
+    },
+    {
+      "name": "vegetated_target",
+      "epoch": "2019",
+      "bounds": [
+        6775,
+        55361,
+        6790,
+        55372
+      ],
+      "production_prompt": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.8,
+        "reason": "The cyan target appears to be a horizontal surface that aligns with the edge of the yellow candidate, suggesting it is part of the roof. There are no visible signs of a vertical facade or additional structures within the cyan outline.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": true,
+        "facade_remaining": false,
+        "roof_missing": false
+      },
+      "neutral_prompt": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.9,
+        "reason": "The cyan polygon outlines a smooth surface that appears to be a roof based on its shape and the lack of any visible features that would suggest pavement, road lanes, vegetation, or a vertical wall.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": true,
+        "facade_remaining": false,
+        "roof_missing": false
+      },
+      "free_description_prompt": "Describe what is visibly present in this overhead image. Identify the surface inside the cyan rectangle, using the unannotated left panel for reference. Do not assume a building. Answer in plain text.",
+      "free_description": "The image shows an aerial view of a landscape with various features. Inside the cyan rectangle, there appears to be a structure that resembles a small, possibly man-made object or feature on the ground. The exact nature of this object cannot be determined from the image alone without additional context or annotations. The unannotated left panel provides a reference but does not offer specific details about the object within the cyan rectangle."
+    },
+    {
+      "name": "blue_roof",
+      "epoch": "2018",
+      "bounds": [
+        6325,
+        55530,
+        6355,
+        55550
+      ],
+      "production_prompt": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.9,
+        "reason": "The cyan target appears to be a horizontal surface that matches the texture and edges of the yellow candidate's roof. There are no visible vertical elements that would suggest it is a facade.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": true,
+        "facade_remaining": false,
+        "roof_missing": false
+      },
+      "neutral_prompt": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.9,
+        "reason": "The cyan polygon outlines a smooth, horizontal surface that appears to be a roof based on its texture and position relative to the surrounding environment. The left panel shows the same area without any annotation, confirming the presence of a roof.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": true,
+        "facade_remaining": false,
+        "roof_missing": false
+      },
+      "free_description_prompt": "Describe what is visibly present in this overhead image. Identify the surface inside the cyan rectangle, using the unannotated left panel for reference. Do not assume a building. Answer in plain text.",
+      "free_description": "The surface inside the cyan rectangle appears to be a flat, possibly paved or concrete area. The unannotated left panel shows a similar surface with no additional features or objects that would suggest it is part of a building facade."
+    }
+  ],
+  "human_ground_truth": false,
+  "production_modified": false,
+  "automatic_promotion": false
+}

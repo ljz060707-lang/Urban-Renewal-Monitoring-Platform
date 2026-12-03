@@ -1,0 +1,45 @@
+{
+  "status": "MIGRATED",
+  "pending": [
+    [
+      "2018",
+      18289
+    ],
+    [
+      "2019",
+      15866
+    ],
+    [
+      "2020",
+      14672
+    ]
+  ],
+  "apply": true,
+  "manifest": "/root/urban-production/xian_full_20261202/outputs/full_delivery_v6/runtime_upgrades/20261203T163409Z_coordinate/MANIFEST.json",
+  "manifest_sha256": "0a09fde1e95259c1e769d26fe388ac37b4165a45a56fca47029146ac4cfd0ec8",
+  "polygonization": [
+    {
+      "epoch": "2018",
+      "objects": 18289,
+      "source_pixels": 1849210,
+      "seconds": 387.3254326799997
+    },
+    {
+      "epoch": "2019",
+      "objects": 15866,
+      "source_pixels": 1739399,
+      "seconds": 372.07329547300105
+    },
+    {
+      "epoch": "2020",
+      "objects": 14672,
+      "source_pixels": 1406077,
+      "seconds": 385.04352638100136
+    }
+  ],
+  "changed": 48827,
+  "b0_sha256": "50f054d2c68d5df1a2ec65ed4935f5a2d0276fbb3783739a2ec89f8787133b96",
+  "remaining_zero_support": 0,
+  "backup": "/root/urban-production/xian_full_20261202/governance_backup_pre_migrate.sqlite",
+  "seconds": 1194.1444786209995
+}

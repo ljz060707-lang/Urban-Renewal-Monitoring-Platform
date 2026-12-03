@@ -1,6 +1,7 @@
 """Monitor an explicitly configured cloud job and verify every delivered byte."""
 from __future__ import annotations
 import argparse,hashlib,html,json,os,shlex,subprocess,time,tarfile
+from contextlib import contextmanager
 from pathlib import Path
 
 def save(p,v):
@@ -12,7 +13,26 @@ def digest(p):
         for b in iter(lambda:f.read(8<<20),b''):h.update(b)
     return h.hexdigest()
 
+@contextmanager
+def destination_lock(local):
+    local=Path(local);local.mkdir(parents=True,exist_ok=True)
+    with (local/'mirror.lock').open('a+b') as lock:
+        if os.name=='nt':
+            import msvcrt
+            if lock.tell()==0:lock.write(b'0');lock.flush()
+            lock.seek(0);msvcrt.locking(lock.fileno(),msvcrt.LK_NBLCK,1)
+        else:
+            import fcntl
+            fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        yield
+
+
 def run(config):
+    c=json.loads(Path(config).read_text(encoding='utf-8-sig'))
+    with destination_lock(c['local']):return _run(config)
+
+
+def _run(config):
     c=json.loads(Path(config).read_text(encoding='utf-8-sig'));local=Path(c['local']);local.mkdir(parents=True,exist_ok=True)
     opts=['-o','BatchMode=yes','-o','IdentitiesOnly=yes','-o','ConnectTimeout=20','-o','ServerAliveInterval=30','-i',c['key']]
     def ssh(cmd):return subprocess.check_output(['ssh',*opts,c['host'],cmd],text=True,encoding='utf-8',timeout=90)
@@ -46,8 +66,22 @@ def run(config):
             detail=ssh('if test -f '+shlex.quote(c['remote']+'/CURRENT.json')+'; then cat '+shlex.quote(c['remote']+'/CURRENT.json')+'; fi')
             if detail:save(local/'CURRENT.json',json.loads(detail))
             gpu=ssh('nvidia-smi --query-gpu=utilization.gpu,memory.used,power.draw --format=csv,noheader')
-            text='<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="60"><title>全自动生产进度</title><style>body{font:17px/1.7 system-ui;max-width:1050px;margin:40px auto}pre{white-space:pre-wrap}</style><h1>西安三期全自动生产</h1>'
-            text+='<p>更新：'+time.strftime('%Y-%m-%d %H:%M:%S')+'</p><p>阶段：'+html.escape(p['stage'])+'</p><p>GPU：'+html.escape(gpu)+'</p><p>完整调度链已挂接；云端计算完成和本地校验交付分别记录。</p><h2>完成阶段</h2><pre>'+html.escape('\n'.join(p['completed']))+'</pre><h2>当前详情</h2><pre>'+html.escape(detail or json.dumps(p.get('detail'),ensure_ascii=False))+'</pre>'
+            health=None
+            if c.get('guard_tool'):
+                health=json.loads(ssh('python3 '+shlex.quote(c['guard_tool'])+' --status-out '+shlex.quote(c['remote'])))
+                save(local/'RUNTIME_HEALTH.json',health)
+            display_stage=(health['status']+' / '+p['stage']) if health else p['stage']
+            recovery=None
+            if c.get('recovery_status'):
+                raw=ssh('if test -f '+shlex.quote(c['recovery_status'])+'; then cat '+shlex.quote(c['recovery_status'])+'; fi')
+                if raw:recovery=json.loads(raw);save(local/'RECOVERY_STATUS.json',recovery)
+            title=html.escape(c.get('title','西安三期全自动生产'))
+            text='<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="60"><title>'+title+'</title><style>body{font:17px/1.7 system-ui;max-width:1050px;margin:40px auto}pre{white-space:pre-wrap}</style><h1>'+title+'</h1>'
+            text+='<p>页面检查：'+time.strftime('%Y-%m-%d %H:%M:%S')+'</p><p id="runtime-health">实际运行状态：'+html.escape(display_stage)+'</p><p>'+html.escape((health or {}).get('reason') or '')+'</p><p>GPU：'+html.escape(gpu)+'</p><p>任务心跳与页面检查时间分别记录；云端完成和本地校验交付分别记录。</p><h2>完成阶段</h2><pre>'+html.escape('\n'.join(p['completed']))+'</pre><h2>当前详情</h2><pre>'+html.escape(detail or json.dumps(p.get('detail'),ensure_ascii=False))+'</pre>'
+            if health and health['status']=='RUNNING':
+                ts=health.get('heartbeat',{}).get('ts',0)
+                text+='<script>const heartbeat='+str(ts)+';function freshness(){if(Date.now()/1000-heartbeat>300)document.getElementById("runtime-health").textContent="实际运行状态：STALE（心跳超过5分钟未刷新）";}freshness();setInterval(freshness,30000);</script>'
+            if recovery:text+='<h2>修复与计时任务</h2><pre>'+html.escape(json.dumps(recovery,ensure_ascii=False,indent=2))+'</pre>'
             temp=local/'progress.tmp';temp.write_text(text,encoding='utf-8');os.replace(temp,local/'全自动生产进度.html')
             if p['stage']=='CLOUD_DELIVERY_READY_PENDING_VERIFIED_DOWNLOAD':break
             if 'audit' not in p['stage'] and 'export' not in p['stage']:offload_reviews()

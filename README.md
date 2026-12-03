@@ -6,6 +6,8 @@
 
 从零接手或交给其他 AI 审查，读 [完整工作区交接与现实堵点](docs/REMOTE_SENSING_WORKSPACE_HANDOFF_20261203.md)：包含项目/资产索引、固定权重和参数、实际生产链、历史负结果、三天预算，以及12月3日晚新核实的补检坐标错误和重启后未恢复问题。
 
+12月4日后续按 [V2修复方案](docs/REMOTE_SENSING_RECOVERY_PLAN_V2_20261204.md) 执行；补检坐标已迁移修复、B0保持一致，守护和样区计时已接入。当前实际完成与未闭合项见 [V2执行记录](docs/validation/recovery_v2_20261204/ACCEPTANCE.md)，主全域交付尚未完成。
+
 ```powershell
 $env:PYTHONPATH = "$PWD\src"
 python run.py system status

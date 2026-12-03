@@ -10,6 +10,7 @@ from contextlib import ExitStack
 from pathlib import Path
 import numpy as np
 import rasterio
+import shapely
 from rasterio.windows import Window
 from rasterio.features import shapes,rasterize
 from rasterio.vrt import WarpedVRT
@@ -36,6 +37,23 @@ def save(path,value):
 
 def pixel_transform(g,aff):
     return affine_transform(g,[aff.a,aff.b,aff.d,aff.e,aff.c,aff.f])
+
+def supplement_pixel_shapes(ds):
+    """Polygonize band 1 of a mask raster into SOURCE-PIXEL edge coordinates.
+
+    Rasterio>=1.4 ignores the ``transform`` argument when given a Band and
+    returns georeferenced coordinates, so the dataset transform is inverted
+    explicitly and vertices are snapped to the integer pixel lattice.  Yields
+    one item per polygonized shape (None for non-foreground values) so the
+    enumeration index, and hence the object id, stays stable.
+    """
+    inv=~ds.transform;band=rasterio.band(ds,1)
+    for q,v in shapes(band,mask=band,connectivity=8):
+        if v!=1:yield None;continue
+        g=shapely.transform(pixel_transform(shape(q),inv),np.round)
+        if g.is_empty or g.bounds[0]<0 or g.bounds[1]<0 or g.bounds[2]>ds.width or g.bounds[3]>ds.height:
+            raise ValueError('Supplement polygon outside source pixel grid: %s'%(g.bounds,))
+        yield g
 
 def windows(width,height,side=2048):
     for y in range(0,height,side):
@@ -187,6 +205,26 @@ def cut_object(g,ds,facade,threshold):
     sums['removed_fraction']=sums['removed']/n
     return clean,sums
 
+def build_object(j,oid,origin,g,ds,facade):
+    """E3-cut one raw pixel-space object and derive its review triggers.
+
+    Returns (clean, meta, reviewed, retained); shared by the objects stage and
+    the supplement coordinate migration so both apply identical rules.
+    """
+    clean,stats=cut_object(g,ds,facade,j.cfg['facade_threshold'])
+    if origin=='SUPPLEMENT' and stats['pixels']==0:raise ValueError('Supplement object %s has no pixel support'%oid)
+    reasons=[]
+    if origin=='SUPPLEMENT':reasons.append('omission_candidate')
+    if g.area<j.cfg['tiny_pixels']:reasons.append('tiny')
+    if stats['roof']<.75 or stats['context']<.5:reasons.append('semantic_disagreement')
+    if stats['removed_fraction']>.05 or stats['disagreement']>.15:reasons.append('facade_disagreement')
+    if clean.is_empty:reasons.append('fully_filtered')
+    if g.bounds[2]-g.bounds[0]>1024 or g.bounds[3]-g.bounds[1]>1024:reasons.append('large_or_merged')
+    # Fixed reproducible random QA, independent of model confidence.
+    if int(hashlib.sha256(oid.encode()).hexdigest()[:8],16)%100==0:reasons.append('random_audit')
+    meta=dict(stats=stats,review_reasons=reasons,identity_level='OBSERVED_ROOF_COMPONENT',raw_area_m2=j.area(g),clean_area_m2=j.area(clean),facade_applied=True)
+    return clean,meta,int(not reasons),int(not clean.is_empty)
+
 def objects(j):
     import fiona
     for e in j.epochs:
@@ -198,24 +236,13 @@ def objects(j):
             def source_geoms():
                 for f in src:yield f['properties']['candidate_id'],'B0',pixel_transform(shape(f['geometry']),~j.aff)
                 with rasterio.open(j.out/year/'supplement.tif') as s:
-                    band=rasterio.band(s,1)
-                    for i,(q,v) in enumerate(shapes(band,mask=band,connectivity=8,transform=Affine.identity())):
-                        if v==1:yield year+'_S'+str(i),'SUPPLEMENT',make_valid(shape(q))
+                    for i,g in enumerate(supplement_pixel_shapes(s)):
+                        if g is not None:yield year+'_S'+str(i),'SUPPLEMENT',make_valid(g)
             completed=0
             for oid,origin,g in source_geoms():
                 if j.db.execute('SELECT 1 FROM objects WHERE epoch=? AND oid=?',(year,oid)).fetchone():continue
-                clean,stats=cut_object(g,ds,facade,j.cfg['facade_threshold'])
-                reasons=[]
-                if origin=='SUPPLEMENT':reasons.append('omission_candidate')
-                if g.area<j.cfg['tiny_pixels']:reasons.append('tiny')
-                if stats['roof']<.75 or stats['context']<.5:reasons.append('semantic_disagreement')
-                if stats['removed_fraction']>.05 or stats['disagreement']>.15:reasons.append('facade_disagreement')
-                if clean.is_empty:reasons.append('fully_filtered')
-                if g.bounds[2]-g.bounds[0]>1024 or g.bounds[3]-g.bounds[1]>1024:reasons.append('large_or_merged')
-                # Fixed reproducible random QA, independent of model confidence.
-                if int(hashlib.sha256(oid.encode()).hexdigest()[:8],16)%100==0:reasons.append('random_audit')
-                meta=dict(stats=stats,review_reasons=reasons,identity_level='OBSERVED_ROOF_COMPONENT',raw_area_m2=j.area(g),clean_area_m2=j.area(clean),facade_applied=True)
-                j.db.execute('INSERT INTO objects(epoch,oid,origin,raw,clean,geom,meta,reviewed,retained) VALUES(?,?,?,?,?,?,?,?,?)',(year,oid,origin,encode(g),encode(clean),encode(clean),json.dumps(meta),int(not reasons),int(not clean.is_empty)))
+                clean,meta,reviewed,retained=build_object(j,oid,origin,g,ds,facade)
+                j.db.execute('INSERT INTO objects(epoch,oid,origin,raw,clean,geom,meta,reviewed,retained) VALUES(?,?,?,?,?,?,?,?,?)',(year,oid,origin,encode(g),encode(clean),encode(clean),json.dumps(meta),reviewed,retained))
                 completed+=1
                 if completed%100==0:j.progress('objects_'+year,dict(processed=j.db.execute('SELECT count(*) FROM objects WHERE epoch=?',(year,)).fetchone()[0]))
             j.progress('objects_'+year,dict(complete=True,processed=j.db.execute('SELECT count(*) FROM objects WHERE epoch=?',(year,)).fetchone()[0]))

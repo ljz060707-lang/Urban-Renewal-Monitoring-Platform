@@ -1,0 +1,12 @@
+{
+  "stratum": "supplement",
+  "source_uid": 249841,
+  "source_window": [
+    94780,
+    0,
+    512,
+    512
+  ],
+  "pixels": 786432,
+  "crop_edges_not_accuracy_gt": true
+}

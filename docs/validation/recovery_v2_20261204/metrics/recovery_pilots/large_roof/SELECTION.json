@@ -1,0 +1,12 @@
+{
+  "stratum": "large_roof",
+  "source_uid": 120001,
+  "source_window": [
+    62330,
+    55085,
+    512,
+    512
+  ],
+  "pixels": 786432,
+  "crop_edges_not_accuracy_gt": true
+}

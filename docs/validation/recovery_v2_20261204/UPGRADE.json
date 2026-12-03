@@ -1,0 +1,16 @@
+{
+  "status": "READY_COORDINATE_REPAIR",
+  "old_manifest": "/root/urban-production/xian_full_20261202/outputs/full_delivery_v6/runtime_upgrades/20261203T121300Z/MANIFEST.json",
+  "new_manifest": "/root/urban-production/xian_full_20261202/outputs/full_delivery_v6/runtime_upgrades/20261203T163409Z_coordinate/MANIFEST.json",
+  "old_identity": "346abb6a0dc827f4edd11dde48b72b45f464c3666cea889d1d2bc73338a4f56e",
+  "new_identity": "0a09fde1e95259c1e769d26fe388ac37b4165a45a56fca47029146ac4cfd0ec8",
+  "allowed_source_changes": [
+    "src/urban_monitor/submeter/full_delivery.py"
+  ],
+  "migration_script_sha256": "973575b2adb56b7689d4acad97b3808f16c34a95befd855559aaca32acb4bd08",
+  "reason": "SUPPLEMENT_PIXEL_COORDINATE_CONTRACT",
+  "source": "/root/urban-production/xian_full_20261202/auto_source_v10",
+  "finished": 1796317552.836354,
+  "migration_sha256": "235b4b0b392eaa7363fa2be0a3c3ff40b68dfdab112a0f91267d62b99547cf05",
+  "b0_sha256": "50f054d2c68d5df1a2ec65ed4935f5a2d0276fbb3783739a2ec89f8787133b96"
+}

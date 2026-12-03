@@ -151,8 +151,11 @@ def run_review(j,stage):
         j.reindex('objects','uid','object_index')
     else:
         j.db.execute('CREATE TABLE IF NOT EXISTS recovery(target TEXT PRIMARY KEY,epoch TEXT,geom BLOB,reason TEXT,status TEXT DEFAULT \'PENDING\')')
+        escalate=bool(j.cfg.get('escalate_low_confidence_events',False))
         while True:
-            r=j.db.execute('SELECT * FROM events WHERE reviewed=0 ORDER BY eid LIMIT 1').fetchone()
+            query='SELECT * FROM events WHERE reviewed=0'
+            if escalate:query+=" AND coalesce(json_extract(meta,'$.review_escalated'),0)=0"
+            r=j.db.execute(query+' ORDER BY eid LIMIT 1').fetchone()
             if r is None:break
             years=r['pair'].split('_');ids=json.loads(r['before_ids'])+json.loads(r['after_ids'])
             parents=[j.db.execute('SELECT * FROM objects WHERE uid=?',(uid,)).fetchone() for uid in ids]
@@ -164,6 +167,13 @@ def run_review(j,stage):
             if answer['confidence']<.7:
                 answer=reviewer.ask(review_image(j,[e['label'] for e in j.epochs],g,context=3),prompt+' The third period is contextual only. Re-examine the larger surrounding region.','event',str(r['eid'])+'_context')
             meta=json.loads(r['meta']);meta['visual_review']=answer
+            if escalate and answer['confidence']<.7:
+                # A second weak answer is a proposal, not an accepted event.
+                # Keep the original candidate state and an explicit unresolved
+                # queue entry; normal retries must not repeat unchanged evidence.
+                meta.update(review_escalated=True,escalation_reason='LOW_CONFIDENCE_AFTER_CONTEXT_RECHECK',proposed_visual_state=answer['state'])
+                j.db.execute('UPDATE events SET meta=?,reviewed=0 WHERE eid=?',(json.dumps(meta),r['eid']));j.db.commit()
+                continue
             if answer['state']=='not_building':
                 # Retain an exclusion receipt, then rebuild BOTH intervals. No
                 # orphan event or silently deleted observation is left behind.
@@ -188,4 +198,7 @@ def run_review(j,stage):
             j.db.execute('UPDATE events SET state=?,geom=?,meta=?,reviewed=1 WHERE eid=?',(state,encode(geometry),json.dumps(meta),r['eid']));j.db.commit();count+=1
             if count%10==0:j.progress(stage,dict(reviewed_this_run=count,remaining=j.db.execute('SELECT count(*) FROM events WHERE reviewed=0').fetchone()[0]))
         j.reindex('events','eid','event_index')
+        if escalate:
+            pending=j.db.execute("SELECT count(*) FROM events WHERE reviewed=0 AND json_extract(meta,'$.review_escalated')=1").fetchone()[0]
+            j.progress(stage,dict(complete=pending==0,reviewed_this_run=count,escalated=pending));return
     j.progress(stage,dict(complete=True,reviewed_this_run=count))

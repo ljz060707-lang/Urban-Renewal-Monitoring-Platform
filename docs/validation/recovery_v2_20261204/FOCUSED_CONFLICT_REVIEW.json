@@ -1,0 +1,360 @@
+{
+  "status": "COMPLETE",
+  "results": [
+    {
+      "pilot": "high_roof_low_context",
+      "kind": "presence_geometry_conflict",
+      "key": "7278bdb69d1e3f5c3ce56e57ab72592d030e8d224167d4f27506d5a3c84c9c96",
+      "epoch": "2018",
+      "prior": {
+        "state": "stable",
+        "confidence": 0.9,
+        "reason": "The yellow-marked target appears to be the same structure in both years with no significant changes in its outline or position, indicating it is likely stable."
+      },
+      "answer": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.9,
+        "reason": "The cyan target in the 2018 image shows a horizontal surface that appears to be a roof. There are no visible vertical elements like walls or windows, which would indicate a facade. The texture and edges suggest a flat, horizontal surface consistent with a roof. The cyan outline does not extend into areas that could be interpreted as walls, and there is no indication of vegetation, road, or water within the cyan boundary.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": true,
+        "facade_remaining": false,
+        "roof_missing": false
+      }
+    },
+    {
+      "pilot": "high_roof_low_context",
+      "kind": "presence_geometry_conflict",
+      "key": "7278bdb69d1e3f5c3ce56e57ab72592d030e8d224167d4f27506d5a3c84c9c96",
+      "epoch": "2019",
+      "prior": {
+        "state": "stable",
+        "confidence": 0.9,
+        "reason": "The yellow-marked target appears to be the same structure in both years with no significant changes in its outline or position, indicating it is likely stable."
+      },
+      "answer": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.8,
+        "reason": "The cyan target in the 2019 panel shows a horizontal surface that appears to be a roof. There are no visible vertical elements that would suggest it is a facade. The edges are smooth and consistent with a roof structure. The cyan target in the 2019 panel does not show any signs of vegetation, road, or water, indicating that the roof is likely intact.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": true,
+        "facade_remaining": false,
+        "roof_missing": false
+      }
+    },
+    {
+      "pilot": "high_roof_low_context",
+      "kind": "presence_geometry_conflict",
+      "key": "7278bdb69d1e3f5c3ce56e57ab72592d030e8d224167d4f27506d5a3c84c9c96",
+      "epoch": "2020",
+      "prior": {
+        "state": "stable",
+        "confidence": 0.9,
+        "reason": "The yellow-marked target appears to be the same structure in both years with no significant changes in its outline or position, indicating it is likely stable."
+      },
+      "answer": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.9,
+        "reason": "The cyan target in the 2020 panel shows a clear horizontal surface that appears to be a roof. There are no visible vertical elements like walls or windows, indicating it is likely a roof-only structure. The texture and edges suggest a stable, constructed roof, and there is no indication of vegetation, road, or other non-building features overlapping this area.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": true,
+        "facade_remaining": false,
+        "roof_missing": false
+      }
+    },
+    {
+      "pilot": "high_roof_low_context",
+      "kind": "presence_geometry_conflict",
+      "key": "89c8163d417c4dc6ff37e05f296f3af0e0015d18434143c5bc27eadcf711237c",
+      "epoch": "2018",
+      "prior": {
+        "state": "stable",
+        "confidence": 0.9,
+        "reason": "The yellow-marked target appears to be the same structure in both years with no significant changes in its outline, roof color, shadows, or any other distinguishing features that would suggest demolition, addition, or movement."
+      },
+      "answer": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.9,
+        "reason": "The cyan target in the 2018 image shows a horizontal surface that appears to be a roof. There are no visible vertical elements such as walls or windows that would suggest it is a facade. The cyan outline encompasses the entire visible horizontal surface, indicating that this is likely the complete roof of the structure. The texture and edges align with typical roof features, and there is no indication of vegetation, road, or other non-building elements within the cyan boundary.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": true,
+        "facade_remaining": false,
+        "roof_missing": false
+      }
+    },
+    {
+      "pilot": "high_roof_low_context",
+      "kind": "presence_geometry_conflict",
+      "key": "89c8163d417c4dc6ff37e05f296f3af0e0015d18434143c5bc27eadcf711237c",
+      "epoch": "2019",
+      "prior": {
+        "state": "stable",
+        "confidence": 0.9,
+        "reason": "The yellow-marked target appears to be the same structure in both years with no significant changes in its outline, roof color, shadows, or any other distinguishing features that would suggest demolition, addition, or movement."
+      },
+      "answer": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.8,
+        "reason": "The cyan target in the 2019 panel shows a horizontal surface that appears to be a roof. The edges are distinct and consistent with a roof structure. There is no indication of a vertical facade or additional structures within the cyan outline. The surrounding area does not show any significant changes that would suggest the presence of a building, such as new construction or vegetation growth.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": true,
+        "facade_remaining": false,
+        "roof_missing": false
+      }
+    },
+    {
+      "pilot": "high_roof_low_context",
+      "kind": "presence_geometry_conflict",
+      "key": "89c8163d417c4dc6ff37e05f296f3af0e0015d18434143c5bc27eadcf711237c",
+      "epoch": "2020",
+      "prior": {
+        "state": "stable",
+        "confidence": 0.9,
+        "reason": "The yellow-marked target appears to be the same structure in both years with no significant changes in its outline, roof color, shadows, or any other distinguishing features that would suggest demolition, addition, or movement."
+      },
+      "answer": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.9,
+        "reason": "The cyan target in the 2020 image shows a clear horizontal surface that appears to be a roof. There are no visible vertical elements like walls or windows that would suggest it is a facade. The texture and edges align with what would be expected for a roof, and there is no indication of vegetation, road, or water coverage. The cyan outline closely follows the edge of the yellow candidate, suggesting a stable structure.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": true,
+        "facade_remaining": false,
+        "roof_missing": false
+      }
+    },
+    {
+      "pilot": "tiny_roof",
+      "kind": "presence_geometry_conflict",
+      "key": "e0269cc3f7aa9d0e657f2b1a66b9cdc2e952806e0d26b7abef20ace65a268272",
+      "epoch": "2018",
+      "prior": {
+        "state": "stable",
+        "confidence": 0.9,
+        "reason": "The yellow-marked target appears to be the same roof in both 2018 and 2019 with no significant changes in outline, color, or shadows that would suggest demolition or addition."
+      },
+      "answer": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.9,
+        "reason": "The cyan target in the 2018 RIGHT panel shows a horizontal surface that appears to be a roof. The edges align with the yellow candidate's outline, suggesting it is part of the same structure. There are no visible vertical elements that would indicate a facade. The texture is consistent with a roof, and there is no indication of vegetation, road, or water covering this area.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": true,
+        "facade_remaining": false,
+        "roof_missing": false
+      }
+    },
+    {
+      "pilot": "tiny_roof",
+      "kind": "presence_geometry_conflict",
+      "key": "e0269cc3f7aa9d0e657f2b1a66b9cdc2e952806e0d26b7abef20ace65a268272",
+      "epoch": "2019",
+      "prior": {
+        "state": "stable",
+        "confidence": 0.9,
+        "reason": "The yellow-marked target appears to be the same roof in both 2018 and 2019 with no significant changes in outline, color, or shadows that would suggest demolition or addition."
+      },
+      "answer": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.8,
+        "reason": "The cyan target in the 2019 panel shows a horizontal surface that appears to be a roof. The edges align with the yellow candidate's outline, suggesting it is part of the same structure. There are no visible vertical elements that would indicate a facade. The texture is consistent with a roof, and there is no indication of vegetation, road, or water covering this area.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": true,
+        "facade_remaining": false,
+        "roof_missing": false
+      }
+    },
+    {
+      "pilot": "tiny_roof",
+      "kind": "presence_geometry_conflict",
+      "key": "e0269cc3f7aa9d0e657f2b1a66b9cdc2e952806e0d26b7abef20ace65a268272",
+      "epoch": "2020",
+      "prior": {
+        "state": "stable",
+        "confidence": 0.9,
+        "reason": "The yellow-marked target appears to be the same roof in both 2018 and 2019 with no significant changes in outline, color, or shadows that would suggest demolition or addition."
+      },
+      "answer": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.9,
+        "reason": "The cyan target in the 2020 RIGHT panel shows a horizontal surface that appears to be a roof. The edges align with the yellow candidate's outline, suggesting it is part of the same structure. There are no visible vertical elements that would indicate a facade. The texture is consistent with a roof, and there is no indication of vegetation, road, or water covering this area.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": true,
+        "facade_remaining": false,
+        "roof_missing": false
+      }
+    },
+    {
+      "pilot": "tiny_roof",
+      "kind": "presence_geometry_conflict",
+      "key": "d9e43a09bdf526f97fdada9faab1b434267be7ed1271f63cedefef64348347cf",
+      "epoch": "2018",
+      "prior": {
+        "state": "stable",
+        "confidence": 0.9,
+        "reason": "The yellow-marked target appears in the same location with similar characteristics in both 2018 and 2019 images, indicating it is likely the same structure."
+      },
+      "answer": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.9,
+        "reason": "The cyan target shows a horizontal surface that appears to be a roof, consistent with the visible structure in the left panel. The edges align with the yellow contour, suggesting it is part of the same building. There is no indication of a facade or additional structures within the cyan outline.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": true,
+        "facade_remaining": false,
+        "roof_missing": false
+      }
+    },
+    {
+      "pilot": "tiny_roof",
+      "kind": "presence_geometry_conflict",
+      "key": "d9e43a09bdf526f97fdada9faab1b434267be7ed1271f63cedefef64348347cf",
+      "epoch": "2019",
+      "prior": {
+        "state": "stable",
+        "confidence": 0.9,
+        "reason": "The yellow-marked target appears in the same location with similar characteristics in both 2018 and 2019 images, indicating it is likely the same structure."
+      },
+      "answer": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.8,
+        "reason": "The cyan target shows a horizontal surface that appears to be a roof, consistent with the visible structure's shape and texture. The edges align with the yellow candidate's outline, suggesting it is part of the same building. There is no indication of a facade or additional structures within the cyan outline.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": true,
+        "facade_remaining": false,
+        "roof_missing": false
+      }
+    },
+    {
+      "pilot": "tiny_roof",
+      "kind": "presence_geometry_conflict",
+      "key": "d9e43a09bdf526f97fdada9faab1b434267be7ed1271f63cedefef64348347cf",
+      "epoch": "2020",
+      "prior": {
+        "state": "stable",
+        "confidence": 0.9,
+        "reason": "The yellow-marked target appears in the same location with similar characteristics in both 2018 and 2019 images, indicating it is likely the same structure."
+      },
+      "answer": {
+        "candidate_class": "roof_and_facade",
+        "roof_coverage": "complete",
+        "confidence": 0.8,
+        "reason": "The cyan target shows a clear horizontal surface that appears to be a roof, with visible edges and a consistent texture across the entire area. There are no indications of shadows or changes in the terrain that would suggest this is not a stable structure. The cyan target also includes vertical elements that resemble a facade, with rows of what appear to be windows. The texture and edges are consistent with a constructed roof.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": false,
+        "facade_remaining": true,
+        "roof_missing": false
+      }
+    },
+    {
+      "pilot": "tiny_roof",
+      "kind": "presence_geometry_conflict",
+      "key": "371a05a9c7e805a668345de4c50ab4f137aa0c434db374bf2cb4ca9cfa61a03a",
+      "epoch": "2018",
+      "prior": {
+        "state": "stable",
+        "confidence": 0.9,
+        "reason": "The yellow-marked target appears to be the same structure in both 2018 and 2019 with no significant changes in outline, roof color, or shadows. The slight shift in the roof's position could be due to image alignment differences rather than demolition or addition."
+      },
+      "answer": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.9,
+        "reason": "The cyan target shows a horizontal surface that appears to be a roof, consistent with the visible structure in the left panel. The edges align with the yellow candidate's outline, suggesting it is part of the same building. There is no indication of a facade or additional structures within the cyan outline.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": true,
+        "facade_remaining": false,
+        "roof_missing": false
+      }
+    },
+    {
+      "pilot": "tiny_roof",
+      "kind": "presence_geometry_conflict",
+      "key": "371a05a9c7e805a668345de4c50ab4f137aa0c434db374bf2cb4ca9cfa61a03a",
+      "epoch": "2019",
+      "prior": {
+        "state": "stable",
+        "confidence": 0.9,
+        "reason": "The yellow-marked target appears to be the same structure in both 2018 and 2019 with no significant changes in outline, roof color, or shadows. The slight shift in the roof's position could be due to image alignment differences rather than demolition or addition."
+      },
+      "answer": {
+        "candidate_class": "roof_and_facade",
+        "roof_coverage": "complete",
+        "confidence": 0.8,
+        "reason": "The cyan target shows a clear horizontal surface that appears to be a roof, with visible edges and a consistent texture across the entire area. There are also vertical elements that resemble walls with rows of windows, indicating the presence of both a roof and facade. The cyan target covers the entire visible roof, suggesting it is a complete roof coverage.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": false,
+        "facade_remaining": true,
+        "roof_missing": false
+      }
+    },
+    {
+      "pilot": "tiny_roof",
+      "kind": "presence_geometry_conflict",
+      "key": "371a05a9c7e805a668345de4c50ab4f137aa0c434db374bf2cb4ca9cfa61a03a",
+      "epoch": "2020",
+      "prior": {
+        "state": "stable",
+        "confidence": 0.9,
+        "reason": "The yellow-marked target appears to be the same structure in both 2018 and 2019 with no significant changes in outline, roof color, or shadows. The slight shift in the roof's position could be due to image alignment differences rather than demolition or addition."
+      },
+      "answer": {
+        "candidate_class": "roof_and_facade",
+        "roof_coverage": "complete",
+        "confidence": 0.8,
+        "reason": "The cyan target shows a clear horizontal surface that appears to be a roof, with visible vertical elements that resemble walls. The texture suggests a stable structure, and the edges align with the yellow candidate's outline. The roof coverage is considered complete as there are no gaps or interruptions in the horizontal surface.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": false,
+        "facade_remaining": true,
+        "roof_missing": false
+      }
+    },
+    {
+      "pilot": "tiny_roof",
+      "kind": "presence_geometry_conflict",
+      "key": "afe0c0a25731986023638a00ddc491f51efc6278d0557a75b23af98ca5668c9d",
+      "epoch": "2018",
+      "prior": {
+        "state": "stable",
+        "confidence": 0.9,
+        "reason": "The yellow-marked target appears to be the same structure in both 2018 and 2019 with no significant changes in outline, roof color, shadows, or image seams. The slight shift in the target's position could be due to camera viewpoint changes rather than demolition or addition."
+      },
+      "answer": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.9,
+        "reason": "The cyan target shows a horizontal surface that appears to be a roof, consistent with the visible structure in the left panel. The edges align with the yellow candidate's outline, suggesting it is part of the same building. There is no indication of a facade or additional structures within the cyan outline.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": true,
+        "facade_remaining": false,
+        "roof_missing": false
+      }
+    }
+  ],
+  "human_ground_truth": false,
+  "production_modified": false,
+  "automatic_promotion": false
+}

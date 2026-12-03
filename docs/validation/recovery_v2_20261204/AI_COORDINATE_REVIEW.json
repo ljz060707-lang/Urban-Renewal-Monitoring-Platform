@@ -1,0 +1,30 @@
+{
+  "status": "COORDINATE_SAMPLE_REVIEWED",
+  "count": 200,
+  "seed": 20261204,
+  "reviewer": "assistant_visual_model",
+  "human_ground_truth": false,
+  "scope": "Coordinate placement only, not building/roof classification acceptance",
+  "sheets": [
+    "sheet_01.jpg",
+    "sheet_02.jpg",
+    "sheet_03.jpg",
+    "sheet_04.jpg",
+    "sheet_05.jpg",
+    "sheet_06.jpg",
+    "sheet_07.jpg",
+    "sheet_08.jpg",
+    "sheet_09.jpg",
+    "sheet_10.jpg"
+  ],
+  "gross_coordinate_misplacement_observed": false,
+  "semantic_risk_examples": [
+    495590,
+    501834,
+    254966,
+    258801,
+    884459
+  ],
+  "findings": "Many candidates are narrow facade/roof-edge fragments or tiny ground/noise candidates; preserve in review queue. Do not auto-accept as missed roofs.",
+  "at": 1796317777.0680013
+}

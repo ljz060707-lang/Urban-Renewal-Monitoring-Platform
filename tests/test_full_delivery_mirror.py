@@ -1,6 +1,15 @@
 import hashlib,importlib.util,json
+import pytest
 from pathlib import Path
 from types import SimpleNamespace
+
+
+def test_same_local_destination_refuses_second_downloader(tmp_path):
+    spec=importlib.util.spec_from_file_location('delivery_mirror_lock',Path(__file__).parents[1]/'tools/mirror_full_delivery.py')
+    m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+    with m.destination_lock(tmp_path):
+        with pytest.raises(OSError):
+            with m.destination_lock(tmp_path):pass
 
 def test_verified_mirror_handles_chinese_destination_and_final_receipt(tmp_path,monkeypatch):
     spec=importlib.util.spec_from_file_location('delivery_mirror',Path(__file__).parents[1]/'tools/mirror_full_delivery.py')

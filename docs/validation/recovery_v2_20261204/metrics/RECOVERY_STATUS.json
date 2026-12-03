@@ -1,0 +1,53 @@
+{
+  "stage": "AWAITING_INDEPENDENT_CALIBRATION_AND_SEMANTIC_REPAIR",
+  "at": 1796320839.1008444,
+  "completed": [
+    {
+      "manifest": "/root/urban-production/xian_full_20261202/recovery_pilots/gap_repair/MANIFEST.json",
+      "status": "COMPLETE",
+      "stage": "audit",
+      "profile": "/root/urban-production/xian_full_20261202/outputs/recovery_pilot_gap_repair/PROFILE.json"
+    },
+    {
+      "manifest": "/root/urban-production/xian_full_20261202/recovery_pilots/high_roof_low_context/MANIFEST.json",
+      "status": "AUDIT_BLOCKED",
+      "stage": "audit",
+      "profile": "/root/urban-production/xian_full_20261202/outputs/recovery_pilot_high_roof_low_context/PROFILE.json"
+    },
+    {
+      "manifest": "/root/urban-production/xian_full_20261202/recovery_pilots/facade_conflict/MANIFEST.json",
+      "status": "COMPLETE",
+      "stage": "audit",
+      "profile": "/root/urban-production/xian_full_20261202/outputs/recovery_pilot_facade_conflict/PROFILE.json"
+    },
+    {
+      "manifest": "/root/urban-production/xian_full_20261202/recovery_pilots/tiny_roof/MANIFEST.json",
+      "status": "AUDIT_BLOCKED",
+      "stage": "audit",
+      "profile": "/root/urban-production/xian_full_20261202/outputs/recovery_pilot_tiny_roof/PROFILE.json"
+    },
+    {
+      "manifest": "/root/urban-production/xian_full_20261202/recovery_pilots/supplement/MANIFEST.json",
+      "status": "AUDIT_BLOCKED",
+      "stage": "audit",
+      "profile": "/root/urban-production/xian_full_20261202/outputs/recovery_pilot_supplement/PROFILE.json"
+    },
+    {
+      "manifest": "/root/urban-production/xian_full_20261202/recovery_pilots/large_roof/MANIFEST.json",
+      "status": "COMPLETE",
+      "stage": "audit",
+      "profile": "/root/urban-production/xian_full_20261202/outputs/recovery_pilot_large_roof/PROFILE.json"
+    }
+  ],
+  "production_resumed": false,
+  "automatic_routing_promotion": false,
+  "gpu_task_active": false,
+  "coordinate_migration": "VERIFIED_COMPLETE",
+  "pilot_runs": 6,
+  "distinct_pilot_windows": 5,
+  "pilot_audit_passes": 3,
+  "pilot_audit_blocks": 3,
+  "formal_10000_object_benchmark_complete": false,
+  "human_calibration_labels_received": 0,
+  "semantic_control_description": "Road control recognized in free description but called roof in structured review; no promoted fix"
+}

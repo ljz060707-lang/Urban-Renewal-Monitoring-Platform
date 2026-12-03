@@ -1,0 +1,814 @@
+{
+  "at": 1796319971.3926075,
+  "pilots": [
+    {
+      "pilot": "gap_repair",
+      "status": "COMPLETE",
+      "seconds": 437.59251655899607,
+      "initial_objects": 68,
+      "final_counts": {
+        "objects": 69,
+        "reviews": 58,
+        "events": 29
+      },
+      "peak_host_rss_kib": 4706420,
+      "stages": [
+        {
+          "stage": "preflight",
+          "operation": "preflight",
+          "seconds": 0.37768268499894475
+        },
+        {
+          "stage": "supplement",
+          "operation": "supplement",
+          "seconds": 0.36987663299987616
+        },
+        {
+          "stage": "objects",
+          "operation": "objects",
+          "seconds": 0.5907551309992414
+        },
+        {
+          "stage": "object_review",
+          "operation": "object_review",
+          "seconds": 222.04211436100013
+        },
+        {
+          "stage": "geometry_proposals",
+          "operation": "geometry_proposals",
+          "seconds": 18.845903045999876
+        },
+        {
+          "stage": "geometry_review",
+          "operation": "geometry_review",
+          "seconds": 38.887900591998914
+        },
+        {
+          "stage": "alignment",
+          "operation": "alignment",
+          "seconds": 6.736707177000426
+        },
+        {
+          "stage": "registration",
+          "operation": "registration",
+          "seconds": 0.384949802999472
+        },
+        {
+          "stage": "tracking",
+          "operation": "tracking",
+          "seconds": 1.1618630339999072
+        },
+        {
+          "stage": "events",
+          "operation": "events",
+          "seconds": 0.3665225709992228
+        },
+        {
+          "stage": "event_review",
+          "operation": "event_review",
+          "seconds": 56.37825649400111
+        },
+        {
+          "stage": "recovery_0",
+          "operation": "recovery",
+          "seconds": 6.207991413000855
+        },
+        {
+          "stage": "object_review_0",
+          "operation": "object_review",
+          "seconds": 27.791713669999808
+        },
+        {
+          "stage": "geometry_proposals_0",
+          "operation": "geometry_proposals",
+          "seconds": 0.29938238599970646
+        },
+        {
+          "stage": "geometry_review_0",
+          "operation": "geometry_review",
+          "seconds": 21.044841798999187
+        },
+        {
+          "stage": "alignment_0",
+          "operation": "alignment",
+          "seconds": 3.555956476000574
+        },
+        {
+          "stage": "tracking_0",
+          "operation": "tracking",
+          "seconds": 0.6726125570003205
+        },
+        {
+          "stage": "events_0",
+          "operation": "events",
+          "seconds": 0.36207474900038505
+        },
+        {
+          "stage": "event_review_0",
+          "operation": "event_review",
+          "seconds": 30.591172804999587
+        },
+        {
+          "stage": "export",
+          "operation": "export",
+          "seconds": 0.5758905069997127
+        },
+        {
+          "stage": "audit",
+          "operation": "audit",
+          "seconds": 0.3483486699988134
+        }
+      ],
+      "geometry_repairs_pending": 0,
+      "recovery_status": [
+        [
+          "RECOVERED",
+          1
+        ]
+      ]
+    },
+    {
+      "pilot": "high_roof_low_context",
+      "status": "AUDIT_BLOCKED",
+      "seconds": 248.1634800210013,
+      "initial_objects": 17,
+      "final_counts": {
+        "objects": 17,
+        "reviews": 36,
+        "events": 18
+      },
+      "peak_host_rss_kib": 4705928,
+      "stages": [
+        {
+          "stage": "preflight",
+          "operation": "preflight",
+          "seconds": 0.36062674799904926
+        },
+        {
+          "stage": "supplement",
+          "operation": "supplement",
+          "seconds": 0.3453787270009343
+        },
+        {
+          "stage": "objects",
+          "operation": "objects",
+          "seconds": 0.42473935000089114
+        },
+        {
+          "stage": "object_review",
+          "operation": "object_review",
+          "seconds": 68.41518076099965
+        },
+        {
+          "stage": "geometry_proposals",
+          "operation": "geometry_proposals",
+          "seconds": 6.5769272329998785
+        },
+        {
+          "stage": "geometry_review",
+          "operation": "geometry_review",
+          "seconds": 24.779554824001025
+        },
+        {
+          "stage": "alignment",
+          "operation": "alignment",
+          "seconds": 4.300454909000109
+        },
+        {
+          "stage": "registration",
+          "operation": "registration",
+          "seconds": 0.35551159500028007
+        },
+        {
+          "stage": "tracking",
+          "operation": "tracking",
+          "seconds": 0.5542081679996045
+        },
+        {
+          "stage": "events",
+          "operation": "events",
+          "seconds": 0.3122353689996089
+        },
+        {
+          "stage": "event_review",
+          "operation": "event_review",
+          "seconds": 67.65515606100053
+        },
+        {
+          "stage": "recovery_0",
+          "operation": "recovery",
+          "seconds": 6.34934123200037
+        },
+        {
+          "stage": "object_review_0",
+          "operation": "object_review",
+          "seconds": 21.025409268999283
+        },
+        {
+          "stage": "geometry_proposals_0",
+          "operation": "geometry_proposals",
+          "seconds": 0.2975850029997673
+        },
+        {
+          "stage": "geometry_review_0",
+          "operation": "geometry_review",
+          "seconds": 21.023906197999167
+        },
+        {
+          "stage": "alignment_0",
+          "operation": "alignment",
+          "seconds": 2.293726156000048
+        },
+        {
+          "stage": "tracking_0",
+          "operation": "tracking",
+          "seconds": 0.5440089939984318
+        },
+        {
+          "stage": "events_0",
+          "operation": "events",
+          "seconds": 0.3127607040005387
+        },
+        {
+          "stage": "event_review_0",
+          "operation": "event_review",
+          "seconds": 21.454896105000444
+        },
+        {
+          "stage": "export",
+          "operation": "export",
+          "seconds": 0.48593841600086307
+        },
+        {
+          "stage": "audit",
+          "operation": "audit",
+          "seconds": 0.2959341990008397
+        }
+      ],
+      "geometry_repairs_pending": 0,
+      "recovery_status": [
+        [
+          "NO_ADDITIONAL_GEOMETRY",
+          2
+        ]
+      ],
+      "audit_error_tail": "Traceback (most recent call last):\n  File \"/usr/lib/python3.10/runpy.py\", line 196, in _run_module_as_main\n    return _run_code(code, main_globals, None,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/root/urban-production/xian_full_20261202/auto_source_v10/src/urban_monitor/submeter/full_delivery.py\", line 594, in <module>\n    if __name__=='__main__':main()\n  File \"/root/urban-production/xian_full_20261202/auto_source_v10/src/urban_monitor/submeter/full_delivery.py\", line 591, in main\n    else:globals()[a.stage](j)\n  File \"/root/urban-production/xian_full_20261202/auto_source_v10/src/urban_monitor/submeter/full_delivery.py\", line 548, in audit\n    if missing:raise ValueError(f'{missing} visual-presence / geometry contradictions require further review; no final receipt written')\nValueError: 2 visual-presence / geometry contradictions require further review; no final receipt written\n"
+    },
+    {
+      "pilot": "facade_conflict",
+      "status": "COMPLETE",
+      "seconds": 338.98739096100144,
+      "initial_objects": 53,
+      "final_counts": {
+        "objects": 55,
+        "reviews": 61,
+        "events": 33
+      },
+      "peak_host_rss_kib": 4708036,
+      "stages": [
+        {
+          "stage": "preflight",
+          "operation": "preflight",
+          "seconds": 0.34841281899934984
+        },
+        {
+          "stage": "supplement",
+          "operation": "supplement",
+          "seconds": 0.3505823840005178
+        },
+        {
+          "stage": "objects",
+          "operation": "objects",
+          "seconds": 0.5569501070003753
+        },
+        {
+          "stage": "object_review",
+          "operation": "object_review",
+          "seconds": 130.77115914499882
+        },
+        {
+          "stage": "geometry_proposals",
+          "operation": "geometry_proposals",
+          "seconds": 9.353741479999371
+        },
+        {
+          "stage": "geometry_review",
+          "operation": "geometry_review",
+          "seconds": 50.31511826799942
+        },
+        {
+          "stage": "alignment",
+          "operation": "alignment",
+          "seconds": 5.93941199999972
+        },
+        {
+          "stage": "registration",
+          "operation": "registration",
+          "seconds": 0.35514367500036315
+        },
+        {
+          "stage": "tracking",
+          "operation": "tracking",
+          "seconds": 0.6428419910007506
+        },
+        {
+          "stage": "events",
+          "operation": "events",
+          "seconds": 0.37162525200074015
+        },
+        {
+          "stage": "event_review",
+          "operation": "event_review",
+          "seconds": 44.59386328999972
+        },
+        {
+          "stage": "recovery_0",
+          "operation": "recovery",
+          "seconds": 6.356917365999834
+        },
+        {
+          "stage": "object_review_0",
+          "operation": "object_review",
+          "seconds": 30.381148939999548
+        },
+        {
+          "stage": "geometry_proposals_0",
+          "operation": "geometry_proposals",
+          "seconds": 0.29480558300019766
+        },
+        {
+          "stage": "geometry_review_0",
+          "operation": "geometry_review",
+          "seconds": 21.07878060300027
+        },
+        {
+          "stage": "alignment_0",
+          "operation": "alignment",
+          "seconds": 3.6114698109995516
+        },
+        {
+          "stage": "tracking_0",
+          "operation": "tracking",
+          "seconds": 0.6439257850015565
+        },
+        {
+          "stage": "events_0",
+          "operation": "events",
+          "seconds": 0.3759420870010217
+        },
+        {
+          "stage": "event_review_0",
+          "operation": "event_review",
+          "seconds": 31.75507186700088
+        },
+        {
+          "stage": "export",
+          "operation": "export",
+          "seconds": 0.5643267199993716
+        },
+        {
+          "stage": "audit",
+          "operation": "audit",
+          "seconds": 0.32615178800006106
+        }
+      ],
+      "geometry_repairs_pending": 0,
+      "recovery_status": [
+        [
+          "RECOVERED",
+          2
+        ]
+      ]
+    },
+    {
+      "pilot": "tiny_roof",
+      "status": "AUDIT_BLOCKED",
+      "seconds": 426.8014824130005,
+      "initial_objects": 19,
+      "final_counts": {
+        "objects": 21,
+        "reviews": 59,
+        "events": 19
+      },
+      "peak_host_rss_kib": 4706184,
+      "stages": [
+        {
+          "stage": "preflight",
+          "operation": "preflight",
+          "seconds": 0.34709238700088463
+        },
+        {
+          "stage": "supplement",
+          "operation": "supplement",
+          "seconds": 0.3483034229993791
+        },
+        {
+          "stage": "objects",
+          "operation": "objects",
+          "seconds": 0.42858510999940336
+        },
+        {
+          "stage": "object_review",
+          "operation": "object_review",
+          "seconds": 77.65727058099947
+        },
+        {
+          "stage": "geometry_proposals",
+          "operation": "geometry_proposals",
+          "seconds": 7.988531557000897
+        },
+        {
+          "stage": "geometry_review",
+          "operation": "geometry_review",
+          "seconds": 38.02918298900113
+        },
+        {
+          "stage": "alignment",
+          "operation": "alignment",
+          "seconds": 4.397773860000598
+        },
+        {
+          "stage": "registration",
+          "operation": "registration",
+          "seconds": 0.3549698709994118
+        },
+        {
+          "stage": "tracking",
+          "operation": "tracking",
+          "seconds": 0.5278011819991661
+        },
+        {
+          "stage": "events",
+          "operation": "events",
+          "seconds": 0.3180386929998349
+        },
+        {
+          "stage": "event_review",
+          "operation": "event_review",
+          "seconds": 92.1130199629988
+        },
+        {
+          "stage": "recovery_0",
+          "operation": "recovery",
+          "seconds": 7.688393448999705
+        },
+        {
+          "stage": "object_review_0",
+          "operation": "object_review",
+          "seconds": 31.45635652099918
+        },
+        {
+          "stage": "geometry_proposals_0",
+          "operation": "geometry_proposals",
+          "seconds": 7.803472816000067
+        },
+        {
+          "stage": "geometry_review_0",
+          "operation": "geometry_review",
+          "seconds": 29.098354784999174
+        },
+        {
+          "stage": "alignment_0",
+          "operation": "alignment",
+          "seconds": 3.598885355000675
+        },
+        {
+          "stage": "tracking_0",
+          "operation": "tracking",
+          "seconds": 0.5468217420002475
+        },
+        {
+          "stage": "events_0",
+          "operation": "events",
+          "seconds": 0.31794950800031074
+        },
+        {
+          "stage": "event_review_0",
+          "operation": "event_review",
+          "seconds": 44.42496908500107
+        },
+        {
+          "stage": "recovery_1",
+          "operation": "recovery",
+          "seconds": 6.729436129000533
+        },
+        {
+          "stage": "object_review_1",
+          "operation": "object_review",
+          "seconds": 21.060104448999482
+        },
+        {
+          "stage": "geometry_proposals_1",
+          "operation": "geometry_proposals",
+          "seconds": 4.864972793000561
+        },
+        {
+          "stage": "geometry_review_1",
+          "operation": "geometry_review",
+          "seconds": 21.13530738100053
+        },
+        {
+          "stage": "alignment_1",
+          "operation": "alignment",
+          "seconds": 2.312010386998736
+        },
+        {
+          "stage": "tracking_1",
+          "operation": "tracking",
+          "seconds": 0.5504157289997238
+        },
+        {
+          "stage": "events_1",
+          "operation": "events",
+          "seconds": 0.3169337880008243
+        },
+        {
+          "stage": "event_review_1",
+          "operation": "event_review",
+          "seconds": 21.57628047000071
+        },
+        {
+          "stage": "export",
+          "operation": "export",
+          "seconds": 0.49703228600083094
+        },
+        {
+          "stage": "audit",
+          "operation": "audit",
+          "seconds": 0.31321612399915466
+        }
+      ],
+      "geometry_repairs_pending": 2,
+      "recovery_status": [
+        [
+          "NO_ADDITIONAL_GEOMETRY",
+          16
+        ],
+        [
+          "RECOVERED",
+          2
+        ]
+      ],
+      "audit_error_tail": "Traceback (most recent call last):\n  File \"/usr/lib/python3.10/runpy.py\", line 196, in _run_module_as_main\n    return _run_code(code, main_globals, None,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/root/urban-production/xian_full_20261202/auto_source_v10/src/urban_monitor/submeter/full_delivery.py\", line 594, in <module>\n    if __name__=='__main__':main()\n  File \"/root/urban-production/xian_full_20261202/auto_source_v10/src/urban_monitor/submeter/full_delivery.py\", line 591, in main\n    else:globals()[a.stage](j)\n  File \"/root/urban-production/xian_full_20261202/auto_source_v10/src/urban_monitor/submeter/full_delivery.py\", line 545, in audit\n    if any(pending.values()) or invalid:raise ValueError('Incomplete governance: '+str(pending))\nValueError: Incomplete governance: {'objects': 0, 'events': 0, 'alignment': 0, 'geometry_repairs': 2}\n"
+    },
+    {
+      "pilot": "supplement",
+      "status": "AUDIT_BLOCKED",
+      "seconds": 232.09369315000367,
+      "initial_objects": 11,
+      "final_counts": {
+        "objects": 11,
+        "reviews": 23,
+        "events": 5
+      },
+      "peak_host_rss_kib": 4705308,
+      "stages": [
+        {
+          "stage": "preflight",
+          "operation": "preflight",
+          "seconds": 0.35115651700107264
+        },
+        {
+          "stage": "supplement",
+          "operation": "supplement",
+          "seconds": 0.3432729010000912
+        },
+        {
+          "stage": "objects",
+          "operation": "objects",
+          "seconds": 0.4257981539994944
+        },
+        {
+          "stage": "object_review",
+          "operation": "object_review",
+          "seconds": 53.32919051800127
+        },
+        {
+          "stage": "geometry_proposals",
+          "operation": "geometry_proposals",
+          "seconds": 8.117383115999473
+        },
+        {
+          "stage": "geometry_review",
+          "operation": "geometry_review",
+          "seconds": 29.68479854600082
+        },
+        {
+          "stage": "alignment",
+          "operation": "alignment",
+          "seconds": 4.008016832000067
+        },
+        {
+          "stage": "registration",
+          "operation": "registration",
+          "seconds": 0.3427752689985937
+        },
+        {
+          "stage": "tracking",
+          "operation": "tracking",
+          "seconds": 0.5399503440003173
+        },
+        {
+          "stage": "events",
+          "operation": "events",
+          "seconds": 0.318863054000758
+        },
+        {
+          "stage": "event_review",
+          "operation": "event_review",
+          "seconds": 44.05942653800048
+        },
+        {
+          "stage": "recovery_0",
+          "operation": "recovery",
+          "seconds": 6.672090850001041
+        },
+        {
+          "stage": "object_review_0",
+          "operation": "object_review",
+          "seconds": 21.092831009000292
+        },
+        {
+          "stage": "geometry_proposals_0",
+          "operation": "geometry_proposals",
+          "seconds": 4.854062313999748
+        },
+        {
+          "stage": "geometry_review_0",
+          "operation": "geometry_review",
+          "seconds": 21.146026291000453
+        },
+        {
+          "stage": "alignment_0",
+          "operation": "alignment",
+          "seconds": 2.287617455000145
+        },
+        {
+          "stage": "tracking_0",
+          "operation": "tracking",
+          "seconds": 0.5366478569994797
+        },
+        {
+          "stage": "events_0",
+          "operation": "events",
+          "seconds": 0.31371863999993366
+        },
+        {
+          "stage": "event_review_0",
+          "operation": "event_review",
+          "seconds": 32.882569612000225
+        },
+        {
+          "stage": "export",
+          "operation": "export",
+          "seconds": 0.48786171699975966
+        },
+        {
+          "stage": "audit",
+          "operation": "audit",
+          "seconds": 0.29963561600015964
+        }
+      ],
+      "geometry_repairs_pending": 1,
+      "recovery_status": [
+        [
+          "NO_ADDITIONAL_GEOMETRY",
+          1
+        ]
+      ],
+      "audit_error_tail": "Traceback (most recent call last):\n  File \"/usr/lib/python3.10/runpy.py\", line 196, in _run_module_as_main\n    return _run_code(code, main_globals, None,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/root/urban-production/xian_full_20261202/auto_source_v10/src/urban_monitor/submeter/full_delivery.py\", line 594, in <module>\n    if __name__=='__main__':main()\n  File \"/root/urban-production/xian_full_20261202/auto_source_v10/src/urban_monitor/submeter/full_delivery.py\", line 591, in main\n    else:globals()[a.stage](j)\n  File \"/root/urban-production/xian_full_20261202/auto_source_v10/src/urban_monitor/submeter/full_delivery.py\", line 545, in audit\n    if any(pending.values()) or invalid:raise ValueError('Incomplete governance: '+str(pending))\nValueError: Incomplete governance: {'objects': 0, 'events': 0, 'alignment': 0, 'geometry_repairs': 1}\n"
+    },
+    {
+      "pilot": "large_roof",
+      "status": "COMPLETE",
+      "seconds": 339.4244068670014,
+      "initial_objects": 53,
+      "final_counts": {
+        "objects": 55,
+        "reviews": 61,
+        "events": 33
+      },
+      "peak_host_rss_kib": 4705516,
+      "stages": [
+        {
+          "stage": "preflight",
+          "operation": "preflight",
+          "seconds": 0.35969398799898045
+        },
+        {
+          "stage": "supplement",
+          "operation": "supplement",
+          "seconds": 0.3627451469983498
+        },
+        {
+          "stage": "objects",
+          "operation": "objects",
+          "seconds": 0.5681929420006782
+        },
+        {
+          "stage": "object_review",
+          "operation": "object_review",
+          "seconds": 130.6619757590015
+        },
+        {
+          "stage": "geometry_proposals",
+          "operation": "geometry_proposals",
+          "seconds": 9.448789124000541
+        },
+        {
+          "stage": "geometry_review",
+          "operation": "geometry_review",
+          "seconds": 50.439822065000044
+        },
+        {
+          "stage": "alignment",
+          "operation": "alignment",
+          "seconds": 6.026773921001222
+        },
+        {
+          "stage": "registration",
+          "operation": "registration",
+          "seconds": 0.36642316700090305
+        },
+        {
+          "stage": "tracking",
+          "operation": "tracking",
+          "seconds": 0.6468638160004048
+        },
+        {
+          "stage": "events",
+          "operation": "events",
+          "seconds": 0.37015614499978255
+        },
+        {
+          "stage": "event_review",
+          "operation": "event_review",
+          "seconds": 44.62462833599966
+        },
+        {
+          "stage": "recovery_0",
+          "operation": "recovery",
+          "seconds": 6.351264537999668
+        },
+        {
+          "stage": "object_review_0",
+          "operation": "object_review",
+          "seconds": 30.364876548999746
+        },
+        {
+          "stage": "geometry_proposals_0",
+          "operation": "geometry_proposals",
+          "seconds": 0.29583197200008726
+        },
+        {
+          "stage": "geometry_review_0",
+          "operation": "geometry_review",
+          "seconds": 21.091809008999917
+        },
+        {
+          "stage": "alignment_0",
+          "operation": "alignment",
+          "seconds": 3.6280871340004524
+        },
+        {
+          "stage": "tracking_0",
+          "operation": "tracking",
+          "seconds": 0.6470033419991523
+        },
+        {
+          "stage": "events_0",
+          "operation": "events",
+          "seconds": 0.37038782200033893
+        },
+        {
+          "stage": "event_review_0",
+          "operation": "event_review",
+          "seconds": 31.909838317998947
+        },
+        {
+          "stage": "export",
+          "operation": "export",
+          "seconds": 0.5644513050010573
+        },
+        {
+          "stage": "audit",
+          "operation": "audit",
+          "seconds": 0.32479246799994144
+        }
+      ],
+      "geometry_repairs_pending": 0,
+      "recovery_status": [
+        [
+          "RECOVERED",
+          2
+        ]
+      ]
+    }
+  ],
+  "total_initial": 221,
+  "total_final": 228,
+  "total_visual_records": 298,
+  "total_seconds": 2023.0629699710043,
+  "independent_accuracy_certified": false,
+  "full_city_completed": false
+}

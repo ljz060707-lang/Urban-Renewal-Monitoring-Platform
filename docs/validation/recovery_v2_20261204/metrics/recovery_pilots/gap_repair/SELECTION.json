@@ -1,0 +1,12 @@
+{
+  "stratum": "gap_repair",
+  "source_uid": null,
+  "source_window": [
+    94464,
+    88320,
+    512,
+    512
+  ],
+  "pixels": 786432,
+  "crop_edges_not_accuracy_gt": true
+}

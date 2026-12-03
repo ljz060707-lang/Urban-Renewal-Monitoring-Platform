@@ -1,0 +1,12 @@
+{
+  "stratum": "tiny_roof",
+  "source_uid": 120032,
+  "source_window": [
+    113334,
+    55130,
+    512,
+    512
+  ],
+  "pixels": 786432,
+  "crop_edges_not_accuracy_gt": true
+}

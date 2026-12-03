@@ -1,0 +1,42 @@
+{
+  "status": "DRY_RUN",
+  "pending": [
+    [
+      "2018",
+      18289
+    ],
+    [
+      "2019",
+      15866
+    ],
+    [
+      "2020",
+      14672
+    ]
+  ],
+  "apply": false,
+  "manifest": "/root/urban-production/xian_full_20261202/outputs/full_delivery_v6/runtime_upgrades/20261203T163409Z_coordinate/MANIFEST.json",
+  "manifest_sha256": "0a09fde1e95259c1e769d26fe388ac37b4165a45a56fca47029146ac4cfd0ec8",
+  "polygonization": [
+    {
+      "epoch": "2018",
+      "objects": 18289,
+      "source_pixels": 1849210,
+      "seconds": 220.62866924599984
+    },
+    {
+      "epoch": "2019",
+      "objects": 15866,
+      "source_pixels": 1739399,
+      "seconds": 217.53813750899917
+    },
+    {
+      "epoch": "2020",
+      "objects": 14672,
+      "source_pixels": 1406077,
+      "seconds": 217.74563316299918
+    }
+  ],
+  "seconds": 657.1074148689995,
+  "peak_rss_kib": 713500
+}

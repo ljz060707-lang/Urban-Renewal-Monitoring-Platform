@@ -1,0 +1,1229 @@
+{
+  "status": "COMPLETE",
+  "results": [
+    {
+      "id": "val_856",
+      "gt": false,
+      "gt_fraction": 0.0,
+      "baseline": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.9,
+        "reason": "The cyan target appears to be a horizontal surface that matches the roof of the yellow candidate. There are no visible vertical elements like walls or windows, indicating it is a roof-only structure. The cyan outline encompasses the entire visible roof area, suggesting a complete coverage.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": true,
+        "facade_remaining": false,
+        "roof_missing": false
+      },
+      "baseline_presence": true,
+      "candidate": {
+        "raw_response": "```json\n{\n  \"actual_surface\": {\n    \"description\": \"The area inside the cyan rectangle appears to be a grassy field with some patches of bare ground. There are trees scattered around the field, and a road runs parallel to it on the right side. The field is bordered by a paved area that could be a parking lot or another type of paved surface.\",\n    \"evidence\": [\n      \"The presence of grass and bare ground indicates an open field.\",\n      \"Trees are visible within the field, suggesting natural vegetation.\",\n      \"A road is present to the right, indicating a man-made structure.\",\n      \"The paved area adjacent to the road suggests a parking lot or similar paved surface.\"\n    ],\n    \"constructed_building_roof_presence\": {\n      \"presence\": \"no\",\n      \"confidence\": 0.9\n    }\n  }\n}\n```",
+        "prediction": null,
+        "prompt": "Inspect only the area inside the cyan rectangle in the right panel. The left panel is the same unannotated image. Describe the actual surface and its surroundings first. Decide whether a visible constructed building roof occupies a substantial part of the target. Do not assume a building from the outline. Roads, fields, vegetation, water and bare ground are not roofs. Return JSON with evidence, presence (yes, no, or uncertain), and confidence (0..1). This is a presence question only; do not assess complete boundaries or temporal changes.",
+        "seconds": 5.951037017002818,
+        "model_manifest_sha256": "aed053603ce506af461d202cf148104b001ed714cf38061bd4b4de9527e76fae",
+        "image_sha256": "e5b155f4e1e810ef5db28c956857da8f18a71d0fe6e7d04b245fc8b056f9aef3"
+      }
+    },
+    {
+      "id": "val_827",
+      "gt": false,
+      "gt_fraction": 0.0,
+      "baseline": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.9,
+        "reason": "The cyan target appears to be a horizontal surface that aligns with the roof of the yellow candidate. There are no visible vertical elements or windows that would suggest it is a facade. The texture and edges are consistent with a roof, and there is no indication of any other structure beneath it.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": true,
+        "facade_remaining": false,
+        "roof_missing": false
+      },
+      "baseline_presence": true,
+      "candidate": {
+        "raw_response": "```json\n{\n  \"evidence\": \"The cyan rectangle highlights an area that appears to be a tree with dense foliage. There is no visible constructed building roof within this area.\",\n  \"presence\": \"no\",\n  \"confidence\": 0.95\n}\n```",
+        "prediction": false,
+        "prompt": "Inspect only the area inside the cyan rectangle in the right panel. The left panel is the same unannotated image. Describe the actual surface and its surroundings first. Decide whether a visible constructed building roof occupies a substantial part of the target. Do not assume a building from the outline. Roads, fields, vegetation, water and bare ground are not roofs. Return JSON with evidence, presence (yes, no, or uncertain), and confidence (0..1). This is a presence question only; do not assess complete boundaries or temporal changes.",
+        "seconds": 2.0746332199996687,
+        "model_manifest_sha256": "aed053603ce506af461d202cf148104b001ed714cf38061bd4b4de9527e76fae",
+        "image_sha256": "50c9a6ec08eb6460f1207c50542c50095181b28060060a9ae967f77c7eaf7cc8"
+      }
+    },
+    {
+      "id": "val_932",
+      "gt": false,
+      "gt_fraction": 0.0,
+      "baseline": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.9,
+        "reason": "The cyan target appears to be a horizontal surface that matches the texture and edges of the yellow candidate's roof. There are no visible vertical elements or windows that would suggest it is a facade.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": true,
+        "facade_remaining": false,
+        "roof_missing": false
+      },
+      "baseline_presence": true,
+      "candidate": {
+        "raw_response": "```json\n{\n  \"actual_surface\": \"The area inside the cyan rectangle appears to be a section of a field with some vegetation. There are no visible roads, fields, water, or bare ground that could be mistaken for a roof. The surface is consistent with natural terrain.\",\n  \"presence\": \"no\",\n  \"confidence\": 0.95\n}\n```",
+        "prediction": false,
+        "prompt": "Inspect only the area inside the cyan rectangle in the right panel. The left panel is the same unannotated image. Describe the actual surface and its surroundings first. Decide whether a visible constructed building roof occupies a substantial part of the target. Do not assume a building from the outline. Roads, fields, vegetation, water and bare ground are not roofs. Return JSON with evidence, presence (yes, no, or uncertain), and confidence (0..1). This is a presence question only; do not assess complete boundaries or temporal changes.",
+        "seconds": 2.7293428630000562,
+        "model_manifest_sha256": "aed053603ce506af461d202cf148104b001ed714cf38061bd4b4de9527e76fae",
+        "image_sha256": "2123015f2c977a5c8ce610f8fce135a1270153596ab8f536b2a735cf31544f9d"
+      }
+    },
+    {
+      "id": "val_450",
+      "gt": false,
+      "gt_fraction": 0.0,
+      "baseline": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.9,
+        "reason": "The cyan target appears to be a horizontal surface that matches the shape and texture of the roof of the yellow candidate. There are no visible vertical elements that would suggest a facade. The edges align with the roof's contour, and there is no indication of additional structures or features that would suggest a facade.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": true,
+        "facade_remaining": false,
+        "roof_missing": false
+      },
+      "baseline_presence": true,
+      "candidate": {
+        "raw_response": "```json\n{\n  \"evidence\": \"The area inside the cyan rectangle shows a structure that appears to be a roof, as it has a flat surface and is elevated above the surrounding ground. There are no visible roads, fields, vegetation, water, or bare ground within this area.\",\n  \"presence\": \"yes\",\n  \"confidence\": 0.9\n}\n```",
+        "prediction": true,
+        "prompt": "Inspect only the area inside the cyan rectangle in the right panel. The left panel is the same unannotated image. Describe the actual surface and its surroundings first. Decide whether a visible constructed building roof occupies a substantial part of the target. Do not assume a building from the outline. Roads, fields, vegetation, water and bare ground are not roofs. Return JSON with evidence, presence (yes, no, or uncertain), and confidence (0..1). This is a presence question only; do not assess complete boundaries or temporal changes.",
+        "seconds": 2.760373929995694,
+        "model_manifest_sha256": "aed053603ce506af461d202cf148104b001ed714cf38061bd4b4de9527e76fae",
+        "image_sha256": "f1a95db57da91916654f63b5cf2f7a08ec20805a7e4201f9612f4e2f0a673285"
+      }
+    },
+    {
+      "id": "val_393",
+      "gt": false,
+      "gt_fraction": 0.0,
+      "baseline": {
+        "candidate_class": "nonbuilding",
+        "roof_coverage": "indeterminate",
+        "confidence": 0.8,
+        "reason": "The cyan outlined area appears to be a patch of grass or vegetation, which does not match the characteristics of a building's roof or facade. There are no visible signs of a roof or facade structure within the outlined area.",
+        "building": false,
+        "geometry": "exclude",
+        "geometry_sufficient": false,
+        "facade_remaining": false,
+        "roof_missing": false
+      },
+      "baseline_presence": false,
+      "candidate": {
+        "raw_response": "```json\n{\n  \"evidence\": \"The cyan rectangle highlights an area on the grassy field with a large rock or boulder in the center. There are no visible roads, fields, vegetation, water, or bare ground that could be mistaken for a roof. The surrounding area consists of grass and a small patch of what appears to be a dirt path.\",\n  \"presence\": \"no\",\n  \"confidence\": 0.95\n}\n```",
+        "prediction": false,
+        "prompt": "Inspect only the area inside the cyan rectangle in the right panel. The left panel is the same unannotated image. Describe the actual surface and its surroundings first. Decide whether a visible constructed building roof occupies a substantial part of the target. Do not assume a building from the outline. Roads, fields, vegetation, water and bare ground are not roofs. Return JSON with evidence, presence (yes, no, or uncertain), and confidence (0..1). This is a presence question only; do not assess complete boundaries or temporal changes.",
+        "seconds": 3.287163625995163,
+        "model_manifest_sha256": "aed053603ce506af461d202cf148104b001ed714cf38061bd4b4de9527e76fae",
+        "image_sha256": "ee82d921378564e0385960373bb30e1f4553c3191cbc03b6f3918d3ab8c18a8a"
+      }
+    },
+    {
+      "id": "val_937",
+      "gt": false,
+      "gt_fraction": 0.0,
+      "baseline": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.9,
+        "reason": "The cyan target appears to be a horizontal surface that matches the roof of the yellow candidate. There are no visible vertical elements or windows that would suggest it is a facade. The texture and edges align with a roof, and there is no indication of vegetation, road, water, or shadow within the cyan outline.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": true,
+        "facade_remaining": false,
+        "roof_missing": false
+      },
+      "baseline_presence": true,
+      "candidate": {
+        "raw_response": "```json\n{\n  \"evidence\": \"The cyan rectangle highlights an area that appears to be a grassy field with some scattered vegetation. There are no visible roads, fields, water, or bare ground within this area. The surrounding area includes a paved road and some parked vehicles.\",\n  \"presence\": \"no\",\n  \"confidence\": 0.95\n}\n```",
+        "prediction": false,
+        "prompt": "Inspect only the area inside the cyan rectangle in the right panel. The left panel is the same unannotated image. Describe the actual surface and its surroundings first. Decide whether a visible constructed building roof occupies a substantial part of the target. Do not assume a building from the outline. Roads, fields, vegetation, water and bare ground are not roofs. Return JSON with evidence, presence (yes, no, or uncertain), and confidence (0..1). This is a presence question only; do not assess complete boundaries or temporal changes.",
+        "seconds": 2.768852629000321,
+        "model_manifest_sha256": "aed053603ce506af461d202cf148104b001ed714cf38061bd4b4de9527e76fae",
+        "image_sha256": "027746af65f192d03b7f3673e0f1a7e9f99759b38db480bca271cb549025d66b"
+      }
+    },
+    {
+      "id": "val_825",
+      "gt": false,
+      "gt_fraction": 0.0,
+      "baseline": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.9,
+        "reason": "The cyan target appears to be a horizontal surface that matches the texture and edges of the yellow candidate's roof. There are no visible vertical elements or windows that would suggest it is a facade.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": true,
+        "facade_remaining": false,
+        "roof_missing": false
+      },
+      "baseline_presence": true,
+      "candidate": {
+        "raw_response": "```json\n{\n  \"evidence\": \"The cyan rectangle highlights an area that appears to be a patch of grass and soil, with some small rocks and debris scattered around. There are no visible roads, fields, water, or bare ground within this area. The surrounding area includes a paved road on one side and what looks like a grassy verge on the other.\",\n  \"presence\": \"no\",\n  \"confidence\": 0.95\n}\n```",
+        "prediction": false,
+        "prompt": "Inspect only the area inside the cyan rectangle in the right panel. The left panel is the same unannotated image. Describe the actual surface and its surroundings first. Decide whether a visible constructed building roof occupies a substantial part of the target. Do not assume a building from the outline. Roads, fields, vegetation, water and bare ground are not roofs. Return JSON with evidence, presence (yes, no, or uncertain), and confidence (0..1). This is a presence question only; do not assess complete boundaries or temporal changes.",
+        "seconds": 3.3335589209964382,
+        "model_manifest_sha256": "aed053603ce506af461d202cf148104b001ed714cf38061bd4b4de9527e76fae",
+        "image_sha256": "2efb808c4f6ea07fc9b7b2d7e06c8317e823582d37e11dc051360834cc7cc239"
+      }
+    },
+    {
+      "id": "val_457",
+      "gt": true,
+      "gt_fraction": 0.512451171875,
+      "baseline": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.9,
+        "reason": "The cyan target within the right panel shows a horizontal surface that appears to be a roof, consistent with the yellow candidate's roof. There are no visible vertical walls or windows, indicating it is a roof-only structure. The coverage is complete as there are no gaps or interruptions in the roof texture.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": true,
+        "facade_remaining": false,
+        "roof_missing": false
+      },
+      "baseline_presence": true,
+      "candidate": {
+        "raw_response": "```json\n{\n  \"evidence\": \"The cyan rectangle highlights an area where there is a visible constructed building roof. The roof is dark gray and appears to be sloped, which is typical for residential buildings.\",\n  \"presence\": \"yes\",\n  \"confidence\": 0.95\n}\n```",
+        "prediction": true,
+        "prompt": "Inspect only the area inside the cyan rectangle in the right panel. The left panel is the same unannotated image. Describe the actual surface and its surroundings first. Decide whether a visible constructed building roof occupies a substantial part of the target. Do not assume a building from the outline. Roads, fields, vegetation, water and bare ground are not roofs. Return JSON with evidence, presence (yes, no, or uncertain), and confidence (0..1). This is a presence question only; do not assess complete boundaries or temporal changes.",
+        "seconds": 2.3201371639952413,
+        "model_manifest_sha256": "aed053603ce506af461d202cf148104b001ed714cf38061bd4b4de9527e76fae",
+        "image_sha256": "86710cbf6026e6b1f61c6badef1a667187064ef8867a9e69eae837bf29bbd35a"
+      }
+    },
+    {
+      "id": "val_28",
+      "gt": false,
+      "gt_fraction": 0.0,
+      "baseline": {
+        "candidate_class": "nonbuilding",
+        "roof_coverage": "indeterminate",
+        "confidence": 0.7,
+        "reason": "The cyan target area appears to be a grassy field with some scattered objects that do not resemble a building structure. There are no clear indications of a roof or vertical facade within the cyan outline. The texture and edges suggest vegetation rather than any architectural feature.",
+        "building": false,
+        "geometry": "exclude",
+        "geometry_sufficient": false,
+        "facade_remaining": false,
+        "roof_missing": false
+      },
+      "baseline_presence": false,
+      "candidate": {
+        "raw_response": "```json\n{\n  \"evidence\": \"The cyan rectangle highlights an area where there appears to be a cluster of objects that resemble animals grazing on grass. There is no visible constructed building roof within this area.\",\n  \"presence\": \"no\",\n  \"confidence\": 0.95\n}\n```",
+        "prediction": false,
+        "prompt": "Inspect only the area inside the cyan rectangle in the right panel. The left panel is the same unannotated image. Describe the actual surface and its surroundings first. Decide whether a visible constructed building roof occupies a substantial part of the target. Do not assume a building from the outline. Roads, fields, vegetation, water and bare ground are not roofs. Return JSON with evidence, presence (yes, no, or uncertain), and confidence (0..1). This is a presence question only; do not assess complete boundaries or temporal changes.",
+        "seconds": 2.2887494859969593,
+        "model_manifest_sha256": "aed053603ce506af461d202cf148104b001ed714cf38061bd4b4de9527e76fae",
+        "image_sha256": "b99d5011947a7c5cb548df5eb1c35605d7dd770457f264841f006fac21978a77"
+      }
+    },
+    {
+      "id": "val_945",
+      "gt": false,
+      "gt_fraction": 0.0,
+      "baseline": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.9,
+        "reason": "The cyan target appears to be a horizontal surface that matches the texture and edges of the yellow candidate's roof. There are no visible vertical elements or windows that would suggest it is a facade. The cyan area covers the entire visible roof of the yellow candidate.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": true,
+        "facade_remaining": false,
+        "roof_missing": false
+      },
+      "baseline_presence": true,
+      "candidate": {
+        "raw_response": "```json\n{\n  \"evidence\": \"The area inside the cyan rectangle shows a patch of bare ground with some scattered vegetation. There are no visible roads, fields, or water bodies in this section. The surrounding area appears to be an open space with no significant structures.\",\n  \"presence\": \"no\",\n  \"confidence\": 0.95\n}\n```",
+        "prediction": false,
+        "prompt": "Inspect only the area inside the cyan rectangle in the right panel. The left panel is the same unannotated image. Describe the actual surface and its surroundings first. Decide whether a visible constructed building roof occupies a substantial part of the target. Do not assume a building from the outline. Roads, fields, vegetation, water and bare ground are not roofs. Return JSON with evidence, presence (yes, no, or uncertain), and confidence (0..1). This is a presence question only; do not assess complete boundaries or temporal changes.",
+        "seconds": 2.71303939599602,
+        "model_manifest_sha256": "aed053603ce506af461d202cf148104b001ed714cf38061bd4b4de9527e76fae",
+        "image_sha256": "7c638e549497b171673a77cbaf66260ddc3e7a06b197fd84586d59b80df9f13f"
+      }
+    },
+    {
+      "id": "val_531",
+      "gt": true,
+      "gt_fraction": 0.57373046875,
+      "baseline": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.9,
+        "reason": "The cyan target outlines a horizontal building roof with clear edges and no visible vertical walls or other features that would suggest a facade. The texture appears consistent with a roof, and there is no indication of vegetation, road, water, or shadow within the outlined area.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": true,
+        "facade_remaining": false,
+        "roof_missing": false
+      },
+      "baseline_presence": true,
+      "candidate": {
+        "raw_response": "```json\n{\n  \"evidence\": \"The cyan rectangle highlights an area that appears to be a roof based on its shape and texture, which is consistent with the appearance of a building roof.\",\n  \"presence\": \"yes\",\n  \"confidence\": 0.9\n}\n```",
+        "prediction": true,
+        "prompt": "Inspect only the area inside the cyan rectangle in the right panel. The left panel is the same unannotated image. Describe the actual surface and its surroundings first. Decide whether a visible constructed building roof occupies a substantial part of the target. Do not assume a building from the outline. Roads, fields, vegetation, water and bare ground are not roofs. Return JSON with evidence, presence (yes, no, or uncertain), and confidence (0..1). This is a presence question only; do not assess complete boundaries or temporal changes.",
+        "seconds": 2.1614225110024563,
+        "model_manifest_sha256": "aed053603ce506af461d202cf148104b001ed714cf38061bd4b4de9527e76fae",
+        "image_sha256": "dba9bddc83ca9ed208ff6fe476c5f154a2108ed01b69384a12fd0ce1b0e4dc4d"
+      }
+    },
+    {
+      "id": "val_236",
+      "gt": false,
+      "gt_fraction": 0.0,
+      "baseline": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.9,
+        "reason": "The cyan target appears to be a horizontal surface that matches the shape and texture of the roof of the yellow candidate. There are no visible vertical elements or windows that would suggest it is a facade. The cyan area covers the entire visible roof of the yellow candidate.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": true,
+        "facade_remaining": false,
+        "roof_missing": false
+      },
+      "baseline_presence": true,
+      "candidate": {
+        "raw_response": "```json\n{\n  \"actual_surface\": \"The area inside the cyan rectangle appears to be a grassy field with some patches of bare ground and vegetation. There are no visible roads, fields, water bodies, or other structures that could be mistaken for a roof.\",\n  \"presence\": \"no\",\n  \"confidence\": 0.95\n}\n```",
+        "prediction": false,
+        "prompt": "Inspect only the area inside the cyan rectangle in the right panel. The left panel is the same unannotated image. Describe the actual surface and its surroundings first. Decide whether a visible constructed building roof occupies a substantial part of the target. Do not assume a building from the outline. Roads, fields, vegetation, water and bare ground are not roofs. Return JSON with evidence, presence (yes, no, or uncertain), and confidence (0..1). This is a presence question only; do not assess complete boundaries or temporal changes.",
+        "seconds": 2.648474550995161,
+        "model_manifest_sha256": "aed053603ce506af461d202cf148104b001ed714cf38061bd4b4de9527e76fae",
+        "image_sha256": "bfad80750a08f8599168a3b167c815928755198186ab1f62b85fa23ab98f936d"
+      }
+    },
+    {
+      "id": "val_431",
+      "gt": false,
+      "gt_fraction": 0.0,
+      "baseline": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.9,
+        "reason": "The cyan target appears to be a horizontal surface that aligns with the yellow candidate's roof, indicating it is likely part of the roof structure. There are no visible vertical elements or windows that would suggest it is a facade. The texture and edges are consistent with a roof, and there is no indication of any other building features.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": true,
+        "facade_remaining": false,
+        "roof_missing": false
+      },
+      "baseline_presence": true,
+      "candidate": {
+        "raw_response": "```json\n{\n  \"actual_surface\": {\n    \"description\": \"The area inside the cyan rectangle appears to be a grassy field with some trees scattered around. There are no visible roads, fields, water, or bare ground within this area. The vegetation suggests an open space, possibly a park or a rural area.\"\n  },\n  \"constructed_building_roof_presence\": {\n    \"evidence\": \"There are no visible structures or outlines that resemble a roof in the area inside the cyan rectangle.\",\n    \"presence\": \"no\",\n    \"confidence\": 0.95\n  }\n}\n```",
+        "prediction": null,
+        "prompt": "Inspect only the area inside the cyan rectangle in the right panel. The left panel is the same unannotated image. Describe the actual surface and its surroundings first. Decide whether a visible constructed building roof occupies a substantial part of the target. Do not assume a building from the outline. Roads, fields, vegetation, water and bare ground are not roofs. Return JSON with evidence, presence (yes, no, or uncertain), and confidence (0..1). This is a presence question only; do not assess complete boundaries or temporal changes.",
+        "seconds": 4.282145188997674,
+        "model_manifest_sha256": "aed053603ce506af461d202cf148104b001ed714cf38061bd4b4de9527e76fae",
+        "image_sha256": "a37aed084884d8f99de68ca3b5546ec68042cd6bc8b24541650a88eed22dde6c"
+      }
+    },
+    {
+      "id": "val_129",
+      "gt": false,
+      "gt_fraction": 0.0,
+      "baseline": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.9,
+        "reason": "The cyan target appears to be a horizontal surface that matches the texture and edges of the yellow candidate's roof. There are no visible signs of a vertical facade or other features that would suggest it is not a roof.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": true,
+        "facade_remaining": false,
+        "roof_missing": false
+      },
+      "baseline_presence": true,
+      "candidate": {
+        "raw_response": "```json\n{\n  \"evidence\": \"The area inside the cyan rectangle appears to be a textured surface that resembles a roof due to its flat appearance and the lack of visible features like roads, fields, vegetation, or water. The texture suggests it could be a constructed material commonly used for roofing.\",\n  \"presence\": \"yes\",\n  \"confidence\": 0.8\n}\n```",
+        "prediction": true,
+        "prompt": "Inspect only the area inside the cyan rectangle in the right panel. The left panel is the same unannotated image. Describe the actual surface and its surroundings first. Decide whether a visible constructed building roof occupies a substantial part of the target. Do not assume a building from the outline. Roads, fields, vegetation, water and bare ground are not roofs. Return JSON with evidence, presence (yes, no, or uncertain), and confidence (0..1). This is a presence question only; do not assess complete boundaries or temporal changes.",
+        "seconds": 2.8406395589991007,
+        "model_manifest_sha256": "aed053603ce506af461d202cf148104b001ed714cf38061bd4b4de9527e76fae",
+        "image_sha256": "1c53a5646354d2540877801e0a2037a22045793efaa503d3ec39af815c4a7376"
+      }
+    },
+    {
+      "id": "val_30",
+      "gt": false,
+      "gt_fraction": 0.0,
+      "baseline": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.9,
+        "reason": "The cyan target appears to be a horizontal surface that aligns with the yellow candidate's roof, suggesting it is part of the same structure. The texture within the cyan outline is consistent with a roof, showing a flat surface with some vegetation growth, which is common for roof surfaces. There are no visible signs of vertical walls or other structures that would suggest a facade. The cyan target encompasses the entire visible roof area of the yellow candidate.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": true,
+        "facade_remaining": false,
+        "roof_missing": false
+      },
+      "baseline_presence": true,
+      "candidate": {
+        "raw_response": "```json\n{\n  \"actual_surface\": \"The area inside the cyan rectangle appears to be a field with some scattered vegetation. There are no roads, water bodies, or bare ground visible within this area.\",\n  \"constructed_building_roof\": \"no\",\n  \"confidence\": 0.95\n}\n```",
+        "prediction": null,
+        "prompt": "Inspect only the area inside the cyan rectangle in the right panel. The left panel is the same unannotated image. Describe the actual surface and its surroundings first. Decide whether a visible constructed building roof occupies a substantial part of the target. Do not assume a building from the outline. Roads, fields, vegetation, water and bare ground are not roofs. Return JSON with evidence, presence (yes, no, or uncertain), and confidence (0..1). This is a presence question only; do not assess complete boundaries or temporal changes.",
+        "seconds": 2.349684310000157,
+        "model_manifest_sha256": "aed053603ce506af461d202cf148104b001ed714cf38061bd4b4de9527e76fae",
+        "image_sha256": "a6ce3c6e52260526ef6e7bc230be92882477296685f176bbdd0453c946ca2fab"
+      }
+    },
+    {
+      "id": "val_288",
+      "gt": false,
+      "gt_fraction": 0.0,
+      "baseline": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.9,
+        "reason": "The cyan target appears to be a horizontal surface that aligns with the roof of the yellow candidate. There are no visible vertical elements or windows that would suggest it is a facade. The texture and edges are consistent with a roof, and there is no indication of vegetation, road, water, or shadow.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": true,
+        "facade_remaining": false,
+        "roof_missing": false
+      },
+      "baseline_presence": true,
+      "candidate": {
+        "raw_response": "```json\n{\n  \"evidence\": \"The area inside the cyan rectangle shows a patch of vegetation and some parked cars. There are no visible roads, fields, water, or bare ground within this area.\",\n  \"presence\": \"no\",\n  \"confidence\": 0.95\n}\n```",
+        "prediction": false,
+        "prompt": "Inspect only the area inside the cyan rectangle in the right panel. The left panel is the same unannotated image. Describe the actual surface and its surroundings first. Decide whether a visible constructed building roof occupies a substantial part of the target. Do not assume a building from the outline. Roads, fields, vegetation, water and bare ground are not roofs. Return JSON with evidence, presence (yes, no, or uncertain), and confidence (0..1). This is a presence question only; do not assess complete boundaries or temporal changes.",
+        "seconds": 2.282339867000701,
+        "model_manifest_sha256": "aed053603ce506af461d202cf148104b001ed714cf38061bd4b4de9527e76fae",
+        "image_sha256": "4805b65fe6d3a20ba0d0d09dbfc7f5ae552b89cc1a3efb0b2221ea2e53c78563"
+      }
+    },
+    {
+      "id": "val_371",
+      "gt": false,
+      "gt_fraction": 0.0,
+      "baseline": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.9,
+        "reason": "The cyan target appears to be a horizontal surface consistent with a roof. There are no visible vertical elements that would suggest a facade. The texture within the cyan outline is uniform and lacks any features indicative of a wall or window frames.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": true,
+        "facade_remaining": false,
+        "roof_missing": false
+      },
+      "baseline_presence": true,
+      "candidate": {
+        "raw_response": "```json\n{\n  \"actual_surface\": \"Vegetation\",\n  \"surroundings\": \"Vegetation\",\n  \"constructed_building_roof_presence\": \"no\",\n  \"confidence\": 0.95\n}\n```",
+        "prediction": null,
+        "prompt": "Inspect only the area inside the cyan rectangle in the right panel. The left panel is the same unannotated image. Describe the actual surface and its surroundings first. Decide whether a visible constructed building roof occupies a substantial part of the target. Do not assume a building from the outline. Roads, fields, vegetation, water and bare ground are not roofs. Return JSON with evidence, presence (yes, no, or uncertain), and confidence (0..1). This is a presence question only; do not assess complete boundaries or temporal changes.",
+        "seconds": 1.8226140319966362,
+        "model_manifest_sha256": "aed053603ce506af461d202cf148104b001ed714cf38061bd4b4de9527e76fae",
+        "image_sha256": "3ab9dbc11e4b3179c86dfb1632d79fbb56323037380ed8da8c9e05c3bb41beef"
+      }
+    },
+    {
+      "id": "val_813",
+      "gt": true,
+      "gt_fraction": 0.533203125,
+      "baseline": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.9,
+        "reason": "The cyan target in the right panel shows a horizontal building roof with clear edges and no visible vertical walls or other features that would suggest it is part of a facade. The roof appears to be continuous and covers the entire visible area of the yellow candidate's roof.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": true,
+        "facade_remaining": false,
+        "roof_missing": false
+      },
+      "baseline_presence": true,
+      "candidate": {
+        "raw_response": "```json\n{\n  \"evidence\": \"The cyan rectangle highlights an area where there is a visible constructed building roof. The roof is dark gray and appears to be made of metal or a similar material. Surrounding the roof are roads, fields, and vegetation.\",\n  \"presence\": \"yes\",\n  \"confidence\": 0.95\n}\n```",
+        "prediction": true,
+        "prompt": "Inspect only the area inside the cyan rectangle in the right panel. The left panel is the same unannotated image. Describe the actual surface and its surroundings first. Decide whether a visible constructed building roof occupies a substantial part of the target. Do not assume a building from the outline. Roads, fields, vegetation, water and bare ground are not roofs. Return JSON with evidence, presence (yes, no, or uncertain), and confidence (0..1). This is a presence question only; do not assess complete boundaries or temporal changes.",
+        "seconds": 2.6354090930035454,
+        "model_manifest_sha256": "aed053603ce506af461d202cf148104b001ed714cf38061bd4b4de9527e76fae",
+        "image_sha256": "b2788f866c45a643fc0b773a9f35be9994f82bb218e2e0e67cb0a481ba89af03"
+      }
+    },
+    {
+      "id": "val_571",
+      "gt": false,
+      "gt_fraction": 0.0,
+      "baseline": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.9,
+        "reason": "The cyan target appears to be a horizontal surface that aligns with the roof of the yellow candidate. There are no visible vertical elements or windows that would suggest it is a facade. The texture and edges are consistent with a roof, and there is no indication of vegetation, road, water, or shadow that would suggest it is not a roof.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": true,
+        "facade_remaining": false,
+        "roof_missing": false
+      },
+      "baseline_presence": true,
+      "candidate": {
+        "raw_response": "```json\n{\n  \"evidence\": \"The area inside the cyan rectangle shows a patch of bare ground with some vegetation around it. There are no roads, fields, or water visible in this section.\",\n  \"presence\": \"no\",\n  \"confidence\": 0.95\n}\n```",
+        "prediction": false,
+        "prompt": "Inspect only the area inside the cyan rectangle in the right panel. The left panel is the same unannotated image. Describe the actual surface and its surroundings first. Decide whether a visible constructed building roof occupies a substantial part of the target. Do not assume a building from the outline. Roads, fields, vegetation, water and bare ground are not roofs. Return JSON with evidence, presence (yes, no, or uncertain), and confidence (0..1). This is a presence question only; do not assess complete boundaries or temporal changes.",
+        "seconds": 2.246735651002382,
+        "model_manifest_sha256": "aed053603ce506af461d202cf148104b001ed714cf38061bd4b4de9527e76fae",
+        "image_sha256": "8a7ce74a7ded92951248a8a418fdd1a759e1f0d459b7171302e8e4435bdafc07"
+      }
+    },
+    {
+      "id": "val_205",
+      "gt": false,
+      "gt_fraction": 0.0,
+      "baseline": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.9,
+        "reason": "The cyan target appears to be a horizontal surface that aligns with the roof of the yellow candidate. There are no visible vertical elements or windows that would suggest it is a facade. The texture and edges are consistent with a roof, and there is no indication of vegetation, road, water, or shadow within the cyan outline.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": true,
+        "facade_remaining": false,
+        "roof_missing": false
+      },
+      "baseline_presence": true,
+      "candidate": {
+        "raw_response": "```json\n{\n  \"evidence\": \"The cyan rectangle highlights an area on the road where there appears to be a dark, flat surface that could potentially be a roof. However, the surrounding context suggests this is not a roof but rather a section of the road surface itself.\",\n  \"presence\": \"no\",\n  \"confidence\": 0.8\n}\n```",
+        "prediction": false,
+        "prompt": "Inspect only the area inside the cyan rectangle in the right panel. The left panel is the same unannotated image. Describe the actual surface and its surroundings first. Decide whether a visible constructed building roof occupies a substantial part of the target. Do not assume a building from the outline. Roads, fields, vegetation, water and bare ground are not roofs. Return JSON with evidence, presence (yes, no, or uncertain), and confidence (0..1). This is a presence question only; do not assess complete boundaries or temporal changes.",
+        "seconds": 2.7006748389976565,
+        "model_manifest_sha256": "aed053603ce506af461d202cf148104b001ed714cf38061bd4b4de9527e76fae",
+        "image_sha256": "d2906b376f23d7606a8252a3720d5fa9b2ef708f6eb2d2c4f271668db2004523"
+      }
+    },
+    {
+      "id": "val_290",
+      "gt": false,
+      "gt_fraction": 0.0,
+      "baseline": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.9,
+        "reason": "The cyan target appears to be a horizontal surface that matches the texture and edges of the yellow candidate's roof. There are no visible vertical elements or windows that would suggest it is a facade.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": true,
+        "facade_remaining": false,
+        "roof_missing": false
+      },
+      "baseline_presence": true,
+      "candidate": {
+        "raw_response": "```json\n{\n  \"actual_surface\": \"The area inside the cyan rectangle appears to be a field with vegetation. There are no roads, water bodies, or bare ground visible within this area.\",\n  \"constructed_building_roof_presence\": \"no\",\n  \"confidence\": 0.95\n}\n```",
+        "prediction": null,
+        "prompt": "Inspect only the area inside the cyan rectangle in the right panel. The left panel is the same unannotated image. Describe the actual surface and its surroundings first. Decide whether a visible constructed building roof occupies a substantial part of the target. Do not assume a building from the outline. Roads, fields, vegetation, water and bare ground are not roofs. Return JSON with evidence, presence (yes, no, or uncertain), and confidence (0..1). This is a presence question only; do not assess complete boundaries or temporal changes.",
+        "seconds": 2.3128199170023436,
+        "model_manifest_sha256": "aed053603ce506af461d202cf148104b001ed714cf38061bd4b4de9527e76fae",
+        "image_sha256": "d316e428c4bcb8da4e51bfbd5adbfeb709f691cde6100620624664cab0904b45"
+      }
+    },
+    {
+      "id": "val_717",
+      "gt": false,
+      "gt_fraction": 0.0,
+      "baseline": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.9,
+        "reason": "The cyan target outline encompasses a horizontal surface that appears to be a roof, consistent with the yellow candidate's position. There are no visible vertical elements or windows that would suggest it is a facade. The texture within the cyan outline is flat and uniform, typical of a roof. The edges are clear and distinct from the surrounding ground, indicating a complete roof coverage.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": true,
+        "facade_remaining": false,
+        "roof_missing": false
+      },
+      "baseline_presence": true,
+      "candidate": {
+        "raw_response": "```json\n{\n  \"evidence\": \"The area inside the cyan rectangle shows a flat, horizontal surface that appears to be a roof. There are no visible roads, fields, vegetation, water, or bare ground within this area.\",\n  \"presence\": \"yes\",\n  \"confidence\": 0.95\n}\n```",
+        "prediction": true,
+        "prompt": "Inspect only the area inside the cyan rectangle in the right panel. The left panel is the same unannotated image. Describe the actual surface and its surroundings first. Decide whether a visible constructed building roof occupies a substantial part of the target. Do not assume a building from the outline. Roads, fields, vegetation, water and bare ground are not roofs. Return JSON with evidence, presence (yes, no, or uncertain), and confidence (0..1). This is a presence question only; do not assess complete boundaries or temporal changes.",
+        "seconds": 2.4426139409988536,
+        "model_manifest_sha256": "aed053603ce506af461d202cf148104b001ed714cf38061bd4b4de9527e76fae",
+        "image_sha256": "e6c45346f17919695b39f39c06595843b47e74f1d90c7760524a99e71851599f"
+      }
+    },
+    {
+      "id": "val_998",
+      "gt": false,
+      "gt_fraction": 0.0,
+      "baseline": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.9,
+        "reason": "The cyan target appears to be a horizontal surface that matches the texture and edges of the yellow candidate's roof. There are no visible vertical elements or windows that would suggest it is a facade. The cyan area covers the entire visible roof of the yellow candidate.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": true,
+        "facade_remaining": false,
+        "roof_missing": false
+      },
+      "baseline_presence": true,
+      "candidate": {
+        "raw_response": "```json\n{\n  \"actual_surface\": \"The area inside the cyan rectangle appears to be a section of a road with some vegetation on either side.\",\n  \"surroundings\": \"The road is bordered by green vegetation, which could be grass or crops, and there is no visible water body or other structures nearby.\",\n  \"constructed_building_roof_presence\": \"no\",\n  \"confidence\": 0.95\n}\n```",
+        "prediction": null,
+        "prompt": "Inspect only the area inside the cyan rectangle in the right panel. The left panel is the same unannotated image. Describe the actual surface and its surroundings first. Decide whether a visible constructed building roof occupies a substantial part of the target. Do not assume a building from the outline. Roads, fields, vegetation, water and bare ground are not roofs. Return JSON with evidence, presence (yes, no, or uncertain), and confidence (0..1). This is a presence question only; do not assess complete boundaries or temporal changes.",
+        "seconds": 3.1220384480038774,
+        "model_manifest_sha256": "aed053603ce506af461d202cf148104b001ed714cf38061bd4b4de9527e76fae",
+        "image_sha256": "0a3d1ec78b04d048ac7005c4482603c6c9300680feb6a368c3d93ce3c922c964"
+      }
+    },
+    {
+      "id": "val_734",
+      "gt": false,
+      "gt_fraction": 0.0,
+      "baseline": {
+        "candidate_class": "nonbuilding",
+        "roof_coverage": "indeterminate",
+        "confidence": 0.8,
+        "reason": "The cyan outlined area appears to be vegetation, which is not a building structure. There are no clear indications of a roof or facade within this area.",
+        "building": false,
+        "geometry": "exclude",
+        "geometry_sufficient": false,
+        "facade_remaining": false,
+        "roof_missing": false
+      },
+      "baseline_presence": false,
+      "candidate": {
+        "raw_response": "```json\n{\n  \"actual_surface\": {\n    \"description\": \"The area inside the cyan rectangle appears to be a patch of grassy land with some patches of bare soil and small rocks. There are no roads, fields, water, or other surfaces that could be mistaken for a roof. The surrounding area includes a road on the left side and a dirt path on the right side.\"\n  },\n  \"constructed_building_roof_presence\": {\n    \"evidence\": \"There is no visible structure or roof-like feature within the cyan rectangle.\",\n    \"presence\": \"no\",\n    \"confidence\": 0.95\n  }\n}\n```",
+        "prediction": null,
+        "prompt": "Inspect only the area inside the cyan rectangle in the right panel. The left panel is the same unannotated image. Describe the actual surface and its surroundings first. Decide whether a visible constructed building roof occupies a substantial part of the target. Do not assume a building from the outline. Roads, fields, vegetation, water and bare ground are not roofs. Return JSON with evidence, presence (yes, no, or uncertain), and confidence (0..1). This is a presence question only; do not assess complete boundaries or temporal changes.",
+        "seconds": 4.525384843997017,
+        "model_manifest_sha256": "aed053603ce506af461d202cf148104b001ed714cf38061bd4b4de9527e76fae",
+        "image_sha256": "580e5394126462a37f8bde0fa445a652d8c81c3067f2573c32a06d04b517d07b"
+      }
+    },
+    {
+      "id": "val_277",
+      "gt": false,
+      "gt_fraction": 0.0,
+      "baseline": {
+        "candidate_class": "nonbuilding",
+        "roof_coverage": "indeterminate",
+        "confidence": 0.7,
+        "reason": "The cyan target area appears to be a grassy field with no clear indication of a building structure. There are no visible signs of a roof or facade within the cyan outline. The texture is consistent with vegetation, and there are no distinct edges that suggest the presence of a building.",
+        "building": false,
+        "geometry": "exclude",
+        "geometry_sufficient": false,
+        "facade_remaining": false,
+        "roof_missing": false
+      },
+      "baseline_presence": false,
+      "candidate": {
+        "raw_response": "```json\n{\n  \"actual_surface\": \"The area inside the cyan rectangle appears to be a grassy field with some patches of bare ground and scattered vegetation. There are no visible roads, water bodies, or other structures that could be mistaken for a roof.\",\n  \"constructed_building_roof_presence\": \"no\",\n  \"confidence\": 0.95\n}\n```",
+        "prediction": null,
+        "prompt": "Inspect only the area inside the cyan rectangle in the right panel. The left panel is the same unannotated image. Describe the actual surface and its surroundings first. Decide whether a visible constructed building roof occupies a substantial part of the target. Do not assume a building from the outline. Roads, fields, vegetation, water and bare ground are not roofs. Return JSON with evidence, presence (yes, no, or uncertain), and confidence (0..1). This is a presence question only; do not assess complete boundaries or temporal changes.",
+        "seconds": 2.73484100800124,
+        "model_manifest_sha256": "aed053603ce506af461d202cf148104b001ed714cf38061bd4b4de9527e76fae",
+        "image_sha256": "21bbaae6eaa3abcf17d995515a14660d564bcd7ed67d6dd328232315ee735fd8"
+      }
+    },
+    {
+      "id": "val_165",
+      "gt": false,
+      "gt_fraction": 0.0,
+      "baseline": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.9,
+        "reason": "The cyan target appears to be a horizontal surface that aligns with the roof of the yellow candidate. There are no visible vertical elements or windows that would suggest it is a facade. The texture and edges are consistent with a roof, and there is no indication of vegetation, road, water, or shadow that would suggest otherwise.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": true,
+        "facade_remaining": false,
+        "roof_missing": false
+      },
+      "baseline_presence": true,
+      "candidate": {
+        "raw_response": "```json\n{\n  \"evidence\": \"The area inside the cyan rectangle shows a clear view of a road with lane markings. There is no visible constructed building roof occupying a substantial part of the target. The surrounding area includes grassy fields and some vegetation.\",\n  \"presence\": \"no\",\n  \"confidence\": 0.95\n}\n```",
+        "prediction": false,
+        "prompt": "Inspect only the area inside the cyan rectangle in the right panel. The left panel is the same unannotated image. Describe the actual surface and its surroundings first. Decide whether a visible constructed building roof occupies a substantial part of the target. Do not assume a building from the outline. Roads, fields, vegetation, water and bare ground are not roofs. Return JSON with evidence, presence (yes, no, or uncertain), and confidence (0..1). This is a presence question only; do not assess complete boundaries or temporal changes.",
+        "seconds": 2.606914941003197,
+        "model_manifest_sha256": "aed053603ce506af461d202cf148104b001ed714cf38061bd4b4de9527e76fae",
+        "image_sha256": "1af55a1010aad430ba1126f0194de81909150f7718edc6414863cf4881e21f9c"
+      }
+    },
+    {
+      "id": "val_850",
+      "gt": true,
+      "gt_fraction": 0.540283203125,
+      "baseline": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.9,
+        "reason": "The cyan target shows a clear horizontal surface that appears to be a roof, with no visible vertical elements like walls or windows. The texture is consistent with a roof material, and there are no indications of other building features within the outlined area.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": true,
+        "facade_remaining": false,
+        "roof_missing": false
+      },
+      "baseline_presence": true,
+      "candidate": {
+        "raw_response": "```json\n{\n  \"evidence\": {\n    \"area\": \"The cyan rectangle highlights a section of the image where there appears to be a roof structure.\",\n    \"surroundings\": \"The surrounding area includes a road and some vegetation.\"\n  },\n  \"presence\": \"yes\",\n  \"confidence\": 0.9\n}\n```",
+        "prediction": true,
+        "prompt": "Inspect only the area inside the cyan rectangle in the right panel. The left panel is the same unannotated image. Describe the actual surface and its surroundings first. Decide whether a visible constructed building roof occupies a substantial part of the target. Do not assume a building from the outline. Roads, fields, vegetation, water and bare ground are not roofs. Return JSON with evidence, presence (yes, no, or uncertain), and confidence (0..1). This is a presence question only; do not assess complete boundaries or temporal changes.",
+        "seconds": 2.5414282950005145,
+        "model_manifest_sha256": "aed053603ce506af461d202cf148104b001ed714cf38061bd4b4de9527e76fae",
+        "image_sha256": "2e3de75e2292ca1eaccf4d72c1d1e3a89a412b4d8e7b97491791d12fdb5662f1"
+      }
+    },
+    {
+      "id": "val_550",
+      "gt": false,
+      "gt_fraction": 0.0,
+      "baseline": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.9,
+        "reason": "The cyan target appears to be a horizontal building roof with clear edges and no visible vertical elements such as walls or windows. The texture suggests a smooth surface typical of a roof, and there is no indication of a facade or other building features within the outlined area.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": true,
+        "facade_remaining": false,
+        "roof_missing": false
+      },
+      "baseline_presence": true,
+      "candidate": {
+        "raw_response": "```json\n{\n  \"evidence\": \"The cyan rectangle highlights an area where there appears to be a structure with a sloped surface that resembles a roof. The surrounding area includes trees and a road.\",\n  \"presence\": \"uncertain\",\n  \"confidence\": 0.5\n}\n```",
+        "prediction": null,
+        "prompt": "Inspect only the area inside the cyan rectangle in the right panel. The left panel is the same unannotated image. Describe the actual surface and its surroundings first. Decide whether a visible constructed building roof occupies a substantial part of the target. Do not assume a building from the outline. Roads, fields, vegetation, water and bare ground are not roofs. Return JSON with evidence, presence (yes, no, or uncertain), and confidence (0..1). This is a presence question only; do not assess complete boundaries or temporal changes.",
+        "seconds": 2.2490160440065665,
+        "model_manifest_sha256": "aed053603ce506af461d202cf148104b001ed714cf38061bd4b4de9527e76fae",
+        "image_sha256": "5c133f652588626cb13a7c196a92cdf263ff3ed4aa61c758bc63bedceb4f14b8"
+      }
+    },
+    {
+      "id": "val_732",
+      "gt": true,
+      "gt_fraction": 1.0,
+      "baseline": {
+        "candidate_class": "roof_and_facade",
+        "roof_coverage": "complete",
+        "confidence": 0.8,
+        "reason": "The cyan target includes both horizontal and vertical elements that suggest a combination of a roof and a facade. The horizontal lines appear to be part of a roof structure, while the vertical lines resemble a wall with windows, indicating a facade. The cyan outline encompasses the entire visible roof area of the yellow candidate.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": false,
+        "facade_remaining": true,
+        "roof_missing": false
+      },
+      "baseline_presence": true,
+      "candidate": {
+        "raw_response": "```json\n{\n  \"evidence\": \"The area inside the cyan rectangle shows a section of a building facade with horizontal lines that appear to be windowsills or structural elements. There is a dark area at the bottom which could be a shadow or a different material, but it does not resemble roads, fields, vegetation, water, or bare ground.\",\n  \"presence\": \"yes\",\n  \"confidence\": 0.9\n}\n```",
+        "prediction": true,
+        "prompt": "Inspect only the area inside the cyan rectangle in the right panel. The left panel is the same unannotated image. Describe the actual surface and its surroundings first. Decide whether a visible constructed building roof occupies a substantial part of the target. Do not assume a building from the outline. Roads, fields, vegetation, water and bare ground are not roofs. Return JSON with evidence, presence (yes, no, or uncertain), and confidence (0..1). This is a presence question only; do not assess complete boundaries or temporal changes.",
+        "seconds": 3.165012777004449,
+        "model_manifest_sha256": "aed053603ce506af461d202cf148104b001ed714cf38061bd4b4de9527e76fae",
+        "image_sha256": "4a08562b60bdc7a1a2e5f2846d28301b6578ecfc959b5a537c120fa2f79dc6ca"
+      }
+    },
+    {
+      "id": "val_606",
+      "gt": true,
+      "gt_fraction": 0.500732421875,
+      "baseline": {
+        "candidate_class": "roof_and_facade",
+        "roof_coverage": "complete",
+        "confidence": 0.8,
+        "reason": "The cyan target includes both the horizontal roof and vertical facade of the building. The roof appears to be continuous and covers the entire visible area of the roof belonging to the yellow candidate. The edges of the roof are clear and distinct from the surrounding vegetation.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": false,
+        "facade_remaining": true,
+        "roof_missing": false
+      },
+      "baseline_presence": true,
+      "candidate": {
+        "raw_response": "```json\n{\n  \"actual_surface\": {\n    \"description\": \"The area inside the cyan rectangle appears to be a section of a roof. The surface is smooth and has a consistent texture that is typical of a constructed building roof. Surrounding the roof, there is vegetation, including trees and shrubs, which are not part of the roof structure.\",\n    \"evidence\": \"The smooth texture and consistent pattern suggest a roof material, while the surrounding greenery indicates it is not a road, field, water, or bare ground.\"\n  },\n  \"presence\": \"yes\",\n  \"confidence\": 0.9\n}\n```",
+        "prediction": true,
+        "prompt": "Inspect only the area inside the cyan rectangle in the right panel. The left panel is the same unannotated image. Describe the actual surface and its surroundings first. Decide whether a visible constructed building roof occupies a substantial part of the target. Do not assume a building from the outline. Roads, fields, vegetation, water and bare ground are not roofs. Return JSON with evidence, presence (yes, no, or uncertain), and confidence (0..1). This is a presence question only; do not assess complete boundaries or temporal changes.",
+        "seconds": 4.464698088995647,
+        "model_manifest_sha256": "aed053603ce506af461d202cf148104b001ed714cf38061bd4b4de9527e76fae",
+        "image_sha256": "93c1f9ef297eccfa8e981d36fb73f971be2aa3e8056b6467a2e598674ed14862"
+      }
+    },
+    {
+      "id": "val_486",
+      "gt": true,
+      "gt_fraction": 0.52197265625,
+      "baseline": {
+        "candidate_class": "roof_and_facade",
+        "roof_coverage": "complete",
+        "confidence": 0.9,
+        "reason": "The cyan target includes both the horizontal roof and vertical facade of the building. The texture appears consistent with a roof, and there are no indications of other structures or objects that would suggest it is not part of the building.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": false,
+        "facade_remaining": true,
+        "roof_missing": false
+      },
+      "baseline_presence": true,
+      "candidate": {
+        "raw_response": "```json\n{\n  \"evidence\": \"The cyan rectangle highlights a section of the image where there is a visible red-tiled roof structure. The surrounding area includes greenery and what appears to be a driveway or paved area.\",\n  \"presence\": \"yes\",\n  \"confidence\": 0.9\n}\n```",
+        "prediction": true,
+        "prompt": "Inspect only the area inside the cyan rectangle in the right panel. The left panel is the same unannotated image. Describe the actual surface and its surroundings first. Decide whether a visible constructed building roof occupies a substantial part of the target. Do not assume a building from the outline. Roads, fields, vegetation, water and bare ground are not roofs. Return JSON with evidence, presence (yes, no, or uncertain), and confidence (0..1). This is a presence question only; do not assess complete boundaries or temporal changes.",
+        "seconds": 2.38236537699413,
+        "model_manifest_sha256": "aed053603ce506af461d202cf148104b001ed714cf38061bd4b4de9527e76fae",
+        "image_sha256": "cc9fd6c9f1efafa3e7aa0c1795220e872616874efd7586b19642ce2c149cc8bd"
+      }
+    },
+    {
+      "id": "val_321",
+      "gt": true,
+      "gt_fraction": 0.678466796875,
+      "baseline": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.9,
+        "reason": "The cyan target outlines a horizontal building roof with clear edges and no visible vertical walls or other structures. The texture appears consistent with a roof, and there is no indication of additional facades within the outlined area.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": true,
+        "facade_remaining": false,
+        "roof_missing": false
+      },
+      "baseline_presence": true,
+      "candidate": {
+        "raw_response": "```json\n{\n  \"evidence\": \"The area inside the cyan rectangle in the right panel shows a roof structure with a sloped surface. The surrounding area includes trees and a paved road.\",\n  \"presence\": \"yes\",\n  \"confidence\": 0.95\n}\n```",
+        "prediction": true,
+        "prompt": "Inspect only the area inside the cyan rectangle in the right panel. The left panel is the same unannotated image. Describe the actual surface and its surroundings first. Decide whether a visible constructed building roof occupies a substantial part of the target. Do not assume a building from the outline. Roads, fields, vegetation, water and bare ground are not roofs. Return JSON with evidence, presence (yes, no, or uncertain), and confidence (0..1). This is a presence question only; do not assess complete boundaries or temporal changes.",
+        "seconds": 2.1876680479981587,
+        "model_manifest_sha256": "aed053603ce506af461d202cf148104b001ed714cf38061bd4b4de9527e76fae",
+        "image_sha256": "a761c0973848392dcb03c1ba0b224060dba7b984e22baac7ad8fc3c8d74038cb"
+      }
+    },
+    {
+      "id": "val_97",
+      "gt": true,
+      "gt_fraction": 1.0,
+      "baseline": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.9,
+        "reason": "The cyan target outlines a horizontal surface that appears to be part of a building roof. There are no visible vertical elements or windows that would suggest it is a facade. The texture within the cyan outline is consistent with a flat roof, and there are no indications of vegetation, roads, water, shadows, or other artifacts. The cyan outline encompasses the entire visible roof area of the yellow candidate.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": true,
+        "facade_remaining": false,
+        "roof_missing": false
+      },
+      "baseline_presence": true,
+      "candidate": {
+        "raw_response": "```json\n{\n  \"evidence\": \"The area inside the cyan rectangle shows a white surface with vertical ridges, which is characteristic of a constructed building roof. The surrounding area includes a dark edge that could be the side of the building, and there is a gray area below that appears to be a road or pavement.\",\n  \"presence\": \"yes\",\n  \"confidence\": 0.9\n}\n```",
+        "prediction": true,
+        "prompt": "Inspect only the area inside the cyan rectangle in the right panel. The left panel is the same unannotated image. Describe the actual surface and its surroundings first. Decide whether a visible constructed building roof occupies a substantial part of the target. Do not assume a building from the outline. Roads, fields, vegetation, water and bare ground are not roofs. Return JSON with evidence, presence (yes, no, or uncertain), and confidence (0..1). This is a presence question only; do not assess complete boundaries or temporal changes.",
+        "seconds": 3.0009744279959705,
+        "model_manifest_sha256": "aed053603ce506af461d202cf148104b001ed714cf38061bd4b4de9527e76fae",
+        "image_sha256": "657efdc0d3348628d45caa6fca11bd68a7d7c45881b9461462c18d79d4040941"
+      }
+    },
+    {
+      "id": "val_124",
+      "gt": true,
+      "gt_fraction": 0.557373046875,
+      "baseline": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.9,
+        "reason": "The cyan target appears to be a horizontal surface that matches the texture and edges of the yellow candidate's roof. There are no visible vertical elements or windows that would suggest it is a facade. The cyan area covers the entire visible roof of the yellow candidate.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": true,
+        "facade_remaining": false,
+        "roof_missing": false
+      },
+      "baseline_presence": true,
+      "candidate": {
+        "raw_response": "```json\n{\n  \"actual_surface\": {\n    \"description\": \"The area inside the cyan rectangle appears to be a paved road with a curb on one side. There is a patch of bare ground adjacent to the road, and some vegetation is visible further away. No roads, fields, water, or bare ground are present within the cyan rectangle.\",\n    \"evidence\": [\n      \"The surface is smooth and consistent with a paved road.\",\n      \"There is a distinct curb separating the road from the adjacent area.\",\n      \"The surrounding area includes patches of bare ground and some vegetation.\"\n    ],\n    \"presence\": \"no\",\n    \"confidence\": 0.95\n  }\n}\n```",
+        "prediction": null,
+        "prompt": "Inspect only the area inside the cyan rectangle in the right panel. The left panel is the same unannotated image. Describe the actual surface and its surroundings first. Decide whether a visible constructed building roof occupies a substantial part of the target. Do not assume a building from the outline. Roads, fields, vegetation, water and bare ground are not roofs. Return JSON with evidence, presence (yes, no, or uncertain), and confidence (0..1). This is a presence question only; do not assess complete boundaries or temporal changes.",
+        "seconds": 4.889423236003495,
+        "model_manifest_sha256": "aed053603ce506af461d202cf148104b001ed714cf38061bd4b4de9527e76fae",
+        "image_sha256": "49a52b6d95628b37d676105adcf8403023fbf3149386686fdf330e299c0ce7c1"
+      }
+    },
+    {
+      "id": "val_826",
+      "gt": true,
+      "gt_fraction": 0.515869140625,
+      "baseline": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.9,
+        "reason": "The cyan target outlines a horizontal building roof with clear edges and no visible vertical walls or other structures. The texture appears consistent with a roof, and there is no indication of additional facades or non-building elements within the outlined area.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": true,
+        "facade_remaining": false,
+        "roof_missing": false
+      },
+      "baseline_presence": true,
+      "candidate": {
+        "raw_response": "```json\n{\n  \"evidence\": {\n    \"left_panel\": \"The left panel shows an unannotated aerial view of a residential area with houses, driveways, and some greenery.\",\n    \"right_panel\": \"The right panel has a cyan rectangle highlighting a specific area within the same aerial view. Inside this rectangle, there is a visible structure that appears to be a roof.\"\n  },\n  \"presence\": \"yes\",\n  \"confidence\": 0.9\n}\n```",
+        "prediction": true,
+        "prompt": "Inspect only the area inside the cyan rectangle in the right panel. The left panel is the same unannotated image. Describe the actual surface and its surroundings first. Decide whether a visible constructed building roof occupies a substantial part of the target. Do not assume a building from the outline. Roads, fields, vegetation, water and bare ground are not roofs. Return JSON with evidence, presence (yes, no, or uncertain), and confidence (0..1). This is a presence question only; do not assess complete boundaries or temporal changes.",
+        "seconds": 3.5190113139979076,
+        "model_manifest_sha256": "aed053603ce506af461d202cf148104b001ed714cf38061bd4b4de9527e76fae",
+        "image_sha256": "720e27574de420a42604b9d7ecd174842aeb602f0cf28693e34e36e2de3b427e"
+      }
+    },
+    {
+      "id": "val_577",
+      "gt": true,
+      "gt_fraction": 0.556640625,
+      "baseline": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.9,
+        "reason": "The cyan target outlines a horizontal surface that appears to be a roof, consistent with the yellow candidate's roof. There are no visible vertical walls or other features indicating a facade. The texture within the cyan outline is uniform and flat, typical of a roof. The edges are smooth and do not suggest any additional structures like walls.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": true,
+        "facade_remaining": false,
+        "roof_missing": false
+      },
+      "baseline_presence": true,
+      "candidate": {
+        "raw_response": "```json\n{\n  \"evidence\": \"The area inside the cyan rectangle shows a structure with a sloped surface that appears to be a roof. There are vehicles parked near this structure, and the surrounding area includes roads and vegetation.\",\n  \"presence\": \"yes\",\n  \"confidence\": 0.9\n}\n```",
+        "prediction": true,
+        "prompt": "Inspect only the area inside the cyan rectangle in the right panel. The left panel is the same unannotated image. Describe the actual surface and its surroundings first. Decide whether a visible constructed building roof occupies a substantial part of the target. Do not assume a building from the outline. Roads, fields, vegetation, water and bare ground are not roofs. Return JSON with evidence, presence (yes, no, or uncertain), and confidence (0..1). This is a presence question only; do not assess complete boundaries or temporal changes.",
+        "seconds": 2.4159717910006293,
+        "model_manifest_sha256": "aed053603ce506af461d202cf148104b001ed714cf38061bd4b4de9527e76fae",
+        "image_sha256": "fcfffc50d4c0400a0a3c5787bcad91fe1a3912e64b10c5035694971bc635259f"
+      }
+    },
+    {
+      "id": "val_296",
+      "gt": true,
+      "gt_fraction": 1.0,
+      "baseline": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.9,
+        "reason": "The cyan target appears to be a horizontal building roof with clear edges and no visible vertical elements that would suggest a facade. The texture is consistent with a flat roof, and there is no indication of walls or other structures within the cyan outline.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": true,
+        "facade_remaining": false,
+        "roof_missing": false
+      },
+      "baseline_presence": true,
+      "candidate": {
+        "raw_response": "```json\n{\n  \"evidence\": \"The cyan rectangle highlights an area that appears to be a flat, dark-colored surface, which is characteristic of a constructed building roof. The surrounding area includes other buildings and what looks like a parking lot or open space.\",\n  \"presence\": \"yes\",\n  \"confidence\": 0.9\n}\n```",
+        "prediction": true,
+        "prompt": "Inspect only the area inside the cyan rectangle in the right panel. The left panel is the same unannotated image. Describe the actual surface and its surroundings first. Decide whether a visible constructed building roof occupies a substantial part of the target. Do not assume a building from the outline. Roads, fields, vegetation, water and bare ground are not roofs. Return JSON with evidence, presence (yes, no, or uncertain), and confidence (0..1). This is a presence question only; do not assess complete boundaries or temporal changes.",
+        "seconds": 2.5759355779955513,
+        "model_manifest_sha256": "aed053603ce506af461d202cf148104b001ed714cf38061bd4b4de9527e76fae",
+        "image_sha256": "0dbc0ba62569158f47ba60191f721a446d599099eec6a48eed022d403416431c"
+      }
+    },
+    {
+      "id": "val_454",
+      "gt": true,
+      "gt_fraction": 0.70166015625,
+      "baseline": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.9,
+        "reason": "The cyan target within the outlined area appears to be a horizontal surface that matches the roof of the yellow candidate. There are no visible vertical elements or windows that would suggest it is a facade. The texture and edges align with a roof, and there is no indication of vegetation, road, water, or shadow that would suggest it is not a roof.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": true,
+        "facade_remaining": false,
+        "roof_missing": false
+      },
+      "baseline_presence": true,
+      "candidate": {
+        "raw_response": "```json\n{\n  \"actual_surface\": {\n    \"description\": \"The area inside the cyan rectangle appears to be a paved road with white lane markings. There is some greenery on either side of the road, including trees and shrubs. The road is bordered by what looks like a sidewalk or a small strip of land with more vegetation.\",\n    \"evidence\": [\n      \"White lane markings on the road surface\",\n      \"Green vegetation on both sides of the road\",\n      \"No visible structures resembling a roof\"\n    ],\n    \"presence\": \"no\",\n    \"confidence\": 0.95\n  }\n}\n```",
+        "prediction": null,
+        "prompt": "Inspect only the area inside the cyan rectangle in the right panel. The left panel is the same unannotated image. Describe the actual surface and its surroundings first. Decide whether a visible constructed building roof occupies a substantial part of the target. Do not assume a building from the outline. Roads, fields, vegetation, water and bare ground are not roofs. Return JSON with evidence, presence (yes, no, or uncertain), and confidence (0..1). This is a presence question only; do not assess complete boundaries or temporal changes.",
+        "seconds": 4.46702675299457,
+        "model_manifest_sha256": "aed053603ce506af461d202cf148104b001ed714cf38061bd4b4de9527e76fae",
+        "image_sha256": "7be072d3982576d092d814322cd294a7ceba78c43a171ce2b59f84de561cea31"
+      }
+    },
+    {
+      "id": "val_149",
+      "gt": true,
+      "gt_fraction": 0.763916015625,
+      "baseline": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.9,
+        "reason": "The cyan target outlines a horizontal surface that appears to be a roof, consistent with the blue color and the absence of vertical features typical of facades. The texture within the cyan outline shows a uniform pattern indicative of a roof material, and there are no visible signs of walls or windows that would suggest it is a facade.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": true,
+        "facade_remaining": false,
+        "roof_missing": false
+      },
+      "baseline_presence": true,
+      "candidate": {
+        "raw_response": "```json\n{\n  \"evidence\": \"The cyan rectangle highlights an area on the roof of a building. The surrounding area includes other parts of the roof and some vegetation at the edges.\",\n  \"presence\": \"yes\",\n  \"confidence\": 0.95\n}\n```",
+        "prediction": true,
+        "prompt": "Inspect only the area inside the cyan rectangle in the right panel. The left panel is the same unannotated image. Describe the actual surface and its surroundings first. Decide whether a visible constructed building roof occupies a substantial part of the target. Do not assume a building from the outline. Roads, fields, vegetation, water and bare ground are not roofs. Return JSON with evidence, presence (yes, no, or uncertain), and confidence (0..1). This is a presence question only; do not assess complete boundaries or temporal changes.",
+        "seconds": 2.1534403459954774,
+        "model_manifest_sha256": "aed053603ce506af461d202cf148104b001ed714cf38061bd4b4de9527e76fae",
+        "image_sha256": "1f494a482dd1517928395b7218910f04f2ae5ca586a0187aa405619e4e4d5ff6"
+      }
+    },
+    {
+      "id": "val_649",
+      "gt": true,
+      "gt_fraction": 1.0,
+      "baseline": {
+        "candidate_class": "roof_and_facade",
+        "roof_coverage": "complete",
+        "confidence": 0.8,
+        "reason": "The cyan target shows both horizontal and vertical elements that appear to be part of a building structure. The horizontal element resembles a roof, while the vertical element with rows of what looks like windows suggests a facade. The cyan target encompasses the entire visible roof area of the yellow candidate.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": false,
+        "facade_remaining": true,
+        "roof_missing": false
+      },
+      "baseline_presence": true,
+      "candidate": {
+        "raw_response": "```json\n{\n  \"evidence\": \"The area inside the cyan rectangle shows a section of a roof with a dark color, likely indicating a constructed building. The surrounding area includes what appears to be a road and some lighter-colored structures that could be other parts of buildings or open spaces.\",\n  \"presence\": \"yes\",\n  \"confidence\": 0.8\n}\n```",
+        "prediction": true,
+        "prompt": "Inspect only the area inside the cyan rectangle in the right panel. The left panel is the same unannotated image. Describe the actual surface and its surroundings first. Decide whether a visible constructed building roof occupies a substantial part of the target. Do not assume a building from the outline. Roads, fields, vegetation, water and bare ground are not roofs. Return JSON with evidence, presence (yes, no, or uncertain), and confidence (0..1). This is a presence question only; do not assess complete boundaries or temporal changes.",
+        "seconds": 2.766865901001438,
+        "model_manifest_sha256": "aed053603ce506af461d202cf148104b001ed714cf38061bd4b4de9527e76fae",
+        "image_sha256": "15f741a6c1d7b6f5cf884191300ad4a3535477c21c4eab50fa014a50f2bcd9a9"
+      }
+    },
+    {
+      "id": "val_698",
+      "gt": true,
+      "gt_fraction": 1.0,
+      "baseline": {
+        "candidate_class": "roof_and_facade",
+        "roof_coverage": "complete",
+        "confidence": 0.8,
+        "reason": "The cyan target shows a section of a building with horizontal lines that appear to be part of a roof, along with vertical lines that suggest a facade. The texture and edges indicate a roof structure, and there is no indication of missing parts of the roof within the cyan outline.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": false,
+        "facade_remaining": true,
+        "roof_missing": false
+      },
+      "baseline_presence": true,
+      "candidate": {
+        "raw_response": "```json\n{\n  \"evidence\": \"The area inside the cyan rectangle shows a textured surface with parallel lines, which is characteristic of a constructed building roof. The surrounding area includes a road and some vegetation.\",\n  \"presence\": \"yes\",\n  \"confidence\": 0.9\n}\n```",
+        "prediction": true,
+        "prompt": "Inspect only the area inside the cyan rectangle in the right panel. The left panel is the same unannotated image. Describe the actual surface and its surroundings first. Decide whether a visible constructed building roof occupies a substantial part of the target. Do not assume a building from the outline. Roads, fields, vegetation, water and bare ground are not roofs. Return JSON with evidence, presence (yes, no, or uncertain), and confidence (0..1). This is a presence question only; do not assess complete boundaries or temporal changes.",
+        "seconds": 2.250473072002933,
+        "model_manifest_sha256": "aed053603ce506af461d202cf148104b001ed714cf38061bd4b4de9527e76fae",
+        "image_sha256": "3c9414f107beef0857abd3291b0a94f21fd077dc2511848e59e70a229985febf"
+      }
+    },
+    {
+      "id": "val_677",
+      "gt": true,
+      "gt_fraction": 0.853271484375,
+      "baseline": {
+        "candidate_class": "roof_and_facade",
+        "roof_coverage": "complete",
+        "confidence": 0.8,
+        "reason": "The cyan target includes both horizontal roof elements and vertical facade elements. The roof appears to be continuous and covers the entire visible area of the structure, indicating that it is the complete roof belonging to the yellow candidate.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": false,
+        "facade_remaining": true,
+        "roof_missing": false
+      },
+      "baseline_presence": true,
+      "candidate": {
+        "raw_response": "```json\n{\n  \"evidence\": \"The area inside the cyan rectangle shows a large, flat, light-colored surface that appears to be a constructed building roof. The surrounding area includes roads and some vegetation.\",\n  \"presence\": \"yes\",\n  \"confidence\": 0.9\n}\n```",
+        "prediction": true,
+        "prompt": "Inspect only the area inside the cyan rectangle in the right panel. The left panel is the same unannotated image. Describe the actual surface and its surroundings first. Decide whether a visible constructed building roof occupies a substantial part of the target. Do not assume a building from the outline. Roads, fields, vegetation, water and bare ground are not roofs. Return JSON with evidence, presence (yes, no, or uncertain), and confidence (0..1). This is a presence question only; do not assess complete boundaries or temporal changes.",
+        "seconds": 2.2518277279959875,
+        "model_manifest_sha256": "aed053603ce506af461d202cf148104b001ed714cf38061bd4b4de9527e76fae",
+        "image_sha256": "36b05b401ef8e9089aab1ee1eead156647ed19ca4461c5f3832ee94e249bdee3"
+      }
+    },
+    {
+      "id": "val_562",
+      "gt": true,
+      "gt_fraction": 0.5361328125,
+      "baseline": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.9,
+        "reason": "The cyan target outlines a horizontal surface that appears to be a roof, matching the texture and edges of the yellow candidate's roof. There are no visible vertical elements or windows that would suggest it is a facade.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": true,
+        "facade_remaining": false,
+        "roof_missing": false
+      },
+      "baseline_presence": true,
+      "candidate": {
+        "raw_response": "```json\n{\n  \"actual_surface\": {\n    \"description\": \"The area inside the cyan rectangle appears to be a residential area with houses, driveways, and some greenery. There are no roads, fields, water, or bare ground within this area. The surface is primarily composed of rooftops of houses and some surrounding vegetation.\",\n    \"roof_presence\": \"yes\",\n    \"confidence\": 0.95\n  }\n}\n```",
+        "prediction": null,
+        "prompt": "Inspect only the area inside the cyan rectangle in the right panel. The left panel is the same unannotated image. Describe the actual surface and its surroundings first. Decide whether a visible constructed building roof occupies a substantial part of the target. Do not assume a building from the outline. Roads, fields, vegetation, water and bare ground are not roofs. Return JSON with evidence, presence (yes, no, or uncertain), and confidence (0..1). This is a presence question only; do not assess complete boundaries or temporal changes.",
+        "seconds": 3.224329291995673,
+        "model_manifest_sha256": "aed053603ce506af461d202cf148104b001ed714cf38061bd4b4de9527e76fae",
+        "image_sha256": "7d9ae06f19e72f0463db739e92fb5312c4c19eee56c199a631e7cad2b3778b59"
+      }
+    },
+    {
+      "id": "val_683",
+      "gt": true,
+      "gt_fraction": 0.999267578125,
+      "baseline": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.9,
+        "reason": "The cyan target appears to be a horizontal building roof with clear edges and no visible vertical elements that would suggest a facade. The texture within the cyan outline is consistent with a flat roof, and there are no indications of walls or windows. The coverage seems to encompass the entire visible roof area.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": true,
+        "facade_remaining": false,
+        "roof_missing": false
+      },
+      "baseline_presence": true,
+      "candidate": {
+        "raw_response": "```json\n{\n  \"evidence\": \"The area inside the cyan rectangle shows a flat, light-colored surface that appears to be a roof based on its texture and the context of the surrounding area.\",\n  \"presence\": \"yes\",\n  \"confidence\": 0.8\n}\n```",
+        "prediction": true,
+        "prompt": "Inspect only the area inside the cyan rectangle in the right panel. The left panel is the same unannotated image. Describe the actual surface and its surroundings first. Decide whether a visible constructed building roof occupies a substantial part of the target. Do not assume a building from the outline. Roads, fields, vegetation, water and bare ground are not roofs. Return JSON with evidence, presence (yes, no, or uncertain), and confidence (0..1). This is a presence question only; do not assess complete boundaries or temporal changes.",
+        "seconds": 2.1837345469975844,
+        "model_manifest_sha256": "aed053603ce506af461d202cf148104b001ed714cf38061bd4b4de9527e76fae",
+        "image_sha256": "d1c1c8336a7d53aee3496c11c4f63e6f1fd7f27c695377272372fc3eb23a73cf"
+      }
+    },
+    {
+      "id": "val_475",
+      "gt": true,
+      "gt_fraction": 0.5380859375,
+      "baseline": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.9,
+        "reason": "The cyan target clearly shows a horizontal building roof with no visible vertical walls or other features that would suggest a facade. The texture appears consistent with a roof, and there is no indication of any other structure within the outlined area.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": true,
+        "facade_remaining": false,
+        "roof_missing": false
+      },
+      "baseline_presence": true,
+      "candidate": {
+        "raw_response": "```json\n{\n  \"evidence\": \"The cyan rectangle highlights an area where the roof of a building is clearly visible. The roof appears to be sloped and covered with shingles, surrounded by greenery and a paved area.\",\n  \"presence\": \"yes\",\n  \"confidence\": 0.95\n}\n```",
+        "prediction": true,
+        "prompt": "Inspect only the area inside the cyan rectangle in the right panel. The left panel is the same unannotated image. Describe the actual surface and its surroundings first. Decide whether a visible constructed building roof occupies a substantial part of the target. Do not assume a building from the outline. Roads, fields, vegetation, water and bare ground are not roofs. Return JSON with evidence, presence (yes, no, or uncertain), and confidence (0..1). This is a presence question only; do not assess complete boundaries or temporal changes.",
+        "seconds": 2.4436434950039256,
+        "model_manifest_sha256": "aed053603ce506af461d202cf148104b001ed714cf38061bd4b4de9527e76fae",
+        "image_sha256": "917bea2395dba78b4411b584b71a5d61720fcafbbe3808bd9bd85fcc64ec5548"
+      }
+    },
+    {
+      "id": "val_234",
+      "gt": true,
+      "gt_fraction": 0.75439453125,
+      "baseline": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.9,
+        "reason": "The cyan target clearly outlines a horizontal surface that appears to be a roof. There are no visible vertical elements such as walls or windows within the outlined area, which supports the classification as 'roof_only'. The texture within the outlined area is consistent with a flat roof, and there is no indication of any other structures or objects that would suggest otherwise.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": true,
+        "facade_remaining": false,
+        "roof_missing": false
+      },
+      "baseline_presence": true,
+      "candidate": {
+        "raw_response": "```json\n{\n  \"evidence\": \"The cyan rectangle highlights an area that appears to be a flat, light-colored surface, which is characteristic of a constructed building roof. The surrounding area includes a parking lot with marked spaces and some greenery, indicating it is not a road, field, vegetation, water, or bare ground.\",\n  \"presence\": \"yes\",\n  \"confidence\": 0.9\n}\n```",
+        "prediction": true,
+        "prompt": "Inspect only the area inside the cyan rectangle in the right panel. The left panel is the same unannotated image. Describe the actual surface and its surroundings first. Decide whether a visible constructed building roof occupies a substantial part of the target. Do not assume a building from the outline. Roads, fields, vegetation, water and bare ground are not roofs. Return JSON with evidence, presence (yes, no, or uncertain), and confidence (0..1). This is a presence question only; do not assess complete boundaries or temporal changes.",
+        "seconds": 3.0632410110047203,
+        "model_manifest_sha256": "aed053603ce506af461d202cf148104b001ed714cf38061bd4b4de9527e76fae",
+        "image_sha256": "910b73d7ba83dfce98ac9d99aea832575ef5fa83443eb901061c02ef27b0fda9"
+      }
+    },
+    {
+      "id": "val_415",
+      "gt": true,
+      "gt_fraction": 0.608154296875,
+      "baseline": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.9,
+        "reason": "The cyan target outline encompasses a horizontal building roof with clear edges and no visible vertical walls or other structures. The texture appears consistent with a roof, and there is no indication of additional facades within the outlined area.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": true,
+        "facade_remaining": false,
+        "roof_missing": false
+      },
+      "baseline_presence": true,
+      "candidate": {
+        "raw_response": "```json\n{\n  \"evidence\": \"The area inside the cyan rectangle shows a dark-colored roof structure that appears to be part of a building. The surrounding area includes greenery and what looks like a paved road.\",\n  \"presence\": \"yes\",\n  \"confidence\": 0.9\n}\n```",
+        "prediction": true,
+        "prompt": "Inspect only the area inside the cyan rectangle in the right panel. The left panel is the same unannotated image. Describe the actual surface and its surroundings first. Decide whether a visible constructed building roof occupies a substantial part of the target. Do not assume a building from the outline. Roads, fields, vegetation, water and bare ground are not roofs. Return JSON with evidence, presence (yes, no, or uncertain), and confidence (0..1). This is a presence question only; do not assess complete boundaries or temporal changes.",
+        "seconds": 2.31412901099975,
+        "model_manifest_sha256": "aed053603ce506af461d202cf148104b001ed714cf38061bd4b4de9527e76fae",
+        "image_sha256": "059439f6a5bceefd9f89742af8ea18250a8da21709e8080a0269bfe156a23e50"
+      }
+    },
+    {
+      "id": "val_504",
+      "gt": true,
+      "gt_fraction": 0.50439453125,
+      "baseline": {
+        "candidate_class": "roof_only",
+        "roof_coverage": "complete",
+        "confidence": 0.9,
+        "reason": "The cyan target outlines a horizontal surface that appears to be a roof, consistent with the yellow candidate's roof. There are no visible vertical elements or windows that would suggest it is a facade. The texture and edges align with a roof structure.",
+        "building": true,
+        "geometry": "clean",
+        "geometry_sufficient": true,
+        "facade_remaining": false,
+        "roof_missing": false
+      },
+      "baseline_presence": true,
+      "candidate": {
+        "raw_response": "```json\n{\n  \"evidence\": {\n    \"left_panel\": \"The left panel shows an unannotated aerial view of a residential area with houses, roads, and some greenery.\",\n    \"right_panel\": \"The right panel has a cyan rectangle highlighting a specific area within the left panel. Inside this rectangle, there is a visible structure with a sloped surface that appears to be a roof.\"\n  },\n  \"presence\": \"yes\",\n  \"confidence\": 0.9\n}\n```",
+        "prediction": true,
+        "prompt": "Inspect only the area inside the cyan rectangle in the right panel. The left panel is the same unannotated image. Describe the actual surface and its surroundings first. Decide whether a visible constructed building roof occupies a substantial part of the target. Do not assume a building from the outline. Roads, fields, vegetation, water and bare ground are not roofs. Return JSON with evidence, presence (yes, no, or uncertain), and confidence (0..1). This is a presence question only; do not assess complete boundaries or temporal changes.",
+        "seconds": 3.61444497499906,
+        "model_manifest_sha256": "aed053603ce506af461d202cf148104b001ed714cf38061bd4b4de9527e76fae",
+        "image_sha256": "78210b81054a7d094ba15d369665c686eac2a46f04a71612fea7c8da4ef43be5"
+      }
+    }
+  ],
+  "metrics": {
+    "baseline": {
+      "total": 48,
+      "correct": 28,
+      "unresolved": 0,
+      "false_positive": 20,
+      "false_negative": 0,
+      "gt_positive": 24,
+      "gt_negative": 24
+    },
+    "candidate": {
+      "total": 48,
+      "correct": 33,
+      "unresolved": 12,
+      "false_positive": 3,
+      "false_negative": 0,
+      "gt_positive": 24,
+      "gt_negative": 24
+    }
+  },
+  "city_calibration": false,
+  "test_read": false,
+  "production_modified": false,
+  "automatic_promotion": false
+}

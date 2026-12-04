@@ -1,0 +1,229 @@
+{
+  "at": 1796357253.3675501,
+  "pilots": [
+    {
+      "name": "gap_repair",
+      "remote": "/root/urban-production/xian_full_20261202/outputs/recovery_pilots_v2_gap_repair",
+      "status": "AUDIT_BLOCKED",
+      "stage": "audit",
+      "detail": {
+        "complete": true,
+        "path": "/root/urban-production/xian_full_20261202/outputs/recovery_pilots_v2_gap_repair/products/2019_2020/states_2019_2020.tif",
+        "sha256": "dcb325de8efdf80f2bb4992a39c64ab2a351750a7ca1112df2b4dd284b15ce8d",
+        "outline_sha256": "3f2a1becd886b21f08cab218b6213a3f082b58915b624a8aab2b2a36edae38b5",
+        "class_pixels": {
+          "1": 296926,
+          "3": 213544,
+          "2": 13423
+        },
+        "class_area_m2": {
+          "1": 21841.006944520166,
+          "3": 15707.55879690405,
+          "2": 987.3591472101398
+        },
+        "overlap_pixels_before_priority": 421,
+        "class_codes": {
+          "stable": 1,
+          "demolition": 3,
+          "addition": 2
+        },
+        "nodata": 255,
+        "background": 0,
+        "area_method": "source_pixel_geodesic"
+      },
+      "at": 1796351871.5588078
+    },
+    {
+      "name": "high_roof_low_context",
+      "remote": "/root/urban-production/xian_full_20261202/outputs/recovery_pilots_v2_high_roof_low_context",
+      "status": "AUDIT_BLOCKED",
+      "stage": "audit",
+      "detail": {
+        "complete": true,
+        "path": "/root/urban-production/xian_full_20261202/outputs/recovery_pilots_v2_high_roof_low_context/products/2019_2020/states_2019_2020.tif",
+        "sha256": "1da5b441a80eb3febbd627228d9253a2c797fd188f886ca61a45a0b08fb49fd5",
+        "outline_sha256": "7686fc7afc26ebf3aecf4e72a617a25fe2a1007eb1214efcbd88dbe301da1b09",
+        "class_pixels": {
+          "1": 133009,
+          "3": 14751,
+          "2": 0
+        },
+        "class_area_m2": {
+          "1": 9772.083364400081,
+          "3": 1083.7436754766386,
+          "2": 0.0
+        },
+        "overlap_pixels_before_priority": 32,
+        "class_codes": {
+          "stable": 1,
+          "demolition": 3,
+          "addition": 2
+        },
+        "nodata": 255,
+        "background": 0,
+        "area_method": "source_pixel_geodesic"
+      },
+      "at": 1796353272.6101394
+    },
+    {
+      "name": "facade_conflict",
+      "remote": "/root/urban-production/xian_full_20261202/outputs/recovery_pilots_v2_facade_conflict",
+      "status": "AUDIT_BLOCKED",
+      "stage": "audit",
+      "detail": {
+        "complete": true,
+        "path": "/root/urban-production/xian_full_20261202/outputs/recovery_pilots_v2_facade_conflict/products/2019_2020/states_2019_2020.tif",
+        "sha256": "6b809ec442be8e489a3f2999cead03faf2945cb7e8673b0a45d53b4f79bd0707",
+        "outline_sha256": "0844eca331918b9942a8baae317f495d9fc4c7984a6f411b31d5ecea7a05996c",
+        "class_pixels": {
+          "1": 272385,
+          "3": 17427,
+          "2": 0
+        },
+        "class_area_m2": {
+          "1": 20017.15986328898,
+          "3": 1280.674684724072,
+          "2": 0.0
+        },
+        "overlap_pixels_before_priority": 384,
+        "class_codes": {
+          "stable": 1,
+          "demolition": 3,
+          "addition": 2
+        },
+        "nodata": 255,
+        "background": 0,
+        "area_method": "source_pixel_geodesic"
+      },
+      "at": 1796354331.5873218
+    },
+    {
+      "name": "tiny_roof",
+      "remote": "/root/urban-production/xian_full_20261202/outputs/recovery_pilots_v2_tiny_roof",
+      "status": "AUDIT_BLOCKED",
+      "stage": "audit",
+      "detail": {
+        "complete": true,
+        "path": "/root/urban-production/xian_full_20261202/outputs/recovery_pilots_v2_tiny_roof/products/2019_2020/states_2019_2020.tif",
+        "sha256": "6115de9879242ca906b8278b910930c1ec9694f2fd06738d6e1ebf754063a94f",
+        "outline_sha256": "96b82e08c6b9a6af93d72e957eb7981ad60cf2d5599d71a97609e2c15460b225",
+        "class_pixels": {
+          "1": 14227,
+          "3": 35382,
+          "2": 0
+        },
+        "class_area_m2": {
+          "1": 1044.5017909517046,
+          "3": 2597.613362090895,
+          "2": 0.0
+        },
+        "overlap_pixels_before_priority": 14,
+        "class_codes": {
+          "stable": 1,
+          "demolition": 3,
+          "addition": 2
+        },
+        "nodata": 255,
+        "background": 0,
+        "area_method": "source_pixel_geodesic"
+      },
+      "at": 1796354945.2521832
+    },
+    {
+      "name": "supplement",
+      "remote": "/root/urban-production/xian_full_20261202/outputs/recovery_pilots_v2_supplement",
+      "status": "COMPLETE",
+      "stage": "audit",
+      "detail": {
+        "complete": true,
+        "path": "/root/urban-production/xian_full_20261202/outputs/recovery_pilots_v2_supplement/products/2019_2020/states_2019_2020.tif",
+        "sha256": "1b7d2e1bbfe433b7403aa23c79089cdf26cf8543d531c8eab578a99042f8dac4",
+        "outline_sha256": "d18e86b6636d0586cb197ab97d070c9e06f828a8b57d152c1f143e505bbee74f",
+        "class_pixels": {
+          "1": 696799,
+          "3": 123,
+          "2": 0
+        },
+        "class_area_m2": {
+          "1": 51196.88537085615,
+          "3": 9.03720740089193,
+          "2": 0.0
+        },
+        "overlap_pixels_before_priority": 8,
+        "class_codes": {
+          "stable": 1,
+          "demolition": 3,
+          "addition": 2
+        },
+        "nodata": 255,
+        "background": 0,
+        "area_method": "source_pixel_geodesic"
+      },
+      "at": 1796355465.1594377
+    },
+    {
+      "name": "large_roof",
+      "remote": "/root/urban-production/xian_full_20261202/outputs/recovery_pilots_v2_large_roof",
+      "status": "COMPLETE",
+      "stage": "audit",
+      "detail": {
+        "complete": true,
+        "path": "/root/urban-production/xian_full_20261202/outputs/recovery_pilots_v2_large_roof/products/2019_2020/states_2019_2020.tif",
+        "sha256": "3e4017e74bd17c1e331591f12ca4a175e079bc35bf4d2cc9755b68d9cbb65f9e",
+        "outline_sha256": "40903c317bde26c2be337dd62b7aa8c80e7d403856b7aeeb42ae84010cfcbb63",
+        "class_pixels": {
+          "1": 151893,
+          "3": 198317,
+          "2": 0
+        },
+        "class_area_m2": {
+          "1": 11171.530535330996,
+          "3": 14585.911440928234,
+          "2": 0.0
+        },
+        "overlap_pixels_before_priority": 2465,
+        "class_codes": {
+          "stable": 1,
+          "demolition": 3,
+          "addition": 2
+        },
+        "nodata": 255,
+        "background": 0,
+        "area_method": "source_pixel_geodesic"
+      },
+      "at": 1796356471.5796444
+    }
+  ],
+  "gt_probe": {
+    "status": "COMPLETE",
+    "processed": 48,
+    "metrics": {
+      "baseline": {
+        "total": 48,
+        "correct": 28,
+        "unresolved": 0,
+        "false_positive": 20,
+        "false_negative": 0,
+        "gt_positive": 24,
+        "gt_negative": 24
+      },
+      "candidate": {
+        "total": 48,
+        "correct": 33,
+        "unresolved": 12,
+        "false_positive": 3,
+        "false_negative": 0,
+        "gt_positive": 24,
+        "gt_negative": 24
+      }
+    }
+  },
+  "returned": {
+    "gap_repair": "AUDIT_BLOCKED",
+    "high_roof_low_context": "AUDIT_BLOCKED",
+    "facade_conflict": "AUDIT_BLOCKED",
+    "tiny_roof": "AUDIT_BLOCKED",
+    "supplement": "LOCAL_DELIVERY_VERIFIED",
+    "large_roof": "LOCAL_DELIVERY_VERIFIED"
+  }
+}

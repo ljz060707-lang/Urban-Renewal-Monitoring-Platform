@@ -1,0 +1,143 @@
+{
+  "status": "COMPLETE",
+  "results": [
+    {
+      "case": "road_lanes",
+      "variant": "panel_surface",
+      "prompt": "Look at the cyan rectangle in the right panel; the left panel is unannotated. First describe the visible texture and context without assuming a structure. Then identify the main surface. Return JSON with evidence and surface, where surface is one of ROAD, VEGETATION, ROOF, WALL, WATER, OTHER, UNRESOLVED. Do not infer a building from an outline.",
+      "image_sha256": "7fab17891aa660f61ee90ae6ba0e330e290a80c1a7571fd0f5e02d3785034067",
+      "model_manifest_sha256": "aed053603ce506af461d202cf148104b001ed714cf38061bd4b4de9527e76fae",
+      "response": "```json\n{\n  \"description\": \"The image shows a textured surface with vertical lines that appear to be part of a larger pattern. The texture suggests a rough, possibly natural or industrial material. The cyan rectangle highlights a specific area within this pattern.\",\n  \"evidence\": \"The vertical lines and the overall texture suggest a surface that could be either a wall or a road. However, the lack of clear structural elements like a roof or a building outline makes it difficult to definitively identify the surface.\",\n  \"surface\": \"UNRESOLVED\"\n}\n```",
+      "seconds": 4.3050787710017175
+    },
+    {
+      "case": "road_lanes",
+      "variant": "native_surface",
+      "prompt": "Look at the centre of this unannotated satellite crop. First describe the visible texture and context without assuming a structure. Then identify the main surface. Return JSON with evidence and surface, where surface is one of ROAD, VEGETATION, ROOF, WALL, WATER, OTHER, UNRESOLVED. Do not infer a building from an outline.",
+      "image_sha256": "aefa98859903103288109ee47fb9be17402776c7d634ee57ebbc9723475caf46",
+      "model_manifest_sha256": "aed053603ce506af461d202cf148104b001ed714cf38061bd4b4de9527e76fae",
+      "response": "```json\n{\n  \"description\": \"The center of the image shows a textured surface with a pattern that appears to be a mix of light and dark areas, possibly indicating a natural or man-made material. The texture suggests a rough, uneven surface with some variation in color intensity, which could be indicative of vegetation or a type of material like gravel or sand. There are no clear lines or structures that would suggest a specific type of building or roof.\",\n  \"surface\": \"VEGETATION\"\n}\n```",
+      "seconds": 3.3834773449998465
+    },
+    {
+      "case": "road_lanes",
+      "variant": "target_surface",
+      "prompt": "Look at this small unannotated satellite crop. First describe the visible texture and context without assuming a structure. Then identify the main surface. Return JSON with evidence and surface, where surface is one of ROAD, VEGETATION, ROOF, WALL, WATER, OTHER, UNRESOLVED. Do not infer a building from an outline.",
+      "image_sha256": "57f7f1e10b5ac788a7df11023359e22cb56162f250c85da6ccb2b169195a5e5a",
+      "model_manifest_sha256": "aed053603ce506af461d202cf148104b001ed714cf38061bd4b4de9527e76fae",
+      "response": "```json\n{\n  \"description\": \"The image shows a blurry, indistinct area with no clear features or structures. The texture appears smooth but lacks detail, making it difficult to discern specific elements.\",\n  \"surface\": \"UNRESOLVED\"\n}\n```",
+      "seconds": 2.3314584300023853
+    },
+    {
+      "case": "road_lanes",
+      "variant": "reverse_enum",
+      "prompt": "Look at the cyan rectangle in the right panel; the left panel is unannotated. First describe the visible texture and context without assuming a structure. Then identify the main surface. Return JSON with evidence and surface, where surface is one of UNRESOLVED, OTHER, WATER, WALL, ROOF, VEGETATION, ROAD. Do not infer a building from an outline.",
+      "image_sha256": "7fab17891aa660f61ee90ae6ba0e330e290a80c1a7571fd0f5e02d3785034067",
+      "model_manifest_sha256": "aed053603ce506af461d202cf148104b001ed714cf38061bd4b4de9527e76fae",
+      "response": "```json\n{\n  \"description\": \"The image shows a textured surface with vertical lines and a pattern that appears to be consistent across both panels. The texture suggests a material that could be fabric or a similar woven substance. There is no clear indication of a specific structure or object beyond the texture itself.\",\n  \"evidence\": \"The texture is uniform and lacks any distinct features that would suggest a specific type of surface like a wall, roof, or road. The vertical lines are consistent and do not form any recognizable shapes or structures.\",\n  \"surface\": \"UNRESOLVED\"\n}\n```",
+      "seconds": 4.0466723529971205
+    },
+    {
+      "case": "road_lanes",
+      "variant": "description_then_surface",
+      "prompt": "An earlier unconstrained description of these same pixels was: The image appears to show an aerial view of a road or highway with multiple lanes. The surface inside the cyan rectangle seems to be a section of the road, possibly indicating a specific area of interest or anomaly. The unannotated left panel provides a reference for the overall scene but does not offer additional details about the specific surface within the cyan rectangle.\nTreat that description as fallible context, not truth. Verify it against the actual image. Look at the cyan rectangle in the right panel; the left panel is unannotated. First describe the visible texture and context without assuming a structure. Then identify the main surface. Return JSON with evidence and surface, where surface is one of ROAD, VEGETATION, ROOF, WALL, WATER, OTHER, UNRESOLVED. Do not infer a building from an outline.",
+      "image_sha256": "7fab17891aa660f61ee90ae6ba0e330e290a80c1a7571fd0f5e02d3785034067",
+      "model_manifest_sha256": "aed053603ce506af461d202cf148104b001ed714cf38061bd4b4de9527e76fae",
+      "response": "```json\n{\n  \"description\": \"The image shows a textured surface with vertical lines and a pattern that resembles a facade or wall. The texture is consistent across both panels, suggesting a uniform material. There are no clear indications of a road, highway, or any specific structure like a building.\",\n  \"surface\": \"WALL\",\n  \"evidence\": \"The texture and pattern are consistent with a wall or facade, which is not typical for a road or highway. The vertical lines and the uniformity suggest a man-made structure rather than natural elements like vegetation or water.\"\n}\n```",
+      "seconds": 4.060253237003053
+    },
+    {
+      "case": "vegetated_target",
+      "variant": "panel_surface",
+      "prompt": "Look at the cyan rectangle in the right panel; the left panel is unannotated. First describe the visible texture and context without assuming a structure. Then identify the main surface. Return JSON with evidence and surface, where surface is one of ROAD, VEGETATION, ROOF, WALL, WATER, OTHER, UNRESOLVED. Do not infer a building from an outline.",
+      "image_sha256": "936aa8a5625b766ee1325a4f20782caca95e5b44b324b502009c2de34bd9495d",
+      "model_manifest_sha256": "aed053603ce506af461d202cf148104b001ed714cf38061bd4b4de9527e76fae",
+      "response": "```json\n{\n  \"description\": \"The image shows a textured area that appears to be a mix of green and brown tones, suggesting vegetation or grass. There is a faint outline of what could be a structure in the background, but it is not clear enough to determine its nature.\",\n  \"evidence\": \"The texture is consistent with natural ground cover, and there is no distinct pattern or shape that would suggest a man-made structure like a wall or roof.\",\n  \"surface\": \"VEGETATION\"\n}\n```",
+      "seconds": 3.5746984819998033
+    },
+    {
+      "case": "vegetated_target",
+      "variant": "native_surface",
+      "prompt": "Look at the centre of this unannotated satellite crop. First describe the visible texture and context without assuming a structure. Then identify the main surface. Return JSON with evidence and surface, where surface is one of ROAD, VEGETATION, ROOF, WALL, WATER, OTHER, UNRESOLVED. Do not infer a building from an outline.",
+      "image_sha256": "600ac349447d1d1673f7af52d491ebe8923dea20787f9eadb395fbe8af2a9fb6",
+      "model_manifest_sha256": "aed053603ce506af461d202cf148104b001ed714cf38061bd4b4de9527e76fae",
+      "response": "```json\n{\n  \"description\": \"The center of the image shows a textured area with varying shades of green and brown, suggesting a natural landscape. The texture appears to be consistent with vegetation, possibly grass or low-lying plants. There are no clear signs of man-made structures or roads.\",\n  \"surface\": \"VEGETATION\"\n}\n```",
+      "seconds": 2.419610992001253
+    },
+    {
+      "case": "vegetated_target",
+      "variant": "target_surface",
+      "prompt": "Look at this small unannotated satellite crop. First describe the visible texture and context without assuming a structure. Then identify the main surface. Return JSON with evidence and surface, where surface is one of ROAD, VEGETATION, ROOF, WALL, WATER, OTHER, UNRESOLVED. Do not infer a building from an outline.",
+      "image_sha256": "e7e9285bd441ede22aba8d9f2730319bd4d3acc3f623ba72c6c7804162f81846",
+      "model_manifest_sha256": "aed053603ce506af461d202cf148104b001ed714cf38061bd4b4de9527e76fae",
+      "response": "```json\n{\n  \"description\": \"The image shows a textured surface with a uniform color gradient ranging from light blue to darker shades towards the edges. The texture appears smooth and consistent across the visible area.\",\n  \"evidence\": \"The uniformity in color and texture suggests a single material or layer. There are no distinct features that would indicate a specific type of structure like a roof, wall, or road.\",\n  \"surface\": \"UNRESOLVED\"\n}\n```",
+      "seconds": 3.2153439609974157
+    },
+    {
+      "case": "vegetated_target",
+      "variant": "reverse_enum",
+      "prompt": "Look at the cyan rectangle in the right panel; the left panel is unannotated. First describe the visible texture and context without assuming a structure. Then identify the main surface. Return JSON with evidence and surface, where surface is one of UNRESOLVED, OTHER, WATER, WALL, ROOF, VEGETATION, ROAD. Do not infer a building from an outline.",
+      "image_sha256": "936aa8a5625b766ee1325a4f20782caca95e5b44b324b502009c2de34bd9495d",
+      "model_manifest_sha256": "aed053603ce506af461d202cf148104b001ed714cf38061bd4b4de9527e76fae",
+      "response": "```json\n{\n  \"description\": \"The image shows a textured area that appears to be a natural landscape. The left panel is unannotated, while the right panel has a cyan rectangle highlighting a specific area. The texture within the highlighted area suggests a mix of earthy tones and possibly some vegetation or small rocks. The overall context indicates an outdoor setting, likely a field or a forested area.\",\n  \"surface\": \"VEGETATION\",\n  \"evidence\": \"The texture within the cyan rectangle includes shades of green and brown, which are typical of vegetation. There are no clear signs of man-made structures or other surfaces like walls or roads.\"\n}\n```",
+      "seconds": 4.546161646001565
+    },
+    {
+      "case": "vegetated_target",
+      "variant": "description_then_surface",
+      "prompt": "An earlier unconstrained description of these same pixels was: The image shows an aerial view of a landscape with various features. Inside the cyan rectangle, there appears to be a structure that resembles a small, possibly man-made object or feature on the ground. The exact nature of this object cannot be determined from the image alone without additional context or annotations. The unannotated left panel provides a reference but does not offer specific details about the object within the cyan rectangle.\nTreat that description as fallible context, not truth. Verify it against the actual image. Look at the cyan rectangle in the right panel; the left panel is unannotated. First describe the visible texture and context without assuming a structure. Then identify the main surface. Return JSON with evidence and surface, where surface is one of ROAD, VEGETATION, ROOF, WALL, WATER, OTHER, UNRESOLVED. Do not infer a building from an outline.",
+      "image_sha256": "936aa8a5625b766ee1325a4f20782caca95e5b44b324b502009c2de34bd9495d",
+      "model_manifest_sha256": "aed053603ce506af461d202cf148104b001ed714cf38061bd4b4de9527e76fae",
+      "response": "```json\n{\n  \"description\": \"The image shows an aerial view of a landscape with various textures. The area within the cyan rectangle appears to have a mix of green and brown tones, suggesting vegetation and possibly some soil or dirt. There are no clear indications of a structured surface like a road, roof, wall, or water body.\",\n  \"surface\": \"VEGETATION\",\n  \"evidence\": \"The predominant colors within the cyan rectangle are shades of green and brown, which are characteristic of vegetation and soil. There are no distinct features that suggest a man-made structure or a different type of surface.\"\n}\n```",
+      "seconds": 4.31480797999393
+    },
+    {
+      "case": "blue_roof",
+      "variant": "panel_surface",
+      "prompt": "Look at the cyan rectangle in the right panel; the left panel is unannotated. First describe the visible texture and context without assuming a structure. Then identify the main surface. Return JSON with evidence and surface, where surface is one of ROAD, VEGETATION, ROOF, WALL, WATER, OTHER, UNRESOLVED. Do not infer a building from an outline.",
+      "image_sha256": "75c81f4ef537de56c4333cb156eab6c2ea04bf0a8489fac7baf1fa002dc5cb70",
+      "model_manifest_sha256": "aed053603ce506af461d202cf148104b001ed714cf38061bd4b4de9527e76fae",
+      "response": "```json\n{\n  \"description\": \"The image shows a scene with a blue surface that appears to be smooth and uniform. There are some indistinct shapes and shadows on the surface, suggesting it might be a paved area or a flat roof. The background includes greenery, indicating an outdoor setting.\",\n  \"evidence\": [\n    \"The surface has a consistent blue color and appears smooth, which could suggest a flat roof or a paved road.\",\n    \"The presence of greenery in the background suggests an outdoor environment.\"\n  ],\n  \"surface\": \"ROAD\"\n}\n```",
+      "seconds": 4.011938720002945
+    },
+    {
+      "case": "blue_roof",
+      "variant": "native_surface",
+      "prompt": "Look at the centre of this unannotated satellite crop. First describe the visible texture and context without assuming a structure. Then identify the main surface. Return JSON with evidence and surface, where surface is one of ROAD, VEGETATION, ROOF, WALL, WATER, OTHER, UNRESOLVED. Do not infer a building from an outline.",
+      "image_sha256": "0666fe22638de1a6fa515582516f7db7699afacf517d423caede221f2f1377ef",
+      "model_manifest_sha256": "aed053603ce506af461d202cf148104b001ed714cf38061bd4b4de9527e76fae",
+      "response": "```json\n{\n  \"description\": \"The center of the image shows a uniform, light blue surface with a subtle texture that appears to be slightly rough or granular. The edges of the surface are darker, suggesting a boundary or transition point. There are no distinct features or patterns that would suggest a specific type of structure.\",\n  \"surface\": \"ROAD\"\n}\n```",
+      "seconds": 2.5493796410009963
+    },
+    {
+      "case": "blue_roof",
+      "variant": "target_surface",
+      "prompt": "Look at this small unannotated satellite crop. First describe the visible texture and context without assuming a structure. Then identify the main surface. Return JSON with evidence and surface, where surface is one of ROAD, VEGETATION, ROOF, WALL, WATER, OTHER, UNRESOLVED. Do not infer a building from an outline.",
+      "image_sha256": "c190372f638bb54f7f936336539e0cd2919eefd67e2a87f784a0c4278a0a3f65",
+      "model_manifest_sha256": "aed053603ce506af461d202cf148104b001ed714cf38061bd4b4de9527e76fae",
+      "response": "```json\n{\n  \"description\": \"The image shows a blurry, indistinct area with a uniform blue tone. There are no clear textures or features that suggest a specific type of surface.\",\n  \"surface\": \"UNRESOLVED\"\n}\n```",
+      "seconds": 1.8269862750021275
+    },
+    {
+      "case": "blue_roof",
+      "variant": "reverse_enum",
+      "prompt": "Look at the cyan rectangle in the right panel; the left panel is unannotated. First describe the visible texture and context without assuming a structure. Then identify the main surface. Return JSON with evidence and surface, where surface is one of UNRESOLVED, OTHER, WATER, WALL, ROOF, VEGETATION, ROAD. Do not infer a building from an outline.",
+      "image_sha256": "75c81f4ef537de56c4333cb156eab6c2ea04bf0a8489fac7baf1fa002dc5cb70",
+      "model_manifest_sha256": "aed053603ce506af461d202cf148104b001ed714cf38061bd4b4de9527e76fae",
+      "response": "```json\n{\n  \"texture\": \"The image shows a textured surface that appears to be smooth and possibly made of concrete or asphalt. The surface has a uniform color and lacks any distinct patterns or markings.\",\n  \"context\": \"The background includes some greenery, suggesting the surface might be part of an outdoor area, possibly near a road or a parking lot.\",\n  \"surface\": \"WATER\",\n  \"evidence\": \"The surface has a reflective quality, which is characteristic of water. The uniform color and lack of texture also suggest it could be a body of water.\"\n}\n```",
+      "seconds": 4.069132678996539
+    },
+    {
+      "case": "blue_roof",
+      "variant": "description_then_surface",
+      "prompt": "An earlier unconstrained description of these same pixels was: The surface inside the cyan rectangle appears to be a flat, possibly paved or concrete area. The unannotated left panel shows a similar surface with no additional features or objects that would suggest it is part of a building facade.\nTreat that description as fallible context, not truth. Verify it against the actual image. Look at the cyan rectangle in the right panel; the left panel is unannotated. First describe the visible texture and context without assuming a structure. Then identify the main surface. Return JSON with evidence and surface, where surface is one of ROAD, VEGETATION, ROOF, WALL, WATER, OTHER, UNRESOLVED. Do not infer a building from an outline.",
+      "image_sha256": "75c81f4ef537de56c4333cb156eab6c2ea04bf0a8489fac7baf1fa002dc5cb70",
+      "model_manifest_sha256": "aed053603ce506af461d202cf148104b001ed714cf38061bd4b4de9527e76fae",
+      "response": "```json\n{\n  \"description\": \"The surface inside the cyan rectangle appears to have a smooth, uniform texture that could be indicative of a paved or concrete area. The surrounding context includes what looks like a fence and some greenery in the background, suggesting an outdoor setting. The unannotated left panel shows a similar surface with no additional features or objects that would suggest it is part of a building facade.\",\n  \"evidence\": [\n    \"The texture within the cyan rectangle is smooth and uniform, resembling a paved or concrete surface.\",\n    \"The surrounding context includes a fence and greenery, indicating an outdoor environment.\"\n  ],\n  \"surface\": \"ROAD\"\n}\n```",
+      "seconds": 4.65449320100015
+    }
+  ],
+  "human_ground_truth": false,
+  "production_modified": false,
+  "automatic_promotion": false
+}

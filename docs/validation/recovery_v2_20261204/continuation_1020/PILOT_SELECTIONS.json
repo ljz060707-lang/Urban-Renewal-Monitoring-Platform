@@ -1,0 +1,118 @@
+{
+  "at": 1796351714.9883907,
+  "campaign": "RECOVERY_PILOTS_V2",
+  "selections": [
+    {
+      "stratum": "supplement",
+      "source_uid": 257134,
+      "source_window": [
+        41774,
+        52223,
+        1024,
+        1024
+      ],
+      "pixels": 3145728,
+      "crop_edges_not_accuracy_gt": true,
+      "manifest": "/root/urban-production/xian_full_20261202/recovery_pilots_v2/supplement/MANIFEST.json",
+      "b0_components": {
+        "2018": 41,
+        "2019": 17,
+        "2020": 22
+      }
+    },
+    {
+      "stratum": "tiny_roof",
+      "source_uid": 52977,
+      "source_window": [
+        2460,
+        27378,
+        1024,
+        1024
+      ],
+      "pixels": 3145728,
+      "crop_edges_not_accuracy_gt": true,
+      "manifest": "/root/urban-production/xian_full_20261202/recovery_pilots_v2/tiny_roof/MANIFEST.json",
+      "b0_components": {
+        "2018": 30,
+        "2019": 14,
+        "2020": 9
+      }
+    },
+    {
+      "stratum": "gap_repair",
+      "source_uid": null,
+      "source_window": [
+        94208,
+        88064,
+        1024,
+        1024
+      ],
+      "pixels": 3145728,
+      "crop_edges_not_accuracy_gt": true,
+      "manifest": "/root/urban-production/xian_full_20261202/recovery_pilots_v2/gap_repair/MANIFEST.json",
+      "b0_components": {
+        "2018": 50,
+        "2019": 36,
+        "2020": 115
+      }
+    },
+    {
+      "stratum": "facade_conflict",
+      "source_uid": 384944,
+      "source_window": [
+        55664,
+        58301,
+        1024,
+        1024
+      ],
+      "pixels": 3145728,
+      "crop_edges_not_accuracy_gt": true,
+      "manifest": "/root/urban-production/xian_full_20261202/recovery_pilots_v2/facade_conflict/MANIFEST.json",
+      "b0_components": {
+        "2018": 32,
+        "2019": 38,
+        "2020": 38
+      }
+    },
+    {
+      "stratum": "high_roof_low_context",
+      "source_uid": 106676,
+      "source_window": [
+        136822,
+        50079,
+        1024,
+        1024
+      ],
+      "pixels": 3145728,
+      "crop_edges_not_accuracy_gt": true,
+      "manifest": "/root/urban-production/xian_full_20261202/recovery_pilots_v2/high_roof_low_context/MANIFEST.json",
+      "b0_components": {
+        "2018": 38,
+        "2019": 37,
+        "2020": 36
+      }
+    },
+    {
+      "stratum": "large_roof",
+      "source_uid": 205671,
+      "source_window": [
+        63809,
+        84440,
+        1024,
+        1024
+      ],
+      "pixels": 3145728,
+      "crop_edges_not_accuracy_gt": true,
+      "manifest": "/root/urban-production/xian_full_20261202/recovery_pilots_v2/large_roof/MANIFEST.json",
+      "b0_components": {
+        "2018": 38,
+        "2019": 45,
+        "2020": 46
+      }
+    }
+  ],
+  "distinct_windows": 6,
+  "b0_components_total": 682,
+  "human_calibration": "DEFERRED_BY_USER",
+  "formal_10000_object_benchmark_complete": false
+}

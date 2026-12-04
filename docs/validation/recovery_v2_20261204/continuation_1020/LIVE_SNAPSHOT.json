@@ -1,0 +1,88 @@
+{
+  "at": 1796352048.9006054,
+  "pilots": [
+    {
+      "name": "gap_repair",
+      "remote": "/root/urban-production/xian_full_20261202/outputs/recovery_pilots_v2_gap_repair",
+      "status": "AUDIT_BLOCKED",
+      "stage": "audit",
+      "detail": {
+        "complete": true,
+        "path": "/root/urban-production/xian_full_20261202/outputs/recovery_pilots_v2_gap_repair/products/2019_2020/states_2019_2020.tif",
+        "sha256": "dcb325de8efdf80f2bb4992a39c64ab2a351750a7ca1112df2b4dd284b15ce8d",
+        "outline_sha256": "3f2a1becd886b21f08cab218b6213a3f082b58915b624a8aab2b2a36edae38b5",
+        "class_pixels": {
+          "1": 296926,
+          "3": 213544,
+          "2": 13423
+        },
+        "class_area_m2": {
+          "1": 21841.006944520166,
+          "3": 15707.55879690405,
+          "2": 987.3591472101398
+        },
+        "overlap_pixels_before_priority": 421,
+        "class_codes": {
+          "stable": 1,
+          "demolition": 3,
+          "addition": 2
+        },
+        "nodata": 255,
+        "background": 0,
+        "area_method": "source_pixel_geodesic"
+      },
+      "at": 1796351871.5588078
+    },
+    {
+      "name": "high_roof_low_context",
+      "remote": "/root/urban-production/xian_full_20261202/outputs/recovery_pilots_v2_high_roof_low_context",
+      "status": null,
+      "stage": "object_review",
+      "detail": {
+        "reviewed_this_run": 30,
+        "remaining": 81
+      },
+      "at": 1796351987.829934
+    },
+    {
+      "name": "facade_conflict",
+      "remote": "/root/urban-production/xian_full_20261202/outputs/recovery_pilots_v2_facade_conflict",
+      "status": null,
+      "stage": null,
+      "detail": null,
+      "at": null
+    },
+    {
+      "name": "tiny_roof",
+      "remote": "/root/urban-production/xian_full_20261202/outputs/recovery_pilots_v2_tiny_roof",
+      "status": null,
+      "stage": null,
+      "detail": null,
+      "at": null
+    },
+    {
+      "name": "supplement",
+      "remote": "/root/urban-production/xian_full_20261202/outputs/recovery_pilots_v2_supplement",
+      "status": null,
+      "stage": null,
+      "detail": null,
+      "at": null
+    },
+    {
+      "name": "large_roof",
+      "remote": "/root/urban-production/xian_full_20261202/outputs/recovery_pilots_v2_large_roof",
+      "status": null,
+      "stage": null,
+      "detail": null,
+      "at": null
+    }
+  ],
+  "gt_probe": {
+    "status": "QUEUED",
+    "processed": 0,
+    "metrics": null
+  },
+  "returned": {
+    "gap_repair": "AUDIT_BLOCKED"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "at": 1796351619.4905627,
+  "human_calibration": "DEFERRED_BY_USER_NO_REVIEWER",
+  "human_labels_received": 0,
+  "campaign": "RECOVERY_PILOTS_V2.json",
+  "timing_service": "xian-recovery-pilots-v2.service",
+  "gt_probe_service": "xian-visual-gt-probe.service",
+  "gt_probe_waits_for_timing": true,
+  "gt_probe_samples": 48,
+  "test_read": false,
+  "main_production_resumed": false,
+  "automatic_routing_promotion": false,
+  "gt_probe_codec": "WHU_VISIBLE_WHITE_BINARY_PIL_V1",
+  "gt_probe_path": "/root/urban-production/xian_full_20261202/whu_presence_probe_v2",
+  "invalid_raw_probe_quarantined": true
+}

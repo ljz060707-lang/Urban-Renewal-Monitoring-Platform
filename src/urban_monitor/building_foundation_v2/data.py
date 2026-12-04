@@ -8,10 +8,26 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
+from PIL import Image
 import torch
 from scipy import ndimage
 from torch.nn import functional as F
 from torch.utils.data import Dataset
+
+
+def load_whu_building_mask(path: Path, image_size: int | None = None) -> np.ndarray:
+    """Decode visible white building labels, including MINISWHITE/palettes.
+
+    Raw GDAL samples of a 1-bit MINISWHITE TIFF have inverse numerical values:
+    value zero is white. Comparing raw samples with >0 reverses supervision.
+    PIL resolves TIFF photometric and palette interpretation before thresholding.
+    """
+    with Image.open(path) as image:
+        image=image.convert('L')
+        if image_size is not None:image=image.resize((image_size,image_size),Image.Resampling.NEAREST)
+        label=np.asarray(image)
+    if not set(np.unique(label)).issubset({0,1,255}):raise ValueError('WHU label is not a supported binary mask: '+str(path))
+    return (label>0).astype('float32')
 
 
 def sha256_file(path: Path) -> str:
@@ -53,6 +69,7 @@ def build_whu_manifest(root: Path, output: Path, *, train_limit: int | None = No
                 "label_path": str(label.resolve()),
                 "image_sha256": sha256_file(image),
                 "label_sha256": sha256_file(label),
+                "label_codec": "WHU_VISIBLE_WHITE_BINARY_PIL_V1",
                 "crs": None,
                 "spatial_isolation_strength": "official_dataset_split_no_geospatial_crs",
                 "test_pixel_read": False,
@@ -79,7 +96,7 @@ class WHUBuildingDataset(Dataset):
         from rasterio.enums import Resampling  # type: ignore
         row = self.rows[index]
         with rasterio.open(row["image_path"]) as ds: image = ds.read(out_shape=(3, self.image_size, self.image_size), resampling=Resampling.bilinear)
-        with rasterio.open(row["label_path"]) as ds: label = ds.read(1, out_shape=(self.image_size, self.image_size), resampling=Resampling.nearest)
+        label = load_whu_building_mask(Path(row["label_path"]), self.image_size)
         image = np.asarray(image, dtype="float32") / 255.0
         label = (np.asarray(label) > 0).astype("float32")
         if self.train and (index * 17) % 2 == 0:
@@ -93,5 +110,5 @@ class WHUBuildingDataset(Dataset):
             "boundary": torch.from_numpy(boundary[None].astype("float32")),
             "distance": torch.from_numpy(np.tanh(distance / 10.0)[None].astype("float32")),
             "sample_id": row["sample_id"], "split": row["split"],
-            "metadata": {key: ("" if value is None else str(value)) for key, value in row.items()},
+            "metadata": {**{key: ("" if value is None else str(value)) for key, value in row.items()}, "label_codec": "WHU_VISIBLE_WHITE_BINARY_PIL_V1"},
         }

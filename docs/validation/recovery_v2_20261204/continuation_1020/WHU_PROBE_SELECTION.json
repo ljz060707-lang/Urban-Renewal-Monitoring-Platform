@@ -1,0 +1,975 @@
+{
+  "samples": [
+    {
+      "id": "val_856",
+      "image": "val_856.jpg",
+      "image_sha256": "f6aad4018747c6abd233b488625ea7a2c59456aab5d3787385fcebedde8fca23",
+      "gt_patch": "val_856_gt.png",
+      "gt_patch_sha256": "7373d93c0cc4bf540ee0e6279ba16a8694eb8bffd10a83bcbaaaf02af9dc7716",
+      "gt_building_present": false,
+      "gt_fraction": 0.0,
+      "source_image": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\image\\val_856.tif",
+      "source_image_sha256": "6c34b9880239d7348a2919620a0df9ace17a859c530d51b4b3fbfc833b48f8c2",
+      "source_label": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\label\\val_856.tif",
+      "source_label_sha256": "553f7b6881b0350687493348e22e52ea03282bbe52ebdc57805e5db755c2ed74",
+      "source_window": [
+        176,
+        368,
+        64,
+        64
+      ],
+      "split": "val"
+    },
+    {
+      "id": "val_827",
+      "image": "val_827.jpg",
+      "image_sha256": "a14943a6a3314928866b261fc9adfe12921c19b3306f82115f498e1ec3fce36e",
+      "gt_patch": "val_827_gt.png",
+      "gt_patch_sha256": "7373d93c0cc4bf540ee0e6279ba16a8694eb8bffd10a83bcbaaaf02af9dc7716",
+      "gt_building_present": false,
+      "gt_fraction": 0.0,
+      "source_image": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\image\\val_827.tif",
+      "source_image_sha256": "170ee71154032239048eadf8427fd6047b9b64b4b28ec800d8c486461fad3431",
+      "source_label": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\label\\val_827.tif",
+      "source_label_sha256": "58f78320eed8bb98ba0da748f73baecf6010e745a5480c3775f033732b5a36d8",
+      "source_window": [
+        80,
+        368,
+        64,
+        64
+      ],
+      "split": "val"
+    },
+    {
+      "id": "val_932",
+      "image": "val_932.jpg",
+      "image_sha256": "02e0287285486be97249a55229bc9fe450e24ecdeec176fcc2fbd960cf445096",
+      "gt_patch": "val_932_gt.png",
+      "gt_patch_sha256": "7373d93c0cc4bf540ee0e6279ba16a8694eb8bffd10a83bcbaaaf02af9dc7716",
+      "gt_building_present": false,
+      "gt_fraction": 0.0,
+      "source_image": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\image\\val_932.tif",
+      "source_image_sha256": "f264dbc47be627cacf4249d194896bdabb337659d7b153bea6ac97977d116972",
+      "source_label": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\label\\val_932.tif",
+      "source_label_sha256": "bdca5b77d9c095c314ececbc5ab89c3ca2fe16e9c7513f492b101dd42e7be3a6",
+      "source_window": [
+        112,
+        336,
+        64,
+        64
+      ],
+      "split": "val"
+    },
+    {
+      "id": "val_450",
+      "image": "val_450.jpg",
+      "image_sha256": "966249f28c7cc8a75c1859fc042d637d59b45ed883c45e592c255060e1d2c83b",
+      "gt_patch": "val_450_gt.png",
+      "gt_patch_sha256": "7373d93c0cc4bf540ee0e6279ba16a8694eb8bffd10a83bcbaaaf02af9dc7716",
+      "gt_building_present": false,
+      "gt_fraction": 0.0,
+      "source_image": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\image\\val_450.tif",
+      "source_image_sha256": "f202a3d25d1c78bedb4dbd11a70fae591558813fe69cb80a21b7621677599ed1",
+      "source_label": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\label\\val_450.tif",
+      "source_label_sha256": "bdca5b77d9c095c314ececbc5ab89c3ca2fe16e9c7513f492b101dd42e7be3a6",
+      "source_window": [
+        304,
+        16,
+        64,
+        64
+      ],
+      "split": "val"
+    },
+    {
+      "id": "val_393",
+      "image": "val_393.jpg",
+      "image_sha256": "f45a15ab6cb28cfa091eb6e0540061ec64f01d238c9f216289deb22392664e82",
+      "gt_patch": "val_393_gt.png",
+      "gt_patch_sha256": "7373d93c0cc4bf540ee0e6279ba16a8694eb8bffd10a83bcbaaaf02af9dc7716",
+      "gt_building_present": false,
+      "gt_fraction": 0.0,
+      "source_image": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\image\\val_393.tif",
+      "source_image_sha256": "cc91f090d5a1d2f33658eb7b56196c86b3a208dc5dd6ff5d34d1ae628301469f",
+      "source_label": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\label\\val_393.tif",
+      "source_label_sha256": "0dcff784d4c6ffdf2b83407014a49c49127a5a14c05e9043b6af70126bf343b8",
+      "source_window": [
+        48,
+        208,
+        64,
+        64
+      ],
+      "split": "val"
+    },
+    {
+      "id": "val_937",
+      "image": "val_937.jpg",
+      "image_sha256": "3ed7ac616b51703477fd17a6878c75c36667c3ebb62870cc5affdf6702802638",
+      "gt_patch": "val_937_gt.png",
+      "gt_patch_sha256": "7373d93c0cc4bf540ee0e6279ba16a8694eb8bffd10a83bcbaaaf02af9dc7716",
+      "gt_building_present": false,
+      "gt_fraction": 0.0,
+      "source_image": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\image\\val_937.tif",
+      "source_image_sha256": "9026a5c2e8f3aa5f94a319efac9234b506ecd0ac0eac2184f06bc9ffdca22f60",
+      "source_label": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\label\\val_937.tif",
+      "source_label_sha256": "c0001bff490df609a307e7aa121a9f489aff2b90cc2c8a0d3168b11a85f5f08b",
+      "source_window": [
+        144,
+        144,
+        64,
+        64
+      ],
+      "split": "val"
+    },
+    {
+      "id": "val_825",
+      "image": "val_825.jpg",
+      "image_sha256": "47eae8263dae6f5dccbe2f8ac79df2efcda6ad7e9d9cb38a74c8e81c41a89eb9",
+      "gt_patch": "val_825_gt.png",
+      "gt_patch_sha256": "7373d93c0cc4bf540ee0e6279ba16a8694eb8bffd10a83bcbaaaf02af9dc7716",
+      "gt_building_present": false,
+      "gt_fraction": 0.0,
+      "source_image": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\image\\val_825.tif",
+      "source_image_sha256": "1ab20a2e67d7959c957c2f79682067fe3169c2ae45708d38f14378593a81d1dd",
+      "source_label": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\label\\val_825.tif",
+      "source_label_sha256": "9743d2bb28374396793cd419183b14af90d45d90d025e88d69eac59ca1f1d3fd",
+      "source_window": [
+        48,
+        16,
+        64,
+        64
+      ],
+      "split": "val"
+    },
+    {
+      "id": "val_457",
+      "image": "val_457.jpg",
+      "image_sha256": "15bffa611d6c955afcaef115c718d5da7f120bf38b6a6a02957174d8fc7cb1d4",
+      "gt_patch": "val_457_gt.png",
+      "gt_patch_sha256": "40f69548c38eb9ec6f2e1c7f5b75c9c1ba2b8e03ad2a8b08851170a33d29ecaa",
+      "gt_building_present": true,
+      "gt_fraction": 0.512451171875,
+      "source_image": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\image\\val_457.tif",
+      "source_image_sha256": "28082fc193a9b1fa8dc0cbe32fbc8b7fa2070870bbd0adc367cc92b4708e2abd",
+      "source_label": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\label\\val_457.tif",
+      "source_label_sha256": "8f830e1cc8968744c2b6e35a8bf1ab91ebac1d858f2ffe557b5a70e949eb8c88",
+      "source_window": [
+        400,
+        368,
+        64,
+        64
+      ],
+      "split": "val"
+    },
+    {
+      "id": "val_28",
+      "image": "val_28.jpg",
+      "image_sha256": "d12ff009859470db0d2043173d32dc34b6a0b1338405d4a6efc0d4c0e7fd00c7",
+      "gt_patch": "val_28_gt.png",
+      "gt_patch_sha256": "7373d93c0cc4bf540ee0e6279ba16a8694eb8bffd10a83bcbaaaf02af9dc7716",
+      "gt_building_present": false,
+      "gt_fraction": 0.0,
+      "source_image": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\image\\val_28.tif",
+      "source_image_sha256": "2f16c79dd9b8f849e564db4f469fa1e8e61912233517527aef2024effa3c7263",
+      "source_label": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\label\\val_28.tif",
+      "source_label_sha256": "f90bd29a75edfe2ce718a479b3a4668e3a291ca639f182c8f33f0f5f0acf85a4",
+      "source_window": [
+        144,
+        240,
+        64,
+        64
+      ],
+      "split": "val"
+    },
+    {
+      "id": "val_945",
+      "image": "val_945.jpg",
+      "image_sha256": "e1c030d7a5dbecbcc836dd104e0aeb4464b905bb44481be37f9df3abc1b24ec8",
+      "gt_patch": "val_945_gt.png",
+      "gt_patch_sha256": "7373d93c0cc4bf540ee0e6279ba16a8694eb8bffd10a83bcbaaaf02af9dc7716",
+      "gt_building_present": false,
+      "gt_fraction": 0.0,
+      "source_image": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\image\\val_945.tif",
+      "source_image_sha256": "6189e0468fcda494394a730f02d87f77baf048c12898fd6887679ecd9ab9054a",
+      "source_label": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\label\\val_945.tif",
+      "source_label_sha256": "bdca5b77d9c095c314ececbc5ab89c3ca2fe16e9c7513f492b101dd42e7be3a6",
+      "source_window": [
+        400,
+        112,
+        64,
+        64
+      ],
+      "split": "val"
+    },
+    {
+      "id": "val_531",
+      "image": "val_531.jpg",
+      "image_sha256": "e02d3244c147b62dc4f0082acb7de4c6ca2a24ccd7ef37087f62e06ebeb4e6c3",
+      "gt_patch": "val_531_gt.png",
+      "gt_patch_sha256": "db873bc51668ebf67852d6cdb93de4ce9f795bd407e6a30795b7edb4d74ecf94",
+      "gt_building_present": true,
+      "gt_fraction": 0.57373046875,
+      "source_image": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\image\\val_531.tif",
+      "source_image_sha256": "9aba795af793c02b8023ccc8dc6a998e27e8372e2fc044ceabef53a23b638688",
+      "source_label": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\label\\val_531.tif",
+      "source_label_sha256": "f69e6cfa2055a0dcf7abae22b45c1f81e70dde8ccf5ef7fe7227f2ae92f01cc3",
+      "source_window": [
+        208,
+        208,
+        64,
+        64
+      ],
+      "split": "val"
+    },
+    {
+      "id": "val_236",
+      "image": "val_236.jpg",
+      "image_sha256": "b55f716d9f6b5ec7a442ba0dcddfb75fd8680bf4ef407552777cd903bb8fd4eb",
+      "gt_patch": "val_236_gt.png",
+      "gt_patch_sha256": "7373d93c0cc4bf540ee0e6279ba16a8694eb8bffd10a83bcbaaaf02af9dc7716",
+      "gt_building_present": false,
+      "gt_fraction": 0.0,
+      "source_image": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\image\\val_236.tif",
+      "source_image_sha256": "7b9551e88140baee7ccfbbffab625449ff19a72c7a7ba13b9e50ea192eb2e233",
+      "source_label": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\label\\val_236.tif",
+      "source_label_sha256": "bdca5b77d9c095c314ececbc5ab89c3ca2fe16e9c7513f492b101dd42e7be3a6",
+      "source_window": [
+        400,
+        48,
+        64,
+        64
+      ],
+      "split": "val"
+    },
+    {
+      "id": "val_431",
+      "image": "val_431.jpg",
+      "image_sha256": "297526384354820e98a8dd545c2f4b0280a43a4ead7acbe84f53244f9597f9ba",
+      "gt_patch": "val_431_gt.png",
+      "gt_patch_sha256": "7373d93c0cc4bf540ee0e6279ba16a8694eb8bffd10a83bcbaaaf02af9dc7716",
+      "gt_building_present": false,
+      "gt_fraction": 0.0,
+      "source_image": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\image\\val_431.tif",
+      "source_image_sha256": "a5d069729e3940e825e96e2ec09385c9cb725616ec8f05b6993081964b9e9737",
+      "source_label": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\label\\val_431.tif",
+      "source_label_sha256": "61cd31f9de51e64bbd33a70b7f959653133159233c6c4c6031b967bee8952ecc",
+      "source_window": [
+        80,
+        112,
+        64,
+        64
+      ],
+      "split": "val"
+    },
+    {
+      "id": "val_129",
+      "image": "val_129.jpg",
+      "image_sha256": "8b7567c1e43ee2082f9692a430ff83d5aa04c984362983203b7278726e903bd5",
+      "gt_patch": "val_129_gt.png",
+      "gt_patch_sha256": "7373d93c0cc4bf540ee0e6279ba16a8694eb8bffd10a83bcbaaaf02af9dc7716",
+      "gt_building_present": false,
+      "gt_fraction": 0.0,
+      "source_image": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\image\\val_129.tif",
+      "source_image_sha256": "6ac069d6139466dfbd11e5848f19fe0c5ac4d2d0b2e1ddeb2ac0a0af26100503",
+      "source_label": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\label\\val_129.tif",
+      "source_label_sha256": "bdca5b77d9c095c314ececbc5ab89c3ca2fe16e9c7513f492b101dd42e7be3a6",
+      "source_window": [
+        48,
+        16,
+        64,
+        64
+      ],
+      "split": "val"
+    },
+    {
+      "id": "val_30",
+      "image": "val_30.jpg",
+      "image_sha256": "d53240d4dba7f9e44b1cb94872263e9dc1decbe4de33da0b84818e824e9682e4",
+      "gt_patch": "val_30_gt.png",
+      "gt_patch_sha256": "7373d93c0cc4bf540ee0e6279ba16a8694eb8bffd10a83bcbaaaf02af9dc7716",
+      "gt_building_present": false,
+      "gt_fraction": 0.0,
+      "source_image": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\image\\val_30.tif",
+      "source_image_sha256": "c2dbdb4f59eb552894a37fce3aba3ff597636101a04a2a865c973982543677fe",
+      "source_label": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\label\\val_30.tif",
+      "source_label_sha256": "cb993d1a8c715e0b7c95dc240f3789caa5361df0c5d6a9a7b7f52621e61d4e01",
+      "source_window": [
+        80,
+        176,
+        64,
+        64
+      ],
+      "split": "val"
+    },
+    {
+      "id": "val_288",
+      "image": "val_288.jpg",
+      "image_sha256": "0759060dc6822e6112a6d108f0e86914937a1fed47c7e746c04ab2d74f27cc4e",
+      "gt_patch": "val_288_gt.png",
+      "gt_patch_sha256": "7373d93c0cc4bf540ee0e6279ba16a8694eb8bffd10a83bcbaaaf02af9dc7716",
+      "gt_building_present": false,
+      "gt_fraction": 0.0,
+      "source_image": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\image\\val_288.tif",
+      "source_image_sha256": "90078937e2903d3e9f13daeafd3546941f21b2f1244dbef60ab820ae8a1daf36",
+      "source_label": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\label\\val_288.tif",
+      "source_label_sha256": "c0b11aabc951b7093b34ae2db24fc9fa0a8aea3b573a1a578fd9d8849fd03ff5",
+      "source_window": [
+        400,
+        112,
+        64,
+        64
+      ],
+      "split": "val"
+    },
+    {
+      "id": "val_371",
+      "image": "val_371.jpg",
+      "image_sha256": "20971eb9caf84801e075734c74f05844a5cc6d6d48be5635067b1724de072b38",
+      "gt_patch": "val_371_gt.png",
+      "gt_patch_sha256": "7373d93c0cc4bf540ee0e6279ba16a8694eb8bffd10a83bcbaaaf02af9dc7716",
+      "gt_building_present": false,
+      "gt_fraction": 0.0,
+      "source_image": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\image\\val_371.tif",
+      "source_image_sha256": "2528b6a2571dc05a5b3758ae490903fac9692686ff2b8e2724e0dc19859becbe",
+      "source_label": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\label\\val_371.tif",
+      "source_label_sha256": "bdca5b77d9c095c314ececbc5ab89c3ca2fe16e9c7513f492b101dd42e7be3a6",
+      "source_window": [
+        16,
+        48,
+        64,
+        64
+      ],
+      "split": "val"
+    },
+    {
+      "id": "val_813",
+      "image": "val_813.jpg",
+      "image_sha256": "53acecdd0570cdf78545351c0f56555464b2c57f6dc77409909516088091b667",
+      "gt_patch": "val_813_gt.png",
+      "gt_patch_sha256": "4d7dbe607c1b3da6c8b683a1851b51ef17d93428fe1a11b98dd6b36eee0f5da7",
+      "gt_building_present": true,
+      "gt_fraction": 0.533203125,
+      "source_image": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\image\\val_813.tif",
+      "source_image_sha256": "4db31650f636e35914edd186d70f65666ed555303528bb5f1962aee4eef194e0",
+      "source_label": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\label\\val_813.tif",
+      "source_label_sha256": "0e3b0d9ff4257094d024421fe9a6e20a93fd5ac64d74804f57acf32291583ed2",
+      "source_window": [
+        16,
+        112,
+        64,
+        64
+      ],
+      "split": "val"
+    },
+    {
+      "id": "val_571",
+      "image": "val_571.jpg",
+      "image_sha256": "cff894610f2cc448daa8bfe3a2269cc19b52a6b0845efe3ce5c0bba1fabdf757",
+      "gt_patch": "val_571_gt.png",
+      "gt_patch_sha256": "7373d93c0cc4bf540ee0e6279ba16a8694eb8bffd10a83bcbaaaf02af9dc7716",
+      "gt_building_present": false,
+      "gt_fraction": 0.0,
+      "source_image": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\image\\val_571.tif",
+      "source_image_sha256": "575184e071318f28c11e88e93c2491f988ab7113681c7ba36c640fbbec6257fe",
+      "source_label": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\label\\val_571.tif",
+      "source_label_sha256": "bdca5b77d9c095c314ececbc5ab89c3ca2fe16e9c7513f492b101dd42e7be3a6",
+      "source_window": [
+        16,
+        16,
+        64,
+        64
+      ],
+      "split": "val"
+    },
+    {
+      "id": "val_205",
+      "image": "val_205.jpg",
+      "image_sha256": "e768ccf4dab8cd43754d53552fdfc4bb2486a1ff668baf172da02f51c9a46185",
+      "gt_patch": "val_205_gt.png",
+      "gt_patch_sha256": "7373d93c0cc4bf540ee0e6279ba16a8694eb8bffd10a83bcbaaaf02af9dc7716",
+      "gt_building_present": false,
+      "gt_fraction": 0.0,
+      "source_image": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\image\\val_205.tif",
+      "source_image_sha256": "ecc089a8d7e0712a4cb0e38ff47a0c5af5033765c74a1040a91f43f95d804022",
+      "source_label": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\label\\val_205.tif",
+      "source_label_sha256": "d2aa7997ef3081a11289a3fe813a4d24d0a8dc3f4a44d58c9c7045c6711a9626",
+      "source_window": [
+        208,
+        208,
+        64,
+        64
+      ],
+      "split": "val"
+    },
+    {
+      "id": "val_290",
+      "image": "val_290.jpg",
+      "image_sha256": "636dc513472dea1626852807d5fabe256a2a55aab056d336674016bceb3f970a",
+      "gt_patch": "val_290_gt.png",
+      "gt_patch_sha256": "7373d93c0cc4bf540ee0e6279ba16a8694eb8bffd10a83bcbaaaf02af9dc7716",
+      "gt_building_present": false,
+      "gt_fraction": 0.0,
+      "source_image": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\image\\val_290.tif",
+      "source_image_sha256": "9c6d9377ccffd174c7c600404d282f82ed230f336c83c2c14569615d834e1c4a",
+      "source_label": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\label\\val_290.tif",
+      "source_label_sha256": "c2da8b79f723363ed51f63307c491fa30d11d31731ad7b07c8dfc78b75a2fbf1",
+      "source_window": [
+        48,
+        208,
+        64,
+        64
+      ],
+      "split": "val"
+    },
+    {
+      "id": "val_717",
+      "image": "val_717.jpg",
+      "image_sha256": "2617b825015bc4eb7b64fee0b5a82ddd225ca28ea40050c0aaa2d1f67d90e3fd",
+      "gt_patch": "val_717_gt.png",
+      "gt_patch_sha256": "7373d93c0cc4bf540ee0e6279ba16a8694eb8bffd10a83bcbaaaf02af9dc7716",
+      "gt_building_present": false,
+      "gt_fraction": 0.0,
+      "source_image": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\image\\val_717.tif",
+      "source_image_sha256": "28d9f584f16c3678aabada229812d18d18a93a9b0ab4bb5208bcdaca758d096f",
+      "source_label": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\label\\val_717.tif",
+      "source_label_sha256": "537e8139b5a9db9a2d3ae901d2a62fcb2fe5e0bb9dae80b8da53607d83d4f96b",
+      "source_window": [
+        16,
+        80,
+        64,
+        64
+      ],
+      "split": "val"
+    },
+    {
+      "id": "val_998",
+      "image": "val_998.jpg",
+      "image_sha256": "a2fae82c0d79a6096cf56951e69066bad7a85fd83f6e9ee9a1b86106d138f066",
+      "gt_patch": "val_998_gt.png",
+      "gt_patch_sha256": "7373d93c0cc4bf540ee0e6279ba16a8694eb8bffd10a83bcbaaaf02af9dc7716",
+      "gt_building_present": false,
+      "gt_fraction": 0.0,
+      "source_image": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\image\\val_998.tif",
+      "source_image_sha256": "bcb93b96698ad52ec8137a3dc0520046f44377da48df0071f36f0d2ca8fe7629",
+      "source_label": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\label\\val_998.tif",
+      "source_label_sha256": "bdca5b77d9c095c314ececbc5ab89c3ca2fe16e9c7513f492b101dd42e7be3a6",
+      "source_window": [
+        208,
+        240,
+        64,
+        64
+      ],
+      "split": "val"
+    },
+    {
+      "id": "val_734",
+      "image": "val_734.jpg",
+      "image_sha256": "b371b2479c9789b9d5ceef9b0ce1c8c21be65a7d8c5c4bf02ddecad4693e8a9c",
+      "gt_patch": "val_734_gt.png",
+      "gt_patch_sha256": "7373d93c0cc4bf540ee0e6279ba16a8694eb8bffd10a83bcbaaaf02af9dc7716",
+      "gt_building_present": false,
+      "gt_fraction": 0.0,
+      "source_image": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\image\\val_734.tif",
+      "source_image_sha256": "cd48b056739b4f071caedcef4698552ce50049108fdc28f6e86c7da64d79d040",
+      "source_label": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\label\\val_734.tif",
+      "source_label_sha256": "7d3028a4f0569a1bd9d258784dc2ec67a167bfe23183eebeda26bbe62f3097ee",
+      "source_window": [
+        400,
+        80,
+        64,
+        64
+      ],
+      "split": "val"
+    },
+    {
+      "id": "val_277",
+      "image": "val_277.jpg",
+      "image_sha256": "55769c66a995ec5db28733f31b2128799137b2b66508ef5174b83958b04bf3d6",
+      "gt_patch": "val_277_gt.png",
+      "gt_patch_sha256": "7373d93c0cc4bf540ee0e6279ba16a8694eb8bffd10a83bcbaaaf02af9dc7716",
+      "gt_building_present": false,
+      "gt_fraction": 0.0,
+      "source_image": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\image\\val_277.tif",
+      "source_image_sha256": "c7f3c532409572972919cd6e3207659229514485a7817d9f77499ade18d8f640",
+      "source_label": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\label\\val_277.tif",
+      "source_label_sha256": "3bc1c2254994665892df6330b6c24cb2958edb22b822d7c4322cba69b372bc88",
+      "source_window": [
+        144,
+        176,
+        64,
+        64
+      ],
+      "split": "val"
+    },
+    {
+      "id": "val_165",
+      "image": "val_165.jpg",
+      "image_sha256": "239eb070691e2463e0c81376e6e730ab2565a013508939f9c629afa0fdb0afca",
+      "gt_patch": "val_165_gt.png",
+      "gt_patch_sha256": "7373d93c0cc4bf540ee0e6279ba16a8694eb8bffd10a83bcbaaaf02af9dc7716",
+      "gt_building_present": false,
+      "gt_fraction": 0.0,
+      "source_image": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\image\\val_165.tif",
+      "source_image_sha256": "4cc6915640a5c5dab84cbb4967870a1be4d70eb720af357d5f5bd87ac2fc93be",
+      "source_label": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\label\\val_165.tif",
+      "source_label_sha256": "ff1c013612fb928e8283775d800240f9c48945288e40b12ca48c69df8cac4114",
+      "source_window": [
+        80,
+        16,
+        64,
+        64
+      ],
+      "split": "val"
+    },
+    {
+      "id": "val_850",
+      "image": "val_850.jpg",
+      "image_sha256": "66c680b6587bd215307f5b8e2a230af9f4dc5222a779efa6680d9ccfaa512d19",
+      "gt_patch": "val_850_gt.png",
+      "gt_patch_sha256": "c9acab95e688acf0bdc952966cf2edfde63feba5d647237af8ec08db5fa4be68",
+      "gt_building_present": true,
+      "gt_fraction": 0.540283203125,
+      "source_image": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\image\\val_850.tif",
+      "source_image_sha256": "23abe6fb2e41dee941c1c1c1c24c249799c883da673920a33fc2e12ce0ab1345",
+      "source_label": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\label\\val_850.tif",
+      "source_label_sha256": "b1b74ec011197d5f41165ceed83e15f03683b280ca16587d6513a32e8b4b6e82",
+      "source_window": [
+        240,
+        80,
+        64,
+        64
+      ],
+      "split": "val"
+    },
+    {
+      "id": "val_550",
+      "image": "val_550.jpg",
+      "image_sha256": "fd4812f466f2272a838b9553c24e962c05e76064f6cb457ea5e5db477244090c",
+      "gt_patch": "val_550_gt.png",
+      "gt_patch_sha256": "7373d93c0cc4bf540ee0e6279ba16a8694eb8bffd10a83bcbaaaf02af9dc7716",
+      "gt_building_present": false,
+      "gt_fraction": 0.0,
+      "source_image": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\image\\val_550.tif",
+      "source_image_sha256": "9200b0808d7a54cda75603e91d71004b689b900c811891ccec7f6d28a143c8b9",
+      "source_label": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\label\\val_550.tif",
+      "source_label_sha256": "44ce52cdb2611c35d9de8a42f5e25b9b37518f9ddc1196be4765109a272327f0",
+      "source_window": [
+        400,
+        80,
+        64,
+        64
+      ],
+      "split": "val"
+    },
+    {
+      "id": "val_732",
+      "image": "val_732.jpg",
+      "image_sha256": "b15fb2f7d8f9b4b3af5483a79f01aed0c7e87f600d61e789b855ad7d86c1a997",
+      "gt_patch": "val_732_gt.png",
+      "gt_patch_sha256": "f5258cdd1d063491a5410827b0a5a5b1c7ba8a81fe539d4870f7b5001ea40279",
+      "gt_building_present": true,
+      "gt_fraction": 1.0,
+      "source_image": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\image\\val_732.tif",
+      "source_image_sha256": "d14bed47626fc3927be137b5b826fc556e0a3343b7d8fd2c204a710e2a7447bc",
+      "source_label": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\label\\val_732.tif",
+      "source_label_sha256": "51e506e9d8d9c192e5d9add74f1ed4016cc490b7f93af068d583b4595cc48e52",
+      "source_window": [
+        144,
+        48,
+        64,
+        64
+      ],
+      "split": "val"
+    },
+    {
+      "id": "val_606",
+      "image": "val_606.jpg",
+      "image_sha256": "fe0607cdcbe019f9be2124489fc1d1cfe4a4fdbc6b1e84e499fd012dfe31c70c",
+      "gt_patch": "val_606_gt.png",
+      "gt_patch_sha256": "de17c66cc90ac2e35eb5b7679f2381111a27bc821110d8f4d82214c98793bbe8",
+      "gt_building_present": true,
+      "gt_fraction": 0.500732421875,
+      "source_image": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\image\\val_606.tif",
+      "source_image_sha256": "83f779419a1530fd068c4e074ded9bb5a162a1e22c2540ce45f19730129a02a1",
+      "source_label": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\label\\val_606.tif",
+      "source_label_sha256": "2e597ae04dcb4693401db590d8d6d431a287d58081d5a31c81a76dcb838bddc9",
+      "source_window": [
+        336,
+        400,
+        64,
+        64
+      ],
+      "split": "val"
+    },
+    {
+      "id": "val_486",
+      "image": "val_486.jpg",
+      "image_sha256": "22a91176e95e3e2a12bfa2bdf62826a9275263634cfcf03be4828b367b4a7f09",
+      "gt_patch": "val_486_gt.png",
+      "gt_patch_sha256": "9f0ee7cd221305f8dd49f2aa3fac1e68c4e4cff2eb4070b47e5f3d303d707ad2",
+      "gt_building_present": true,
+      "gt_fraction": 0.52197265625,
+      "source_image": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\image\\val_486.tif",
+      "source_image_sha256": "1b8dd989ef4f7c25c84a889abea3429c8200e1bb2348d3c2f3c9534c6986a18d",
+      "source_label": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\label\\val_486.tif",
+      "source_label_sha256": "31c3e4d9981d38b81199e2262b8f03011474783e64befccde47fa2c0e1db5184",
+      "source_window": [
+        240,
+        304,
+        64,
+        64
+      ],
+      "split": "val"
+    },
+    {
+      "id": "val_321",
+      "image": "val_321.jpg",
+      "image_sha256": "1e9dab07302da373d8c85a2fdf4d08558255b76dbeb49ab102273b353f35c54d",
+      "gt_patch": "val_321_gt.png",
+      "gt_patch_sha256": "1fb44b2166793a5e804178eecad16d52debd449deb5480de8dde176dcdeb0342",
+      "gt_building_present": true,
+      "gt_fraction": 0.678466796875,
+      "source_image": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\image\\val_321.tif",
+      "source_image_sha256": "7774249e0704d8670596023dd99cce227180b73a7bb43a76dbfc7a0740f7c5ea",
+      "source_label": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\label\\val_321.tif",
+      "source_label_sha256": "cb356f981cbc4039131a1a2f8e22f2d95f5ab68919eec1e7f18db9e92cfef4a5",
+      "source_window": [
+        240,
+        16,
+        64,
+        64
+      ],
+      "split": "val"
+    },
+    {
+      "id": "val_97",
+      "image": "val_97.jpg",
+      "image_sha256": "1fc3c3a5f9511c7bdf85b9401ebae67e09162214ac4609f81911ddfd38b215ac",
+      "gt_patch": "val_97_gt.png",
+      "gt_patch_sha256": "f5258cdd1d063491a5410827b0a5a5b1c7ba8a81fe539d4870f7b5001ea40279",
+      "gt_building_present": true,
+      "gt_fraction": 1.0,
+      "source_image": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\image\\val_97.tif",
+      "source_image_sha256": "7dc2bcb469969f1e5f074e7ec553afb00d398fef373a15ba985e8917cad902d4",
+      "source_label": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\label\\val_97.tif",
+      "source_label_sha256": "6c4af2ab606da58120b837059ef38fef1d21b53514bdc491f8e54950ab72109c",
+      "source_window": [
+        48,
+        240,
+        64,
+        64
+      ],
+      "split": "val"
+    },
+    {
+      "id": "val_124",
+      "image": "val_124.jpg",
+      "image_sha256": "aca422ae3d521c9d318d3cb8554e01d43bfbeb13ee4ea3ba9dde6e28da09afc5",
+      "gt_patch": "val_124_gt.png",
+      "gt_patch_sha256": "9b7310d86fe38485e46b35967fbbfb1b34198e19ef5e7d8cd798f012aeb15010",
+      "gt_building_present": true,
+      "gt_fraction": 0.557373046875,
+      "source_image": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\image\\val_124.tif",
+      "source_image_sha256": "a76afe08a3864fef5e74d509a51bf0fe17a09134373346ddba40ca745bfdc528",
+      "source_label": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\label\\val_124.tif",
+      "source_label_sha256": "8d9f96361782faf82183d1e88f1023fe2f79606728adc7e1bbf76fe1ddc90201",
+      "source_window": [
+        48,
+        368,
+        64,
+        64
+      ],
+      "split": "val"
+    },
+    {
+      "id": "val_826",
+      "image": "val_826.jpg",
+      "image_sha256": "eca700b5933def51346f5dcd49fb56046eedd243f42e042ba58a0e3548723dea",
+      "gt_patch": "val_826_gt.png",
+      "gt_patch_sha256": "d43799ad46c216ee0b227896b9b5df57e1a5dfdaf956b05ad190902e0e3f47d8",
+      "gt_building_present": true,
+      "gt_fraction": 0.515869140625,
+      "source_image": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\image\\val_826.tif",
+      "source_image_sha256": "7a1fc927392d89e45f18493578fb34cf8a5918b30de5b1e4c28587907e161edd",
+      "source_label": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\label\\val_826.tif",
+      "source_label_sha256": "e85829f89cb3fbb30c280dcfaeebbbd48263428afccdd9177923e26e051f417e",
+      "source_window": [
+        176,
+        176,
+        64,
+        64
+      ],
+      "split": "val"
+    },
+    {
+      "id": "val_577",
+      "image": "val_577.jpg",
+      "image_sha256": "102969071413a980406aeaec350c0eed5b8a8c914ef81535c81f3391846996f1",
+      "gt_patch": "val_577_gt.png",
+      "gt_patch_sha256": "50b5757059185d25028526cd099ff12324d22d1222aca327688f8a9d1e4d94ac",
+      "gt_building_present": true,
+      "gt_fraction": 0.556640625,
+      "source_image": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\image\\val_577.tif",
+      "source_image_sha256": "ba893346bd30f7ff15ab052c934eb260747bca5912acdf3b102307197e8b76f0",
+      "source_label": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\label\\val_577.tif",
+      "source_label_sha256": "301e412a166fa50d59088ee3918d58347869408ee31971f87f7f319bdc466bf5",
+      "source_window": [
+        48,
+        48,
+        64,
+        64
+      ],
+      "split": "val"
+    },
+    {
+      "id": "val_296",
+      "image": "val_296.jpg",
+      "image_sha256": "fdc78fc10bf4758087ad8568c009a390c448e64f05af577b581a9904b65cb639",
+      "gt_patch": "val_296_gt.png",
+      "gt_patch_sha256": "f5258cdd1d063491a5410827b0a5a5b1c7ba8a81fe539d4870f7b5001ea40279",
+      "gt_building_present": true,
+      "gt_fraction": 1.0,
+      "source_image": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\image\\val_296.tif",
+      "source_image_sha256": "6db8b347acfff84ba6e68992f6c35dd8bf17e2b721c0bedc21d580d67900d48a",
+      "source_label": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\label\\val_296.tif",
+      "source_label_sha256": "642e00c63cf7b5cd5360568455f7e43d5de538127b694a17a0e6967a219181b5",
+      "source_window": [
+        16,
+        176,
+        64,
+        64
+      ],
+      "split": "val"
+    },
+    {
+      "id": "val_454",
+      "image": "val_454.jpg",
+      "image_sha256": "51d81bea29e538b7d6c1328f749d1aa9a632cdecf90dba78e28ba34db3e5ea8b",
+      "gt_patch": "val_454_gt.png",
+      "gt_patch_sha256": "2706420d42ac4ae963fe90c84e109129d10c5d813a7453ddd404e61b21108fca",
+      "gt_building_present": true,
+      "gt_fraction": 0.70166015625,
+      "source_image": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\image\\val_454.tif",
+      "source_image_sha256": "e477a42e42be8a9461f6bd90603d25353897e8283ab346874b45ea0c463cc52c",
+      "source_label": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\label\\val_454.tif",
+      "source_label_sha256": "df747bf368583bd6424f36ada118fd2e9da02d838b2956b0a6f7211adb92f060",
+      "source_window": [
+        400,
+        144,
+        64,
+        64
+      ],
+      "split": "val"
+    },
+    {
+      "id": "val_149",
+      "image": "val_149.jpg",
+      "image_sha256": "c8d4fb0a86ad650f82e6cbc15635a2540fd540be699541be90798246c1e913a7",
+      "gt_patch": "val_149_gt.png",
+      "gt_patch_sha256": "b586d95eef19da77a3904577658ad6342005abad380f6b58e6c19c425f59e70c",
+      "gt_building_present": true,
+      "gt_fraction": 0.763916015625,
+      "source_image": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\image\\val_149.tif",
+      "source_image_sha256": "5380609f694b1ca52980709b4c29d14cc25c9094eb7ef383d9290dffc4d3e35a",
+      "source_label": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\label\\val_149.tif",
+      "source_label_sha256": "fee115d9c49dff9c6f5b60b29fd43b1f25a9f95eec26b9016066cc1eb1b245ea",
+      "source_window": [
+        16,
+        400,
+        64,
+        64
+      ],
+      "split": "val"
+    },
+    {
+      "id": "val_649",
+      "image": "val_649.jpg",
+      "image_sha256": "d30c4c3045d0d1fa77d9a7482b7d4ca2e10b13114cdb6ed1097f21c3549719d6",
+      "gt_patch": "val_649_gt.png",
+      "gt_patch_sha256": "f5258cdd1d063491a5410827b0a5a5b1c7ba8a81fe539d4870f7b5001ea40279",
+      "gt_building_present": true,
+      "gt_fraction": 1.0,
+      "source_image": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\image\\val_649.tif",
+      "source_image_sha256": "751704c5045e61253326a65822192e2d57c308655b80d29ffc41edfb4e6e1872",
+      "source_label": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\label\\val_649.tif",
+      "source_label_sha256": "066b9e94a060b22b3def2d16dec91ec9c6f4627a45bb2ce100dd6f568840cbcd",
+      "source_window": [
+        144,
+        208,
+        64,
+        64
+      ],
+      "split": "val"
+    },
+    {
+      "id": "val_698",
+      "image": "val_698.jpg",
+      "image_sha256": "353c34da663f0fd15fea52880482ed17f6f3a8ba0e857313be774486923999fa",
+      "gt_patch": "val_698_gt.png",
+      "gt_patch_sha256": "f5258cdd1d063491a5410827b0a5a5b1c7ba8a81fe539d4870f7b5001ea40279",
+      "gt_building_present": true,
+      "gt_fraction": 1.0,
+      "source_image": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\image\\val_698.tif",
+      "source_image_sha256": "b3da887a3f348690343deb1a3a143f954f21ceaf22b981774cd608920b9ab6c3",
+      "source_label": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\label\\val_698.tif",
+      "source_label_sha256": "5898fdf99e86050f79c1e85071b3478ad9eac32194ee498dedfc6c33a0d9d9cf",
+      "source_window": [
+        336,
+        336,
+        64,
+        64
+      ],
+      "split": "val"
+    },
+    {
+      "id": "val_677",
+      "image": "val_677.jpg",
+      "image_sha256": "86515bcf2c7d9bd73027bce3c248e6ba8157f89dc57f715f1a9b022f4722e6c4",
+      "gt_patch": "val_677_gt.png",
+      "gt_patch_sha256": "0f8ad8a56bb113dde16a90b635bc4aa80d7dcaecd4659259e448bbbc65c3c313",
+      "gt_building_present": true,
+      "gt_fraction": 0.853271484375,
+      "source_image": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\image\\val_677.tif",
+      "source_image_sha256": "f84e79214b4be1fa9d9bdee007e79e1ba39d0f760651137ec37c4cd46e01da22",
+      "source_label": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\label\\val_677.tif",
+      "source_label_sha256": "bf1dc047a9fd9bc83743911ff4425dd1523716d164607c9753589a507ecf7d7f",
+      "source_window": [
+        144,
+        144,
+        64,
+        64
+      ],
+      "split": "val"
+    },
+    {
+      "id": "val_562",
+      "image": "val_562.jpg",
+      "image_sha256": "641ac458347f6844d8e3df5fbfee15faacc73c1d8a0c6b73bbed66c874703b54",
+      "gt_patch": "val_562_gt.png",
+      "gt_patch_sha256": "8148088b015fbe3577d7a376b81d1ee4bbbe90e5880f3fc2c8c01871120ec9f7",
+      "gt_building_present": true,
+      "gt_fraction": 0.5361328125,
+      "source_image": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\image\\val_562.tif",
+      "source_image_sha256": "98498c1ac24d8a973366acd7213de1d4de9227413bc7befe217893935abdb450",
+      "source_label": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\label\\val_562.tif",
+      "source_label_sha256": "2138347c5ebca9499df446a385a42a6784772fba374269f0345c15fb43a7314a",
+      "source_window": [
+        400,
+        16,
+        64,
+        64
+      ],
+      "split": "val"
+    },
+    {
+      "id": "val_683",
+      "image": "val_683.jpg",
+      "image_sha256": "8e32bf7d04b58c35bd04fe9eef17db7f2260683c6f6d79ae4240d0c067341439",
+      "gt_patch": "val_683_gt.png",
+      "gt_patch_sha256": "087699c1d6d4e37158418621dc038c4c0b2f4d4a85218e109f9b6445460f9d84",
+      "gt_building_present": true,
+      "gt_fraction": 0.999267578125,
+      "source_image": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\image\\val_683.tif",
+      "source_image_sha256": "62ce43fd225c3cf011665bc13d2da5898c5a7482c7b98aa2ae7605257be84a51",
+      "source_label": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\label\\val_683.tif",
+      "source_label_sha256": "a6e78dfe90bdd882f8439a0492f7ec1033d3c9c633a29176568fc0c1c46df698",
+      "source_window": [
+        208,
+        16,
+        64,
+        64
+      ],
+      "split": "val"
+    },
+    {
+      "id": "val_475",
+      "image": "val_475.jpg",
+      "image_sha256": "cb473d83ac99891f030d3e9cf766e02172682e01b82c30fdcdc326972bee8da0",
+      "gt_patch": "val_475_gt.png",
+      "gt_patch_sha256": "b462eb229e088de8411f0f98359899015e9719ffa5129e60237be463fc176109",
+      "gt_building_present": true,
+      "gt_fraction": 0.5380859375,
+      "source_image": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\image\\val_475.tif",
+      "source_image_sha256": "bbd696118f14626848508497776f590d5cf4a594e408033940fae8bb2ee7cfc6",
+      "source_label": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\label\\val_475.tif",
+      "source_label_sha256": "3c3f72a6e0fb5a1b38b5ab2a062e1eb57cdd2d0d37355701818c1c4bd31b8db6",
+      "source_window": [
+        48,
+        80,
+        64,
+        64
+      ],
+      "split": "val"
+    },
+    {
+      "id": "val_234",
+      "image": "val_234.jpg",
+      "image_sha256": "06eed0fb49f696831cd377260f8a09032dd9e4b08c14e4b81db4311cfd5c2674",
+      "gt_patch": "val_234_gt.png",
+      "gt_patch_sha256": "f76d5f2986a8b39d885d022b398d0880feda30063f3c5cc259828db5b137ef66",
+      "gt_building_present": true,
+      "gt_fraction": 0.75439453125,
+      "source_image": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\image\\val_234.tif",
+      "source_image_sha256": "96e0d60af9aa64e3d721679bc0707dcafe5ede2f46f8d078bfc8e4afad93f63a",
+      "source_label": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\label\\val_234.tif",
+      "source_label_sha256": "ca6b251f242b7c4f8d1833061bea1042800f28043c0f1c72fe5c81b2598b0322",
+      "source_window": [
+        144,
+        16,
+        64,
+        64
+      ],
+      "split": "val"
+    },
+    {
+      "id": "val_415",
+      "image": "val_415.jpg",
+      "image_sha256": "609c30b8c5bacbbd9a3e98646bf151e8c4b6e87340162d4678fb125bf63d7d99",
+      "gt_patch": "val_415_gt.png",
+      "gt_patch_sha256": "b15acbb89488e917a2abf95db3eb9ebc88ba1ccb8cbfce0ad1fa98e5f52df36d",
+      "gt_building_present": true,
+      "gt_fraction": 0.608154296875,
+      "source_image": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\image\\val_415.tif",
+      "source_image_sha256": "b79e50bc18df63623f5883d72fb6024e3cb0aaa5e484f0087ccc19ae52ab1925",
+      "source_label": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\label\\val_415.tif",
+      "source_label_sha256": "d8612c6c0e0aaf61ca3ff419830072c9d4c300843cde12cd262765b87296d92a",
+      "source_window": [
+        272,
+        304,
+        64,
+        64
+      ],
+      "split": "val"
+    },
+    {
+      "id": "val_504",
+      "image": "val_504.jpg",
+      "image_sha256": "9fccd6caa77834a44659f2f432c0513051437a3bc31bcc46366d8b5b7b808dc0",
+      "gt_patch": "val_504_gt.png",
+      "gt_patch_sha256": "e89c3435173be594207d0a4c6e9eee3289cc5f270e1b37f0c97f160f1a4af1d9",
+      "gt_building_present": true,
+      "gt_fraction": 0.50439453125,
+      "source_image": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\image\\val_504.tif",
+      "source_image_sha256": "fc35ef88cbe00892e37e03ba7c3f366cfd83b406d747a4b7d1c9704fab8f4aa3",
+      "source_label": "F:\\亚米遥感系统\\04_训练集与标注\\公共数据集\\WHU_Building\\val\\label\\val_504.tif",
+      "source_label_sha256": "549ee00e4bbffbe319a8050c6cbccf3a056d58021b37ba49fd85f7230f60b100",
+      "source_window": [
+        368,
+        208,
+        64,
+        64
+      ],
+      "split": "val"
+    }
+  ],
+  "seed": 20261204,
+  "counts": {
+    "0": 24,
+    "1": 24
+  },
+  "source_tiles": 48,
+  "label_codec": "WHU_VISIBLE_WHITE_BINARY_PIL_V1",
+  "label_source": "Existing WHU split annotations; not newly supplied human city labels",
+  "test_read": false,
+  "city_calibration": false,
+  "automatic_promotion": false
+}

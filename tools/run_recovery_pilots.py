@@ -7,12 +7,14 @@ def save(path,value):
     path=Path(path);p=path.with_suffix('.tmp');p.write_text(json.dumps(value,indent=2));p.replace(path)
 
 
-def run(root):
+def run(root,queue_file='RECOVERY_PILOTS.json',wait_unit=None):
     import fcntl
     root=Path(root).resolve();lock=(root/'recovery_pilots.lock').open('a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    if wait_unit:
+        while subprocess.run(['systemctl','is-active','--quiet',wait_unit]).returncode==0:time.sleep(5)
     plan=json.loads((root/'COORDINATE_RECOVERY.json').read_text());migration=json.loads(Path(plan['migration_receipt']).read_text())
     if migration['status']!='MIGRATED':raise ValueError('Migration must pass before pilots')
-    queue=json.loads((root/'RECOVERY_PILOTS.json').read_text());results=[]
+    queue=json.loads((root/queue_file).read_text());results=[]
     for manifest in queue['manifests']:
         cfg=json.loads(Path(manifest).read_text());out=root/cfg['output'];profile=out/'PROFILE.json'
         state=json.loads(profile.read_text()) if profile.exists() else {}
@@ -26,4 +28,4 @@ def run(root):
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--root',required=True);a=p.parse_args();run(a.root)
+    p=argparse.ArgumentParser();p.add_argument('--root',required=True);p.add_argument('--queue',default='RECOVERY_PILOTS.json');p.add_argument('--wait-unit');a=p.parse_args();run(a.root,a.queue,a.wait_unit)

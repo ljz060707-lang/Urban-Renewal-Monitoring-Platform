@@ -84,7 +84,10 @@ OBJECT_PROMPT='''Inspect the actual satellite pixels inside the CYAN target outl
 EVENT_PROMPT='''Compare the same yellow-marked target in the time-ordered satellite images. Determine stable (roof exists in both compared periods), addition (absent before, present after), demolition (present before, absent after), or not_building (no building in either). Look beyond the outline for shifted roofs. Roof colour, shadows, image seams, viewpoint, segmentation fragments and changed outline alone do not prove demolition/addition. Tiny buildings require inspection of the native image. Return {"state":"stable/addition/demolition/not_building","confidence":0..1,"reason":"specific visible before/after evidence"}. Choose the best supported state and record uncertainty in confidence.'''
 
 def run_review(j,stage):
-    reviewer=Reviewer(j);count=0
+    from .review_backend import ApiReviewer, review_mode
+    api = review_mode(j.cfg) == 'api'
+    reviewer = ApiReviewer(j, stage) if api else Reviewer(j)
+    count = 0
     if stage=='geometry_review':
         for r in list(j.db.execute("SELECT * FROM objects WHERE retained=1 AND json_extract(meta,'$.geometry_repair_required')=1")):
             g=decode(r['raw']);meta=json.loads(r['meta']);attempts=[];accepted=None
@@ -131,7 +134,7 @@ def run_review(j,stage):
                 answers=reviewer.ask_many([(im,OBJECT_PROMPT,'object',r['uid']) for r,im in zip(rows,images)])
                 pending=list(zip(rows,geometries,answers))
             r,(g,clean),answer=pending.pop(0)
-            if answer['confidence']<.7:
+            if answer['confidence']<.7 or (api and not answer['building']):
                 image=review_image(j,[e['label'] for e in j.epochs],g,clean,context=3)
                 answer=reviewer.ask(image,OBJECT_PROMPT+' Judge specifically period '+r['epoch']+'. Other periods are supporting context, not proof of presence in this period.','object',str(r['uid'])+'_context')
             retained=bool(answer['building'])
@@ -164,7 +167,7 @@ def run_review(j,stage):
             g=unary_union([decode(p['raw']) for p in parents]);image=review_image(j,years,g)
             prompt=EVENT_PROMPT+' Compared periods: '+years[0]+' then '+years[1]+'.'
             answer=reviewer.ask(image,prompt,'event',r['eid'])
-            if answer['confidence']<.7:
+            if answer['confidence']<.7 or (api and answer['state']=='not_building'):
                 answer=reviewer.ask(review_image(j,[e['label'] for e in j.epochs],g,context=3),prompt+' The third period is contextual only. Re-examine the larger surrounding region.','event',str(r['eid'])+'_context')
             meta=json.loads(r['meta']);meta['visual_review']=answer
             if escalate and answer['confidence']<.7:

@@ -1,15 +1,7 @@
-# 项目范围
+# 亚米遥感系统
 
-## 当前系统入口（2026-12-02）
-
-先读 [整体系统与生产说明](docs/SYSTEM_PRODUCTION.md) 和 [当前模块状态](docs/MODULE_STATUS.md)，再查历史继承。当前选择由 `configs/system/release.yaml` 固定，入口 `python run.py system`。城市案例、适配不得反向修改通用参数；生产路径不得从 work、research、归档或旧城市产出自动加载模型。退役清单见 `docs/validation/system_20261202/RETIREMENT.json`；禁止自动恢复失败启动脚本或按 best/latest 选权重。旧 xian_r5 共用接口为新核心兼容别名。
-
-<!-- CODEGRAPH_START -->
-## CodeGraph
-
-本项目已有 `.codegraph/` 索引。定位和理解代码优先 `codegraph explore` / MCP `codegraph_explore`，传本仓库路径。排除项见 `codegraph.json`，修改后检查同步。没有索引的其他项目用普通搜索。
-<!-- CODEGRAPH_END -->
-
-需要追溯历史时再读 [工作区继承与模型迭代基线](docs/WORKSPACE_INHERITANCE.md)，并核对本地参数、权重和验证清单。当前代码根为本仓库，资产根为 `F:\亚米遥感系统`。继承配置、已训练权重、研究候选和正式资格分别记录；旧城市结果不代表整个模型。冻结资产不原地覆盖。
-
-维护本仓库时，先查阅 [模型与城市应用范围](docs/MODEL_AND_CITY_SCOPE.md) 和 [模块状态](docs/MODULE_STATUS.md)。亚米遥感系统面向多城市。西安的代码路径、实验、评价和交付均按应用批次理解。通用模块、城市数据、城市产出和城市适配参数分别绑定。新增城市批次时保留实际观测日期、产出日期、来源、模型版本和适用状态。
+- 本仓是 F 盘主源码，资产根在上两层。用 `./start-system.ps1 status` 查当前发布，`verify` 核对权重和运行文件。路径和流程见 [F 盘运行说明](docs/F_DEPLOYMENT.md)。
+- 修改模型选择或生产路径时核对 [模块状态](docs/MODULE_STATUS.md) 和 `configs/system/release.yaml`。按角色、权重哈希和验收范围选择。禁止按文件时间、best/latest、城市产出或研究目录回退。旧 xian_r5 共用接口为兼容别名。
+- 城市适配、训练候选和正式通用模型分开。保留日期、来源、适用范围、原始几何、冻结输入和回执。重复观测及时间证据不足保留质量标志。城市复核结论不能充当全国独立真值。
+- 全域治理见 [流程说明](docs/FULL_AREA_AUTOMATION.md)。用新清单和新输出目录变更处理条件，续跑复用原清单。新全域生产批次默认使用 API 复审建筑、修复几何及三态事件。仅发送必要裁片，凭据不写入文件或日志。配置缺失、欠费或错误时禁止自动降级。旧批次以原封存绑定为准。保留几何、对象守恒和交付校验。
+- 仅追溯历史时读 [继承基线](docs/WORKSPACE_INHERITANCE.md)。按修改范围选择测试。没有本仓 `.codegraph/` 时直接检索，有索引时先用本仓 CodeGraph。

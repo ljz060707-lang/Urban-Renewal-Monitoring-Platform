@@ -1,0 +1,10 @@
+{
+  "review_mode": "api",
+  "visual_workers": 1,
+  "review_api": {
+    "endpoint": "https://example.invalid/v1/chat/completions",
+    "model": "REPLACE_WITH_PROVIDER_MODEL_ID",
+    "timeout_seconds": 60,
+    "retries": 1
+  }
+}

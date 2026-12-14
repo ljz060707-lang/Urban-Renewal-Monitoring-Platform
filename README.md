@@ -2,11 +2,13 @@
 
 贯通 **建筑识别 → 外立面与位置治理 → 时序关联与状态 → 面积与可追溯交付**，通用系统与西安、北京等城市批次分别管理。
 
-当前版本 `urban_submeter_20261201`，整理日期 2026-12-02。先读 [整体系统与生产说明](docs/SYSTEM_PRODUCTION.md)、[当前模块状态](docs/MODULE_STATUS.md) 和 [本轮验收](docs/validation/system_20261202/ACCEPTANCE.md)。
+**新全域生产默认启用 API 复审**。建筑候选筛查后复核屋顶，几何返修后复核轮廓，V2 位移和 R4 关联后复核三态。全部新增、拆除及高风险或抽查稳定事件入队。使用 `bind` 固定提供方和模型，按 [运行说明](docs/F_DEPLOYMENT.md#视觉-api) 配置。旧批次沿用原绑定。
 
-从零接手或交给其他 AI 审查，读 [完整工作区交接与现实堵点](docs/REMOTE_SENSING_WORKSPACE_HANDOFF_20261203.md)：包含项目/资产索引、固定权重和参数、实际生产链、历史负结果、三天预算，以及12月3日晚新核实的补检坐标错误和重启后未恢复问题。
+**主入口** 见 [F 盘运行说明](docs/F_DEPLOYMENT.md)。当前模型选择为 `urban_submeter_20261201`，可用 `./start-system.ps1 status` 查询，用 `./start-system.ps1 verify` 校验。通用批次和全域批次分别使用独立清单。
 
-12月4日后续按 [V2修复方案](docs/REMOTE_SENSING_RECOVERY_PLAN_V2_20261204.md) 执行；补检坐标已迁移修复、B0保持一致，守护和样区计时已接入。当前实际完成与未闭合项见 [V2执行记录](docs/validation/recovery_v2_20261204/ACCEPTANCE.md)，主全域交付尚未完成。
+[模块状态](docs/MODULE_STATUS.md) · [全域治理和复审](docs/FULL_AREA_AUTOMATION.md) · [规则体检与迁移](docs/RULES_MIGRATION_20261214.md)
+
+以下为已配置 Python 环境下的通用入口。12 月初的进度、旧机器路径及临时预算只供[历史追溯](docs/REMOTE_SENSING_WORKSPACE_HANDOFF_20261203.md)。
 
 ```powershell
 $env:PYTHONPATH = "$PWD\src"

@@ -31,7 +31,7 @@ def fixture_job(tmp):
                 from shapely.geometry import shape
                 dst.write(dict(geometry=mapping(MultiPolygon([shape(g)])),properties=dict(candidate_id=year+'_'+str(i))))
         epochs.append(dict(label=year,source=source,reference=ref,objects=str(gpkg),evidence=evidence,facade=facade,facade_receipt=str(receipt),sha256=dict(source=sha(source))))
-    path=tmp/'job.json';path.write_text(json.dumps(dict(root=str(tmp),output='out',epochs=epochs,metric_crs='EPSG:32649',facade_threshold=.5,tiny_pixels=64,supplement_native=.35,supplement_context=.8,association_overlap=.2)))
+    path=tmp/'job.json';path.write_text(json.dumps(dict(root=str(tmp),output='out',review_mode='local',epochs=epochs,metric_crs='EPSG:32649',facade_threshold=.5,tiny_pixels=64,supplement_native=.35,supplement_context=.8,association_overlap=.2)))
     return Job(path)
 
 def test_full_area_identity_area_tiny_change_and_delivery(tmp_path):

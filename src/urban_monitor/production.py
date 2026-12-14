@@ -166,14 +166,27 @@ def main(argv=None):
             return 0
         if args.action=='full-status':
             path=Path(cfg['root'])/cfg['output']/'PIPELINE.json'
-            result=json.loads(path.read_text()) if path.exists() else dict(stage='NOT_STARTED',final_delivery_ready=False)
+            result=json.loads(path.read_text(encoding='utf-8-sig')) if path.exists() else dict(stage='NOT_STARTED',final_delivery_ready=False)
         else:
+            from .submeter.review_backend import review_mode, api_settings, REVIEW_STAGES
+            mode = review_mode(cfg)
             result=dict(entry='system full-run',output=str(Path(cfg['root'])/cfg['output']),
                         epochs=[e['label'] for e in cfg['epochs']],
                         stages=['real_pixel_coverage_repair_if_configured','input_hashes','whole_area_omission_scan','facade_subtraction','object_visual_review','local_geometry_reinference','geometry_visual_review','V2_application','ground_residual_audit','R4_tracking','split_merge_groups','event_visual_review','missing_epoch_recovery','raster_vector_area_export','delivery_audit','verified_local_mirror'],
-                        visual_review_required=True,retired_model_fallback=False)
+                        review_mode=mode, visual_review_required=mode!='deterministic',
+                        local_visual_weights_required=mode=='local',retired_model_fallback=False)
+            if cfg.get('execution_location') == 'local':
+                result['stages'].remove('verified_local_mirror')
+            if mode == 'api':
+                result['review_api'] = api_settings(cfg)
+                result['api_review_stages'] = list(REVIEW_STAGES)
+                result['facade_residual_cleanup'] = cfg.get('facade_residual_cleanup', 'off')
+            if mode == 'deterministic':
+                result['stages'] = [s.replace('_visual_review','_deterministic_review') for s in result['stages']]
     elif args.action=='status':
+        from .submeter.review_backend import production_defaults
         result=read_yaml(RELEASE)
+        result['full_area_defaults'] = production_defaults()
     else:
         if not args.batch: p.error('--batch required')
         result=execute(args.action,args.batch)

@@ -1,0 +1,16 @@
+[
+  {
+    "repo": "Waza",
+    "path": "skills/health",
+    "commit": "2f8342772cb4bd42625604e75f04d26f94c973d1",
+    "installed_as": "health",
+    "source": "https://github.com/tw93/Waza"
+  },
+  {
+    "repo": "mattpocock-skills",
+    "path": "skills/engineering/codebase-design",
+    "commit": "dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf",
+    "installed_as": "rs-codebase-design",
+    "source": "https://github.com/mattpocock/skills"
+  }
+]

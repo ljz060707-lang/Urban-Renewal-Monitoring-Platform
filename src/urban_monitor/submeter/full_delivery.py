@@ -24,9 +24,12 @@ from shapely.ops import unary_union,transform
 from shapely.validation import make_valid
 from pyproj import CRS,Transformer
 from PIL import Image,ImageDraw
+from .facade_residuals import clip_facade_residuals
 from .raster_inference import sha
+from .review_backend import review_mode, api_settings, REVIEW_STAGES
 from .temporal_groups import interval_groups
 
+FACADE_RESIDUAL_MAX_PIXELS = 4 * 1024 * 1024
 STATES=('stable','addition','demolition')
 STAGES=('coverage_repair','preflight','supplement','objects','object_review','geometry_proposals','geometry_review','alignment','registration','tracking','events','event_review','recovery','export','audit')
 
@@ -62,9 +65,9 @@ def windows(width,height,side=2048):
 def geometry_mask(g,win):
     return rasterize([(g,1)],out_shape=(int(win.height),int(win.width)),transform=Affine.translation(win.col_off,win.row_off),dtype='uint8').astype(bool)
 
-def probability(ds,window,band=1):
+def probability(ds,window,band=1,**read_options):
     """Decode the retained producer's uint8 round(p*255), or native float p."""
-    data=ds.read(band,window=window)
+    data=ds.read(band,window=window,**read_options)
     if data.dtype==np.uint8:return data.astype('float32')/255.
     if data.dtype.kind=='f':return data.astype('float32',copy=False)
     raise ValueError('Unsupported probability encoding: '+str(data.dtype))
@@ -79,6 +82,10 @@ def decode(g):return wkb.loads(bytes(g))
 class Job:
     def __init__(self,manifest):
         self.path=Path(manifest).resolve();self.cfg=json.loads(self.path.read_text(encoding='utf-8-sig'))
+        review_mode(self.cfg)
+        mode = self.cfg.get('facade_residual_cleanup', 'off')
+        if mode not in ('off', 'audit', 'apply'):
+            raise ValueError('facade_residual_cleanup must be off, audit, or apply')
         self.root=Path(self.cfg['root']).resolve();self.out=(self.root/self.cfg['output']).resolve()
         if not self.out.is_relative_to(self.root) or self.out==self.root:raise ValueError('Output must be a separate child of the batch root')
         self.out.mkdir(parents=True,exist_ok=True)
@@ -93,10 +100,26 @@ class Job:
         CREATE TABLE IF NOT EXISTS progress(key TEXT PRIMARY KEY,value TEXT);
         CREATE TABLE IF NOT EXISTS reviews(id INTEGER PRIMARY KEY,kind TEXT,target TEXT,response TEXT,image_sha TEXT,model_sha TEXT,created REAL);
         ''')
+        self.bind_facade_residual_mode(mode)
         with rasterio.open(self.epochs[0]['source']) as ds:self.profile=ds.profile;self.aff=ds.transform;self.width=ds.width;self.height=ds.height;self.crs=ds.crs
         metric=CRS(self.cfg['metric_crs'])
         if not metric.is_projected or any(abs(a.unit_conversion_factor-1)>1e-9 for a in metric.axis_info[:2]):raise ValueError('Metric CRS required')
         self.project=Transformer.from_crs(self.crs,metric,always_xy=True).transform
+    def bind_facade_residual_mode(self, mode):
+        key = 'facade_residual_geometry'
+        recipe = dict(version=1, mode=mode)
+        with self.db:
+            self.db.execute('BEGIN IMMEDIATE')
+            prior = self.last(key)
+            if prior is None and mode == 'off':
+                return
+            if prior is None:
+                if self.db.execute('SELECT 1 FROM objects LIMIT 1').fetchone():
+                    raise ValueError('Facade residual cleanup requires a new objects run')
+                self.db.execute('INSERT INTO progress VALUES(?, ?)', (key, json.dumps(recipe)))
+            elif prior != recipe:
+                raise ValueError('Facade residual geometry recipe changed during resume')
+
     def metric(self,g):return transform(self.project,pixel_transform(g,self.aff))
     def area(self,g):return float(self.metric(g).area)
     def progress(self,key,value):
@@ -186,8 +209,15 @@ def supplement(j):
                     dst.close();j.progress(key,i+1);dst=stack.enter_context(rasterio.open(target,'r+'))
             dst.close();j.progress(key,i+1)
 
-def cut_object(g,ds,facade,threshold):
-    """Bounded-memory E3 subtraction, preserving all remaining parent pieces."""
+def metric_pixel_spacing(j, x, y):
+    xs, ys = zip(*(j.aff * p for p in ((x,y),(x+1,y),(x,y+1))))
+    east, north = j.project(xs,ys)
+    return (math.hypot(east[2]-east[0],north[2]-north[0]),
+            math.hypot(east[1]-east[0],north[1]-north[0]))
+
+
+def cut_object(g,ds,facade,threshold,*,residual_mode='off',pixel_spacing=None):
+    """Subtract facade pixels and optionally assess the residual cut boundary."""
     full=bounds_window(g,ds['roof'].width,ds['roof'].height);parts=[]
     sums=dict(pixels=0,roof=0.,context=0.,facade=0.,disagreement=0.,removed=0)
     for local in windows(int(full.width),int(full.height),1024):
@@ -200,6 +230,27 @@ def cut_object(g,ds,facade,threshold):
         kept=mask&(e3<=threshold);sums['pixels']+=int(mask.sum());sums['removed']+=int((mask&~kept).sum())
         for k,a in [('roof',native),('context',context),('facade',e3),('disagreement',spread)]:sums[k]+=float(a[mask].sum(dtype=np.float64))
         if kept.any():parts.extend(shape(q) for q,v in shapes(kept.astype('uint8'),mask=kept,transform=Affine.translation(win.col_off,win.row_off)) if v==1)
+    if residual_mode != 'off':
+        audit = dict(proposed_pixels=0, rejected_pixels=0, proposed_parts=0, applied_pixels=0)
+        if sums['removed'] and parts:
+            if full.width * full.height > FACADE_RESIDUAL_MAX_PIXELS:
+                audit['assessment'] = 'object_exceeds_window_limit'
+            else:
+                raw = geometry_mask(g, full)
+                facade_scores = facade.read(1, window=full)
+                nearby_cut = raw & (facade_scores > threshold)
+                kept = raw & ~nearby_cut
+                candidate, detail = clip_facade_residuals(
+                    kept, nearby_cut, pixel_spacing=pixel_spacing,
+                    roof=probability(ds['roof'], full), context=probability(ds['context2'], full),
+                    facade=facade_scores, facade_threshold=threshold,
+                )
+                audit.update(detail, assessment='scored')
+                if residual_mode == 'apply' and detail['proposed_pixels']:
+                    audit['applied_pixels'] = detail['proposed_pixels']
+                    parts = [shape(q) for q,v in shapes(candidate.astype('uint8'), mask=candidate,
+                        transform=Affine.translation(full.col_off, full.row_off)) if v == 1]
+        sums['facade_residuals'] = audit
     clean=make_valid(unary_union(parts));n=max(1,sums['pixels'])
     for k in ['roof','context','facade','disagreement']:sums[k]/=n
     sums['removed_fraction']=sums['removed']/n
@@ -211,13 +262,20 @@ def build_object(j,oid,origin,g,ds,facade):
     Returns (clean, meta, reviewed, retained); shared by the objects stage and
     the supplement coordinate migration so both apply identical rules.
     """
-    clean,stats=cut_object(g,ds,facade,j.cfg['facade_threshold'])
+    mode = j.cfg.get('facade_residual_cleanup', 'off')
+    spacing = None
+    if mode != 'off':
+        x, y, _, _ = g.bounds
+        spacing = metric_pixel_spacing(j, x, y)
+    clean,stats=cut_object(g,ds,facade,j.cfg['facade_threshold'],residual_mode=mode,pixel_spacing=spacing)
     if origin=='SUPPLEMENT' and stats['pixels']==0:raise ValueError('Supplement object %s has no pixel support'%oid)
     reasons=[]
     if origin=='SUPPLEMENT':reasons.append('omission_candidate')
     if g.area<j.cfg['tiny_pixels']:reasons.append('tiny')
     if stats['roof']<.75 or stats['context']<.5:reasons.append('semantic_disagreement')
     if stats['removed_fraction']>.05 or stats['disagreement']>.15:reasons.append('facade_disagreement')
+    if mode == 'audit' and stats['facade_residuals']['proposed_pixels']:
+        reasons.append('facade_residual_candidate')
     if clean.is_empty:reasons.append('fully_filtered')
     if g.bounds[2]-g.bounds[0]>1024 or g.bounds[3]-g.bounds[1]>1024:reasons.append('large_or_merged')
     # Fixed reproducible random QA, independent of model confidence.
@@ -281,51 +339,93 @@ def review_image(j,epochs,g,clean=None,context=1.):
     for i,p in enumerate(panels):out.paste(p,(0,410*i))
     return out
 
-def alignment(j):
+_AW={}
+
+def _align_init(cfg,epoch,width,height,crs_wkt,aff,db_path):
+    """Pool worker: private model, rasters and read-only DB handle (spawn-safe)."""
     import torch
     from .raster_alignment import RetainedAlignment
-    model=RetainedAlignment(j.cfg['alignment_bundle'],chunk=64);torch.set_num_threads(4);torch.use_deterministic_algorithms(False)
+    torch.set_num_threads(1);torch.use_deterministic_algorithms(False)
+    _AW.update(model=RetainedAlignment(cfg['alignment_bundle'],chunk=64),src=rasterio.open(epoch['source']),ref=rasterio.open(epoch['reference']),
+               valid=rasterio.open(epoch['evidence']['valid']),width=width,height=height,crs=CRS.from_wkt(crs_wkt),aff=Affine(*aff),
+               db=sqlite3.connect('file:'+db_path+'?mode=ro',uri=True,timeout=120))
+
+def _align_one(uid):
+    w=_AW;model=w['model'];src,ref,valid=w['src'],w['ref'],w['valid'];width,height,aff=w['width'],w['height'],w['aff']
+    clean,retained,meta_s=w['db'].execute('SELECT clean,retained,meta FROM objects WHERE uid=?',(uid,)).fetchone()
+    meta=json.loads(meta_s);g=decode(clean)
+    if not retained or g.is_empty:
+        meta['alignment_action']='NOT_APPLICABLE_VISUALLY_EXCLUDED';return uid,g.wkb,meta,model.calls
+    a,b,c,d=g.bounds;side=max(512,int(math.ceil((max(c-a,d-b)+64)/256)*256))
+    ox=max(0,min(width-side,int((a+c-side)/2)));oy=max(0,min(height-side,int((b+d-side)/2)))
+    win=Window(ox,oy,side,side)
+    rgb=src.read([1,2,3],window=win,out_shape=(3,256,256),boundless=True,fill_value=0,resampling=Resampling.bilinear).astype('float32')[None]/255
+    mask_hi=geometry_mask(g,win).astype('float32') if side<=4096 else None
+    if mask_hi is not None:mask=np.asarray(Image.fromarray(mask_hi,mode='F').resize((256,256),Image.Resampling.BOX)).copy()[None,None]
+    else:
+        mask=np.zeros((1,1,256,256),np.float32);scale=side/256
+        for yy in range(256):
+            for xx in range(256):mask[0,0,yy,xx]=g.intersection(box(ox+xx*scale,oy+yy*scale,ox+(xx+1)*scale,oy+(yy+1)*scale)).area/(scale*scale)
+    sv=valid.read(1,window=win,out_shape=(256,256),boundless=True,fill_value=0,resampling=Resampling.nearest).astype('float32')[None,None]
+    with WarpedVRT(ref,crs=w['crs'],transform=aff*Affine.translation(ox,oy)*Affine.scale(side/64),width=64,height=64,resampling=Resampling.bilinear) as vrt:
+        lr=vrt.read([1,2,3]).astype('float32')[None]/255;lv=(vrt.dataset_mask()>0).astype('float32')[None,None]
+    pred=model.predict(rgb,lr,mask,sv,lv);delta=pred['resolved_total_shift_px']
+    if delta is None:
+        mg=g;meta.update(alignment_action='SOURCE_LOCATION_RETAINED_NO_REFERENCE_SUPPORT',alignment_measured=False,dx=None,dy=None)
+    else:
+        dxy=delta[0].cpu().numpy()*side/256
+        if not np.isfinite(dxy).all():raise ValueError('Nonfinite V2 offset')
+        mg=translate(g,xoff=float(dxy[0]),yoff=float(dxy[1]))
+        if abs(mg.area-g.area)>max(1e-5,g.area*1e-9):raise ValueError('Translation changed area')
+        meta.update(alignment_action='V2_TRANSLATION_APPLIED',alignment_measured=True,dx=float(dxy[0]),dy=float(dxy[1]),context_pixels=side,unmatched_probability=float(pred['unmatched_probability'][0,0].cpu()))
+    meta['v2_actual_inference']=True
+    return uid,mg.wkb,meta,model.calls
+
+def alignment(j):
+    """Objects are independent. Windows defaults to one V2 instance per device.
+    Workers only read; this process is the single DB writer, so resume semantics (aligned=0) are unchanged."""
+    import multiprocessing as mp
+    workers = int(os.environ.get('ALIGN_WORKERS', '1' if os.name == 'nt' else '14'))
+    if workers < 1:
+        raise ValueError('ALIGN_WORKERS must be positive')
+    ctx=mp.get_context('spawn');db_path=str(j.out/'governance.sqlite')
     for e in j.epochs:
-        with rasterio.open(e['source']) as src,rasterio.open(e['reference']) as ref,rasterio.open(e['evidence']['valid']) as valid:
-            count=0
-            for r in j.db.execute('SELECT * FROM objects WHERE epoch=? AND aligned=0 ORDER BY uid',(e['label'],)):
-                meta=json.loads(r['meta']);g=decode(r['clean'])
-                if not r['retained'] or g.is_empty:
-                    meta['alignment_action']='NOT_APPLICABLE_VISUALLY_EXCLUDED';mg=g
+        uids=[r[0] for r in j.db.execute('SELECT uid FROM objects WHERE epoch=? AND aligned=0 ORDER BY uid',(e['label'],))]
+        count=0;calls=0
+        if uids:
+            args = (j.cfg,e,j.width,j.height,j.crs.to_wkt(),tuple(j.aff)[:6],db_path)
+            with ExitStack() as stack:
+                if workers == 1:
+                    # Surface initialization errors directly. A failing pool initializer can respawn indefinitely.
+                    _align_init(*args)
+                    stack.callback(_AW.clear)
+                    for key in ('db', 'src', 'ref', 'valid'):
+                        stack.callback(_AW[key].close)
+                    results = map(_align_one, uids)
                 else:
-                    a,b,c,d=g.bounds;side=max(512,int(math.ceil((max(c-a,d-b)+64)/256)*256))
-                    # Full instance is retained; no fixed 1024 cap truncates it.
-                    ox=max(0,min(j.width-side,int((a+c-side)/2)));oy=max(0,min(j.height-side,int((b+d-side)/2)))
-                    win=Window(ox,oy,side,side)
-                    rgb=src.read([1,2,3],window=win,out_shape=(3,256,256),boundless=True,fill_value=0,resampling=Resampling.bilinear).astype('float32')[None]/255
-                    # Fractional coverage prevents tiny objects disappearing.
-                    mask_hi=geometry_mask(g,Window(ox,oy,side,side)).astype('float32') if side<=4096 else None
-                    if mask_hi is not None:mask=np.asarray(Image.fromarray(mask_hi,mode='F').resize((256,256),Image.Resampling.BOX)).copy()[None,None]
-                    else:
-                        # Exact intersections with the coarse grid, bounded memory.
-                        mask=np.zeros((1,1,256,256),np.float32);scale=side/256
-                        for yy in range(256):
-                            for xx in range(256):mask[0,0,yy,xx]=g.intersection(box(ox+xx*scale,oy+yy*scale,ox+(xx+1)*scale,oy+(yy+1)*scale)).area/(scale*scale)
-                    sv=valid.read(1,window=win,out_shape=(256,256),boundless=True,fill_value=0,resampling=Resampling.nearest).astype('float32')[None,None]
-                    with WarpedVRT(ref,crs=j.crs,transform=j.aff*Affine.translation(ox,oy)*Affine.scale(side/64),width=64,height=64,resampling=Resampling.bilinear) as vrt:
-                        lr=vrt.read([1,2,3]).astype('float32')[None]/255;lv=(vrt.dataset_mask()>0).astype('float32')[None,None]
-                    pred=model.predict(rgb,lr,mask,sv,lv);delta=pred['resolved_total_shift_px']
-                    if delta is None:
-                        # No supported displacement: retain observed location, record
-                        # the evidence explicitly; never invent a zero measurement.
-                        mg=g;meta.update(alignment_action='SOURCE_LOCATION_RETAINED_NO_REFERENCE_SUPPORT',alignment_measured=False,dx=None,dy=None)
-                    else:
-                        dxy=delta[0].cpu().numpy()*side/256
-                        if not np.isfinite(dxy).all():raise ValueError('Nonfinite V2 offset')
-                        mg=translate(g,xoff=float(dxy[0]),yoff=float(dxy[1]))
-                        if abs(mg.area-g.area)>max(1e-5,g.area*1e-9):raise ValueError('Translation changed area')
-                        meta.update(alignment_action='V2_TRANSLATION_APPLIED',alignment_measured=True,dx=float(dxy[0]),dy=float(dxy[1]),context_pixels=side,unmatched_probability=float(pred['unmatched_probability'][0,0].cpu()))
-                    meta['v2_actual_inference']=True
-                meta['managed_area_m2']=j.area(mg)
-                j.db.execute('UPDATE objects SET geom=?,meta=?,aligned=1 WHERE uid=?',(encode(mg),json.dumps(meta),r['uid']));count+=1
-                if count%100==0:j.progress('alignment_'+e['label'],dict(new_objects=count,v2_calls=model.calls))
-            j.progress('alignment_'+e['label'],dict(complete=True,v2_calls=model.calls))
+                    pool = stack.enter_context(ctx.Pool(workers, _align_init, args))
+                    results = pool.imap_unordered(_align_one, uids, chunksize=16)
+                for uid,wkb_b,meta,calls in results:
+                    mg=decode(wkb_b);meta['managed_area_m2']=j.area(mg)
+                    j.db.execute('UPDATE objects SET geom=?,meta=?,aligned=1 WHERE uid=?',(encode(mg),json.dumps(meta),uid));count+=1
+                    if count%500==0:j.progress('alignment_'+e['label'],dict(new_objects=count,workers=workers))
+        j.db.commit();j.progress('alignment_'+e['label'],dict(complete=True,new_objects=count,workers=workers))
     j.reindex('objects','uid','object_index')
+
+def facade_cut_tile(roof, facade, valid, roof_threshold, facade_threshold, *, context=None, mode='off', spacing=None):
+    raw = (roof >= roof_threshold) & valid
+    kept = raw & (facade <= facade_threshold)
+    if mode == 'off':
+        return kept, None
+    candidate, report = clip_facade_residuals(
+        kept, raw & (facade > facade_threshold), pixel_spacing=spacing,
+        roof=roof, context=context, facade=facade, facade_threshold=facade_threshold,
+        protect_window_border=True,
+    )
+    if mode == 'apply':
+        return candidate, dict(report, applied_pixels=report['proposed_pixels'])
+    return kept, dict(report, applied_pixels=0)
+
 
 def geometry_proposals(j):
     """Revisit source pixels for rejected roof geometry; no fabricated polygons."""
@@ -338,15 +438,27 @@ def geometry_proposals(j):
         if j.db.execute('SELECT 1 FROM geometry_proposals WHERE uid=?',(r['uid'],)).fetchone():continue
         g=decode(r['raw']);e=j.by_year[r['epoch']];win=bounds_window(g,j.width,j.height,pad=64)
         variants={f'roof{rt}_facade{ft}':[] for rt,ft in [(.5,.15),(.5,.3),(.5,.5),(.35,.15),(.35,.3),(.35,.5)]}
-        with rasterio.open(e['source']) as src,rasterio.open(e['facade']) as fds,rasterio.open(e['evidence']['valid']) as vds:
+        mode = j.cfg.get('facade_residual_cleanup', 'off')
+        cleanup = {key: dict(proposed_pixels=0, applied_pixels=0) for key in variants}
+        with ExitStack() as stack:
+            src = stack.enter_context(rasterio.open(e['source']))
+            fds = stack.enter_context(rasterio.open(e['facade']))
+            vds = stack.enter_context(rasterio.open(e['evidence']['valid']))
+            cds = stack.enter_context(rasterio.open(e['evidence']['context2'])) if mode != 'off' else None
             for local in windows(int(win.width),int(win.height),256):
                 x=int(win.col_off+local.col_off);y=int(win.row_off+local.row_off);w=Window(x,y,256,256)
                 tile=src.read([1,2,3],window=w,boundless=True,fill_value=0).transpose(1,2,0);axes=[(),(0,),(1,),(0,1)]
                 pred=model.roof_batch([np.flip(tile,a).copy() for a in axes]);roof=np.stack([np.flip(p,a).copy() for p,a in zip(pred,axes)]).mean(0)
                 facade=fds.read(1,window=w,boundless=True,fill_value=1);valid=vds.read(1,window=w,boundless=True,fill_value=0)>0
+                context = probability(cds, w, boundless=True, fill_value=0) if cds is not None else None
+                spacing = metric_pixel_spacing(j, x, y) if context is not None else None
                 for rt,ft in [(.5,.15),(.5,.3),(.5,.5),(.35,.15),(.35,.3),(.35,.5)]:
-                    mask=(roof>=rt)&(facade<=ft)&valid
-                    variants[f'roof{rt}_facade{ft}'].extend(shape(q) for q,v in shapes(mask.astype('uint8'),mask=mask,transform=Affine.translation(x,y)) if v==1)
+                    key = f'roof{rt}_facade{ft}'
+                    mask, report = facade_cut_tile(roof,facade,valid,rt,ft,context=context,mode=mode,spacing=spacing)
+                    if report is not None:
+                        for name in cleanup[key]:
+                            cleanup[key][name] += report[name]
+                    variants[key].extend(shape(q) for q,v in shapes(mask.astype('uint8'),mask=mask,transform=Affine.translation(x,y)) if v==1)
         neighbours=j.nearby('objects','object_index','uid',win,'AND t.epoch=? AND t.uid!=? AND t.retained=1',(r['epoch'],r['uid']))
         occupied=unary_union([decode(n['raw']) for n in neighbours])
         for key,parts in variants.items():
@@ -354,7 +466,10 @@ def geometry_proposals(j):
             # considered; other candidates keep their original ownership.
             selected=[p for p in parts if p.intersects(g.buffer(8))]
             candidate=make_valid(unary_union(selected).intersection(g.buffer(64)).difference(occupied))
-            j.db.execute('INSERT INTO geometry_proposals VALUES(?,?,?,?)',(r['uid'],key,encode(candidate),json.dumps(dict(roof_four_flip=True,facade_source=e['facade'],no_size_filter=True))))
+            metadata = dict(roof_four_flip=True,facade_source=e['facade'],no_size_filter=True)
+            if mode != 'off':
+                metadata['facade_residuals'] = cleanup[key]
+            j.db.execute('INSERT INTO geometry_proposals VALUES(?,?,?,?)',(r['uid'],key,encode(candidate),json.dumps(metadata)))
         j.db.commit();j.progress('geometry_proposals',dict(uid=r['uid'],actual_b0_calls=model.forwards['roof']))
 
 def events(j):
@@ -435,14 +550,25 @@ def recovery(j):
     for r in pending:
         e=j.by_year[r['epoch']];g=decode(r['geom']);win=bounds_window(g,j.width,j.height,pad=64)
         parts=[]
-        with rasterio.open(e['source']) as src,rasterio.open(e['facade']) as facade,rasterio.open(e['evidence']['valid']) as valid:
+        mode = j.cfg.get('facade_residual_cleanup', 'off')
+        cleanup = dict(proposed_pixels=0, applied_pixels=0)
+        with ExitStack() as stack:
+            src = stack.enter_context(rasterio.open(e['source']))
+            facade = stack.enter_context(rasterio.open(e['facade']))
+            valid = stack.enter_context(rasterio.open(e['evidence']['valid']))
+            cds = stack.enter_context(rasterio.open(e['evidence']['context2'])) if mode != 'off' else None
             for w in windows(int(win.width),int(win.height),256):
                 x=int(win.col_off+w.col_off);y=int(win.row_off+w.row_off)
                 tile=src.read([1,2,3],window=Window(x,y,256,256),boundless=True,fill_value=0).transpose(1,2,0)
                 axes=[(),(0,),(1,),(0,1)];pred=model.roof_batch([np.flip(tile,a).copy() for a in axes]);score=np.stack([np.flip(p,a).copy() for p,a in zip(pred,axes)]).mean(0)
                 f=facade.read(1,window=Window(x,y,256,256),boundless=True,fill_value=1)
                 v=valid.read(1,window=Window(x,y,256,256),boundless=True,fill_value=0)>0
-                mask=(score>=.5)&(f<=j.cfg['facade_threshold'])&v
+                context = probability(cds, Window(x,y,256,256), boundless=True, fill_value=0) if cds is not None else None
+                spacing = metric_pixel_spacing(j, x, y) if context is not None else None
+                mask, report = facade_cut_tile(score,f,v,.5,j.cfg['facade_threshold'],context=context,mode=mode,spacing=spacing)
+                if report is not None:
+                    for name in cleanup:
+                        cleanup[name] += report[name]
                 parts.extend(shape(q) for q,val in shapes(mask.astype('uint8'),mask=mask,transform=Affine.translation(x,y)) if val==1)
         candidates=[p for p in parts if p.intersects(g.buffer(24))]
         candidate=unary_union(candidates).intersection(box(0,0,j.width,j.height))
@@ -454,6 +580,8 @@ def recovery(j):
         else:
             oid=r['epoch']+'_REC_'+r['target'][:20]
             meta=dict(origin='VISUAL_MISSING_EPOCH_B0_FOUR_FLIP_RECOVERY',recovery_evidence=json.loads(r['reason']),raw_area_m2=j.area(candidate),review_reasons=['missing_epoch_recovery'],facade_applied=True)
+            if mode != 'off':
+                meta['facade_residuals'] = cleanup
             j.db.execute('INSERT OR IGNORE INTO objects(epoch,oid,origin,raw,clean,geom,meta,reviewed) VALUES(?,?,?,?,?,?,?,0)',(r['epoch'],oid,'RECOVERY',encode(candidate),encode(candidate),encode(candidate),json.dumps(meta)))
             j.db.execute("UPDATE recovery SET status='RECOVERED' WHERE target=?",(r['target'],))
         j.db.commit();j.progress('recovery',dict(target=r['target'],roof_model_calls=model.forwards['roof']))
@@ -577,7 +705,19 @@ def audit(j):
         combined={r['path']:r for r in json.loads(archived.read_text())}
         combined.update({r['path']:r for r in manifest});manifest=list(combined.values())
     manifest.append(dict(path='governance.sqlite',bytes=(j.out/'governance.sqlite').stat().st_size,sha256=sha(j.out/'governance.sqlite')))
-    save(j.out/'DELIVERY.json',dict(stage='AUTOMATED_PROCESSING_COMPLETE',final_delivery_ready=True,unknown_business_states=invalid,unreviewed=pending,temporal_objects_accounted=accounted,files=manifest,accuracy_claim='BEST_ESTIMATE_WITH_REVIEW_NOT_INDEPENDENT_GT_CERTIFIED',perfect_recall_certified=False,local_transfer_verified=False))
+    deterministic=j.cfg.get('review_mode')=='deterministic'
+    extra=dict(review_mode='DETERMINISTIC_NO_VLM',confidence_tiers=__import__('urban_monitor.submeter.auto_review',fromlist=['x']).tier_summary(j.db)) if deterministic else {}
+    if review_mode(j.cfg) == 'api':
+        opts = api_settings(j.cfg)
+        counts = dict.fromkeys(REVIEW_STAGES, 0)
+        counts.update(j.db.execute(
+            "SELECT coalesce(json_extract(response,'$.stage'),'legacy_unclassified'),count(*) "
+            "FROM reviews GROUP BY 1"))
+        extra.update(review_mode='API_VISION', review_model=opts['model'],
+                     review_endpoint=opts['endpoint'], review_count=sum(counts.values()),
+                     review_records_by_stage=counts)
+    claim='BEST_ESTIMATE_DETERMINISTIC_NO_VISUAL_REVIEW_NOT_GT_VALIDATED' if deterministic else 'BEST_ESTIMATE_WITH_REVIEW_NOT_INDEPENDENT_GT_CERTIFIED'
+    save(j.out/'DELIVERY.json',dict(stage='AUTOMATED_PROCESSING_COMPLETE',final_delivery_ready=True,unknown_business_states=invalid,unreviewed=pending,temporal_objects_accounted=accounted,files=manifest,accuracy_claim=claim,perfect_recall_certified=False,local_transfer_verified=False,**extra))
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--manifest',required=True);p.add_argument('--stage',choices=STAGES,required=True);a=p.parse_args();j=Job(a.manifest)
@@ -586,8 +726,12 @@ def main():
             from .coverage_repair import repair
             repair(j)
         elif a.stage in ('object_review','event_review','geometry_review'):
-            from .visual_review import run_review
-            run_review(j,a.stage)
+            if j.cfg.get('review_mode')=='deterministic':
+                from .auto_review import run_auto_review
+                run_auto_review(j,a.stage)
+            else:
+                from .visual_review import run_review
+                run_review(j,a.stage)
         else:globals()[a.stage](j)
     finally:j.close()
 
